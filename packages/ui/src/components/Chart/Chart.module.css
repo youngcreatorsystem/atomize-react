@@ -1,0 +1,144 @@
+/*
+ * Chart — Figma: Dashboard / Chart
+ * A raised card: label, value and change, then a panel with the plot and the
+ * range switcher. Every value is a token, apart from the height of the plot
+ * and the width of the line, which Figma hard-codes.
+ * Figma draws no states: the card is not interactive; the switcher brings its own.
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--az-space-3xl) 0 var(--az-space-md);
+  gap: var(--az-space-3xl);
+  border-radius: var(--az-radius-big-component-lg);
+  background-color: var(--az-surface-special-light-s0-dark-s2);
+  /* Figma strokes the card inside: a ring that takes no room in the layout. */
+  box-shadow:
+    var(--az-effect-elevation-e1),
+    inset 0 0 0 1px var(--az-outline-base-em);
+  backdrop-filter: var(--az-effect-blur-96-backdrop);
+  text-align: start;
+}
+
+/* ── Header ────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding-inline: var(--az-space-3xl);
+  gap: var(--az-space-3xl);
+}
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+  gap: var(--az-space-xs);
+}
+.label {
+  --az-icon-size: var(--az-space-3xl);
+
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--az-space-xs);
+  color: var(--az-text-low-em);
+  font: var(--az-type-body-1-medium);
+  letter-spacing: var(--az-type-body-1-medium-tracking);
+}
+.labelIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.labelText,
+.value,
+.change {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-inline-size: 0;
+  column-gap: var(--az-space-md);
+}
+.value {
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-2-medium);
+  letter-spacing: var(--az-type-heading-2-medium-tracking);
+}
+.change {
+  color: var(--az-text-success-med-em);
+  font: var(--az-type-title-1-semibold);
+  letter-spacing: var(--az-type-title-1-semibold-tracking);
+}
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* ── Plot ──────────────────────────────────────────────────────────── */
+.body {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding-inline: var(--az-space-md);
+}
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-3xl);
+  gap: var(--az-space-3xl);
+  border-radius: var(--az-radius-big-component-sm);
+  background-color: var(--az-surface-s1);
+  box-shadow: inset 0 0 0 1px var(--az-outline-base-em);
+}
+.plot {
+  min-inline-size: 0;
+  block-size: 10rem; /* raw: Figma draws the plot 160px tall; there is no token that large */
+}
+.svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  /* The line is centred on the edges of the plot, as in Figma: let it show. */
+  overflow: visible;
+}
+.line {
+  fill: none;
+  stroke: var(--az-outline-primary-med-em);
+  stroke-width: 3px; /* raw: Figma strokes the line at 3px; there is no token for it */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Keeps the width while the plot is stretched, before it is measured. */
+  vector-effect: non-scaling-stroke;
+}
+/* The same data as a table, for assistive technology. */
+.table {
+  composes: srOnly from '../../styles/shared.module.css';
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-md) var(--az-space-7xl);
+}
+
+/* Token colours are not adjusted for SVG strokes: use the system text colour. */
+@media (forced-colors: active) {
+  .line {
+    stroke: CanvasText;
+  }
+}

@@ -1,0 +1,74 @@
+/*
+ * DashboardInfo — Figma: Dashboard / Dashboard_info
+ * A raised card: label, value and change on the left, a round badge on the
+ * right. Every value is a token.
+ * Figma draws no states: the card is not interactive.
+ */
+.root {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-3xl);
+  gap: var(--az-space-3xl);
+  border-radius: var(--az-radius-big-component-xs);
+  background-color: var(--az-surface-special-light-s0-dark-s2);
+  box-shadow: var(--az-effect-elevation-e2);
+  backdrop-filter: var(--az-effect-blur-96-backdrop);
+  text-align: start;
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+  margin: 0;
+  gap: var(--az-space-xs);
+}
+.label {
+  --az-icon-size: var(--az-space-3xl);
+
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--az-space-xs);
+  color: var(--az-text-low-em);
+  font: var(--az-type-body-1-medium);
+  letter-spacing: var(--az-type-body-1-medium-tracking);
+}
+.labelIcon,
+.changeIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.labelText,
+.changeText {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.value {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-3-medium);
+  letter-spacing: var(--az-type-heading-3-medium-tracking);
+}
+.change {
+  --az-icon-size: var(--az-space-7xl);
+
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--az-text-success-med-em);
+  font: var(--az-type-body-1-semibold);
+  letter-spacing: var(--az-type-body-1-semibold-tracking);
+}
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+}

@@ -98,3 +98,8 @@ export * from './components/Alert';
 export * from './components/Toast';
 export * from './components/InfoNote';
 export * from './components/Modal';
+export * from './components/Video';
+export * from './components/PlanFeature';
+export * from './components/PriceCard';
+export * from './components/DashboardInfo';
+export * from './components/Chart';

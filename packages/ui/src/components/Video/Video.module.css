@@ -1,0 +1,94 @@
+/*
+ * Video — Figma: Media / Video
+ * A 16:9 frame with the poster and, on top, the play button in a blurred
+ * plate. The size class sets the width, the radii and the plate. Every value
+ * is a token, apart from the two widths Figma hard-codes.
+ * Figma draws no states and no playing chrome: once the video starts the
+ * browser's controls are shown, and the frame takes the gray focus ring when
+ * the keyboard reaches the video.
+ */
+.root {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--_width);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  /* Keeps the rounded corners on the video layer in every engine. */
+  isolation: isolate;
+  border-radius: var(--_radius);
+  /* Figma's placeholder under the poster: Dark/500 to Dark/300 at 40%. */
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--az-color-dark-500) 40%, transparent),
+    color-mix(in srgb, var(--az-color-dark-300) 40%, transparent)
+  );
+  box-shadow: var(--az-effect-elevation-e4);
+}
+
+.video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  /* Figma fills the frame with the image; the poster follows. */
+  object-fit: cover;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.sm {
+  --_width: 16rem; /* raw: Figma draws sm at 256px wide; there is no token that large */
+  --_radius: var(--az-radius-md);
+  --_plate-padding: var(--az-space-lg);
+  --_plate-radius: var(--az-radius-component-4xl);
+  /* The radius of the md Icon_button, so the shadow hugs it. */
+  --_button-radius: var(--az-radius-component-md);
+}
+.md {
+  --_width: 40rem; /* raw: Figma draws md at 640px wide; there is no token that large */
+  --_radius: var(--az-radius-big-component-xs);
+  --_plate-padding: var(--az-space-3xl);
+  --_plate-radius: var(--az-radius-component-6xl);
+  /* The radius of the xl Icon_button. */
+  --_button-radius: var(--az-radius-component-xl);
+}
+
+/* ── Play button ───────────────────────────────────────────────────── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--az-space-5xl) var(--az-space-3xl);
+  /* Only the button is a target; the rest of the poster is not. */
+  pointer-events: none;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--_plate-padding);
+  border-radius: var(--_plate-radius);
+  background-color: var(--az-inverse-white-alpha-6);
+  backdrop-filter: var(--az-effect-blur-24-backdrop);
+  pointer-events: auto;
+}
+.buttonWrap {
+  display: inline-flex;
+  border-radius: var(--_button-radius);
+  box-shadow: var(--az-effect-elevation-e6);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+/* The frame clips the video, so the ring is drawn on the frame. */
+.video:focus-visible {
+  outline: 0;
+}
+.root:has(.video:focus-visible) {
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+  box-shadow: var(--az-effect-focus-gray);
+}

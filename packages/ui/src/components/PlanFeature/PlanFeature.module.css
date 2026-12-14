@@ -1,0 +1,78 @@
+/*
+ * PlanFeature — Figma: Pricing / Plan_feature
+ * The state class fills the colour "slots" (--_icon, --_name, --_trail); the
+ * parts read them. Every value is a token.
+ * Figma draws no interactive states: the row is static text.
+ */
+.root {
+  --_icon: var(--az-text-med-em);
+  --_name: var(--az-text-high-em);
+  --_trail: var(--az-text-med-em);
+  --az-icon-size: var(--az-space-4xl);
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-xs) var(--az-space-5xl);
+  gap: var(--az-space-xl);
+  text-align: start;
+}
+
+/* ── States (Figma "State") ────────────────────────────────────────── */
+.notAvailable {
+  --_icon: var(--az-text-base-em);
+  --_name: var(--az-text-low-em);
+  --_trail: var(--az-text-base-em);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.icon {
+  color: var(--_icon);
+}
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+}
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--az-space-xs);
+}
+.name,
+.secondaryText,
+.description,
+.trailText {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.name {
+  color: var(--_name);
+  font: var(--az-type-para-medium);
+  letter-spacing: var(--az-type-para-medium-tracking);
+}
+.secondaryText {
+  color: var(--az-text-low-em);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+}
+.description {
+  color: var(--az-text-low-em);
+  font: var(--az-type-caption-2-normal);
+  letter-spacing: var(--az-type-caption-2-normal-tracking);
+}
+.trailText {
+  flex-shrink: 0;
+  max-inline-size: 50%;
+  color: var(--_trail);
+  font: var(--az-type-para-medium);
+  letter-spacing: var(--az-type-para-medium-tracking);
+  text-align: end;
+}
+.tag {
+  flex-shrink: 0;
+}

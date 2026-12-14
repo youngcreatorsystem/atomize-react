@@ -1,0 +1,218 @@
+/*
+ * PriceCard — Figma: Pricing / Price_card
+ * A translucent card split into sections by hairlines. The variant class
+ * orders the sections; the parts are PlanFeature, Button, FeatureIcon and Tag,
+ * which bring their own styles. Every value is a token.
+ * Figma draws no states of its own: the buttons bring theirs.
+ */
+.root {
+  --_line: var(--az-outline-base-em);
+  /*
+   * Figma strokes the card and its sections inside: the hairlines are inset
+   * shadows, which take no room in the layout.
+   */
+  --_line-top: inset 0 1px 0 var(--_line);
+  --_line-bottom: inset 0 -1px 0 var(--_line);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  border-radius: var(--az-radius-big-component-lg);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-blur-base-dark),
+    var(--az-surface-special-light-s0-dark-s2)
+  );
+  box-shadow: inset 0 0 0 1px var(--_line);
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+  text-align: start;
+}
+
+/* ── Header ────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-3xl) var(--az-space-5xl);
+  box-shadow: var(--_line-bottom);
+}
+.icon {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  padding-block-end: var(--az-space-md);
+  gap: var(--az-space-md);
+}
+.emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--az-space-14xl);
+  block-size: var(--az-space-14xl);
+  padding-inline: var(--az-space-3xl);
+  border-radius: var(--az-radius-component-md);
+  background-color: var(--az-surface-primary-base-em-alpha);
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-1-semibold);
+  letter-spacing: var(--az-type-heading-1-semibold-tracking);
+  text-align: center;
+}
+.headerText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+  padding-block-start: var(--az-space-md);
+  gap: var(--az-space-5xl);
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+  gap: var(--az-space-xs);
+}
+.name,
+.description,
+.price,
+.subHeader,
+.actionDescription {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.name {
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-1-semibold);
+  letter-spacing: var(--az-type-heading-1-semibold-tracking);
+}
+.description {
+  color: var(--az-text-low-em);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--az-space-md);
+}
+.amount {
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-3-medium);
+  letter-spacing: var(--az-type-heading-3-medium-tracking);
+}
+.period {
+  color: var(--az-text-low-em);
+  font: var(--az-type-title-1-medium);
+  letter-spacing: var(--az-type-title-1-medium-tracking);
+}
+/*
+ * Figma draws the tag next to the icon. Without an icon the name would run
+ * under it: the text moves down to clear the tag (28px) and keeps its 8px.
+ */
+.belowTag {
+  padding-block-start: calc(var(--az-space-9xl) + var(--az-space-md));
+}
+/* Out of the flow, pinned to the top corner. */
+.recommended {
+  position: absolute;
+  inset-block-start: var(--az-space-xl);
+  inset-inline-end: var(--az-space-xl);
+  display: inline-flex;
+}
+
+/* ── Sub-header ────────────────────────────────────────────────────── */
+.subHeader {
+  box-sizing: border-box;
+  padding: var(--az-space-md) var(--az-space-5xl);
+  box-shadow: var(--_line-bottom);
+  color: var(--az-text-low-em);
+  font: var(--az-type-caption-2-medium);
+  letter-spacing: var(--az-type-caption-2-medium-tracking);
+}
+
+/* ── Features ──────────────────────────────────────────────────────── */
+.features {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--az-space-2xl) 0;
+  list-style: none;
+}
+
+/* ── Actions ───────────────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  gap: var(--az-space-5xl);
+}
+.actionDescription {
+  color: var(--az-text-low-em);
+  font: var(--az-type-caption-2-normal);
+  letter-spacing: var(--az-type-caption-2-normal-tracking);
+  text-align: center;
+}
+.ctas {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--az-space-xl);
+}
+/* Figma "Horizontal_CTAs": full-width buttons, one under the other. */
+.stacked {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Figma "Vertical_CTAs": buttons side by side, sharing the width. */
+.inline {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+/* ── Variants (Figma "Type") ───────────────────────────────────────── */
+/* 1: the actions close the card, above a hairline of their own. */
+.type1 .actions {
+  padding: var(--az-space-3xl) var(--az-space-5xl) var(--az-space-5xl);
+  box-shadow: var(--_line-top);
+}
+/* 2: the actions sit under the price; the hairline is the top of what follows. */
+.type2 .actions {
+  padding: var(--az-space-xl) var(--az-space-5xl);
+}
+.type2 .subHeader {
+  box-shadow: var(--_line-top), var(--_line-bottom);
+}
+.type2 .actions + .features {
+  box-shadow: var(--_line-top);
+}
+
+/*
+ * Every section is optional. Two hairlines never touch, and none is drawn
+ * against the bottom edge of the card, where the ring already is.
+ */
+.header + .actions,
+.subHeader + .actions {
+  box-shadow: none;
+}
+.header:last-child,
+.subHeader:last-child {
+  box-shadow: none;
+}
+.type2 .subHeader:last-child {
+  box-shadow: var(--_line-top);
+}
+/* Variant 2 without actions: the header's own hairline is already there. */
+.type2 .header + .subHeader {
+  box-shadow: var(--_line-bottom);
+}
+.type2 .header + .subHeader:last-child {
+  box-shadow: none;
+}
