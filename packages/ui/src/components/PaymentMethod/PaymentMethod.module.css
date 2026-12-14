@@ -1,0 +1,33 @@
+/*
+ * Figma: Payment_method. The card is drawn here so that its surface, outline
+ * and radius follow the theme; only the mark inside is generated artwork.
+ */
+.root {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--az-space-10xl);
+  padding-inline: var(--az-space-md);
+  border-radius: var(--az-radius-md);
+  background-color: var(--az-surface-special-light-s0-dark-s3);
+  box-shadow: var(--az-effect-special-sm);
+  vertical-align: middle;
+}
+.art {
+  width: auto;
+  height: var(--_art-height);
+}
+
+@media (forced-colors: active) {
+  .root {
+    /* The outline is a masked gradient, which forced colours drop. */
+    border: 1px solid CanvasText;
+  }
+}

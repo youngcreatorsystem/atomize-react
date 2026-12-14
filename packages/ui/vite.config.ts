@@ -23,7 +23,7 @@ export default defineConfig({
       cssFileName: 'styles',
     },
     rolldownOptions: {
-      external: [/^react($|\/)/, /^react-dom($|\/)/, /^radix-ui($|\/)/, /^@radix-ui\//, 'clsx'],
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^radix-ui($|\/)/, /^@radix-ui\//, 'clsx', 'uqr'],
       output: {
         preserveModules: true,
         preserveModulesRoot: 'src',

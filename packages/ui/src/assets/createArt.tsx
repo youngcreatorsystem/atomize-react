@@ -12,7 +12,10 @@ export interface ArtProps extends Omit<SVGAttributes<SVGSVGElement>, 'children'>
   label?: string;
 }
 
-export type ArtComponent = ForwardRefExoticComponent<ArtProps & RefAttributes<SVGSVGElement>>;
+export type ArtComponent = ForwardRefExoticComponent<ArtProps & RefAttributes<SVGSVGElement>> & {
+  /** Width and height the artwork is drawn at in Figma, in px. */
+  readonly box: readonly [number, number];
+};
 
 /** d = path, r = evenodd, o = opacity, f = fill colour, g = gradient index, i = image index. */
 export interface ArtShape {
@@ -215,5 +218,5 @@ export function createArt(
     );
   });
   Art.displayName = displayName;
-  return Art;
+  return Object.assign(Art, { box });
 }

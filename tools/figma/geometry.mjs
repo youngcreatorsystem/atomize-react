@@ -47,6 +47,34 @@ export function blobToPath(buf, t = IDENTITY) {
   return out.join('');
 }
 
+/** Inside an instance Figma addresses a node by its `overrideKey` when it has one. */
+const keyOf = (node) => gid(node.overrideKey ?? node.guid);
+
+/**
+ * What an instance changes in its master, by node path: the values Figma
+ * derived for the instance's size (geometry, transforms), then the explicit overrides.
+ */
+function overridesOf(instance) {
+  const map = new Map();
+  for (const list of [instance.derivedSymbolData, instance.symbolData?.symbolOverrides]) {
+    for (const { guidPath, ...props } of list ?? []) {
+      const key = (guidPath?.guids ?? []).map(gid).join('/');
+      map.set(key, { ...map.get(key), ...props });
+    }
+  }
+  return map;
+}
+
+/** A master's node as the enclosing instances show it. */
+function resolve(node, scopes) {
+  let resolved = node;
+  for (let i = scopes.length - 1; i >= 0; i--) {
+    const props = scopes[i].map.get([...scopes[i].prefix, keyOf(node)].join('/'));
+    if (props) resolved = { ...resolved, ...props };
+  }
+  return resolved;
+}
+
 const visiblePaints = (list) => (list ?? []).filter((p) => p.visible !== false && (p.opacity ?? 1) > 0);
 
 /**
@@ -63,7 +91,8 @@ export function collectShapes(
   { rootTransform = IDENTITY, skipRoot = false } = {},
 ) {
   const shapes = [];
-  const visit = (node, transform, opacity, isRoot) => {
+  const visit = (raw, transform, opacity, isRoot, scopes = []) => {
+    const node = resolve(raw, scopes);
     // A mask layer only shapes what its siblings show; it is never painted itself.
     if (node.visible === false || node.mask) return;
     const t = isRoot ? rootTransform : multiply(transform, node.transform ?? IDENTITY);
@@ -95,10 +124,16 @@ export function collectShapes(
     }
     if (node.type === 'INSTANCE') {
       const master = doc.byId.get(gid(node.symbolData?.symbolID));
-      if (master) for (const k of doc.kids(master)) visit(k, t, alpha, false);
+      if (!master) return;
+      // Outer instances win over inner ones, so the new scope goes first.
+      const inner = [
+        { map: overridesOf(node), prefix: [] },
+        ...scopes.map((scope) => ({ map: scope.map, prefix: [...scope.prefix, keyOf(raw)] })),
+      ];
+      for (const k of doc.kids(master)) visit(k, t, alpha, false, inner);
       return;
     }
-    for (const k of doc.kids(node)) visit(k, t, alpha, false);
+    for (const k of doc.kids(node)) visit(k, t, alpha, false, scopes);
   };
   visit(rootNode, IDENTITY, 1, true);
   return shapes;

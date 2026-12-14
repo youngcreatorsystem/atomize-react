@@ -15,6 +15,22 @@ export default tseslint.config(
     rules: {
       '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      // Our form controls render a native control: a label wrapping one is associated.
+      'jsx-a11y/label-has-associated-control': [
+        'error',
+        {
+          controlComponents: [
+            'Checkbox',
+            'Radio',
+            'Toggle',
+            'Input',
+            'Textarea',
+            'FloatingInput',
+            'DigitInput',
+          ],
+          depth: 3,
+        },
+      ],
       // Design tokens only: a raw colour in a component is a bug.
       'no-restricted-syntax': [
         'error',

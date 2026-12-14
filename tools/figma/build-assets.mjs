@@ -49,9 +49,8 @@ const FILES = {
   ],
   payment: [
     // The card around the mark is drawn in CSS (its radius follows the theme): keep the mark only.
-    { set: 'Payment_method', prefix: 'Payment', registry: 'paymentArt', inset: 8 },
+    { set: 'Payment_method', prefix: 'Payment', registry: 'paymentArt', content: true },
   ],
-  qr: [{ set: 'QR_code', prefix: 'QrCode', registry: 'qrCodeArt' }],
 };
 
 /** Raster fills are embedded at this multiple of the size they are drawn at. */
@@ -176,7 +175,10 @@ for (const [file, entries] of Object.entries(FILES)) {
       if (!set) throw new Error(`Component set "${entry.set}" not found`);
       for (const variant of doc.kids(set).filter((k) => k.type === 'SYMBOL')) {
         const value = variant.name.split('=').pop().trim();
-        const art = build(variant, `${entry.prefix}${entry.rename?.[value] ?? pascal(value)}`, entry);
+        // `content`: the variant is only a frame around one layer, which is the artwork.
+        const source = entry.content ? doc.kids(variant).find((k) => k.visible !== false) : variant;
+        const art = build(source, `${entry.prefix}${entry.rename?.[value] ?? pascal(value)}`, entry);
+        art.figma = variant.name;
         arts.push(art);
         members.push([entry.keys?.[value] ?? kebab(value), art.name]);
       }

@@ -1,0 +1,231 @@
+/*
+ * Toggle — Figma: Toggle / Toggle
+ * A transparent native <input type="checkbox" role="switch"> covers the frame
+ * and carries state, focus and the hit area; `.base`, right after it, is what
+ * Figma draws (Base › Toggle › Pointer) and reads the state from the input.
+ * Private custom properties (--_*) are the slots.
+ */
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  /* The Figma frame: a little larger than the switch, and never under 24px tall. */
+  width: var(--_width);
+  height: var(--_height);
+  vertical-align: middle;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Figma "Base": the bezel around the track. */
+.base {
+  --_bezel: linear-gradient(to bottom, var(--az-surface-s3), var(--az-surface-s1));
+  --_track: var(--az-surface-disabled-med-em);
+  --_ring: none;
+  --_mark: var(--az-text-primary-high-em);
+  --_travel: calc(var(--_track-width) - 2 * var(--_track-padding) - var(--_thumb-width));
+  --_offset: 0;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 0.1875rem; /* raw: 3px, Figma hard-codes the bezel */
+  border-radius: var(--_base-radius);
+  background-image: var(--_bezel);
+  /* Pointer events fall through to the input underneath. */
+  pointer-events: none;
+}
+
+/* Figma "Toggle": the track. */
+.track {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--_track-width);
+  height: var(--_track-height);
+  padding-inline: var(--_track-padding);
+  border-radius: var(--_track-radius);
+  background-color: var(--_track);
+  box-shadow: var(--_ring);
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/* Figma "Pointer": the thumb. */
+.thumb {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: linear-gradient(to bottom, var(--az-surface-special-light-s0-dark-s3), var(--az-surface-s3));
+  --_outline-width: 2px; /* raw: Figma stroke weight, inside */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--_thumb-width);
+  height: var(--_thumb-height);
+  margin-inline-start: var(--_offset);
+  border-radius: var(--_thumb-radius);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-dark-s0-light-s3),
+    var(--az-surface-special-light-s0-dark-s4)
+  );
+  box-shadow: var(--az-effect-small-dark-shadow);
+  color: var(--_mark);
+  transition: margin-inline-start 150ms ease;
+}
+
+/* ── Marks ─────────────────────────────────────────────────────────── */
+.check,
+.dash {
+  display: none;
+  flex-shrink: 0;
+}
+.check {
+  width: var(--_check-width);
+  height: var(--_check-height);
+  fill: currentColor;
+}
+.dash {
+  width: var(--_dash-width);
+  height: var(--_dash-height);
+  border-radius: var(--az-radius-round);
+  background-color: currentColor;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.sm,
+.md {
+  --_check-width: 0.5rem; /* raw: 8px, Figma vector */
+  --_check-height: 0.375rem; /* raw: 6px, Figma vector */
+  --_dash-width: 0.5rem; /* raw: 8px, Figma vector */
+  --_dash-height: 0.125rem; /* raw: 2px, Figma vector */
+}
+.sm {
+  --_width: var(--az-space-12xl);
+  --_height: var(--az-space-9xl);
+  --_base-radius: var(--az-radius-component-md);
+  --_track-width: var(--az-space-10xl);
+  --_track-height: var(--az-space-4xl);
+  --_track-padding: var(--az-space-xxs);
+  --_track-radius: var(--az-radius-component-xs);
+  --_thumb-width: var(--az-space-4xl);
+  --_thumb-height: var(--az-space-2xl);
+  --_thumb-radius: var(--az-radius-component-xxs);
+}
+.md {
+  --_width: var(--az-space-14xl);
+  --_height: var(--az-space-9xl);
+  --_base-radius: var(--az-radius-component-md);
+  --_track-width: var(--az-space-12xl);
+  --_track-height: var(--az-space-6xl);
+  --_track-padding: var(--az-space-xxs);
+  --_track-radius: var(--az-radius-component-sm);
+  --_thumb-width: var(--az-space-6xl);
+  --_thumb-height: var(--az-space-4xl);
+  --_thumb-radius: var(--az-radius-component-xs);
+}
+.lg {
+  --_width: var(--az-space-16xl);
+  --_height: var(--az-space-10xl);
+  --_base-radius: var(--az-radius-component-md);
+  --_track-width: var(--az-space-14xl);
+  --_track-height: var(--az-space-8xl);
+  --_track-padding: 0.1875rem; /* raw: 3px, Figma hard-codes it at this size */
+  --_track-radius: var(--az-radius-component-sm);
+  --_thumb-width: var(--az-space-8xl);
+  --_thumb-height: var(--az-space-5xl);
+  --_thumb-radius: var(--az-radius-component-xs);
+  --_check-width: 0.5625rem; /* raw: 9px, Figma vector */
+  --_check-height: 0.4375rem; /* raw: 7px, Figma vector */
+  --_dash-width: 0.625rem; /* raw: 10px, Figma vector */
+  --_dash-height: 0.125rem; /* raw: 2px, Figma vector */
+}
+.mobile {
+  --_width: var(--az-space-18xl);
+  --_height: var(--az-space-12xl);
+  --_base-radius: var(--az-radius-component-lg);
+  --_track-width: var(--az-space-16xl);
+  --_track-height: var(--az-space-10xl);
+  --_track-padding: var(--az-space-xs);
+  --_track-radius: var(--az-radius-component-md);
+  --_thumb-width: var(--az-space-10xl);
+  --_thumb-height: var(--az-space-7xl);
+  --_thumb-radius: var(--az-radius-component-xs);
+  --_check-width: 0.75rem; /* raw: 12px, Figma vector */
+  --_check-height: 0.5625rem; /* raw: 9px, Figma vector */
+  --_dash-width: 0.75rem; /* raw: 12px, Figma vector */
+  --_dash-height: 0.15625rem; /* raw: 2.5px, Figma vector */
+}
+
+/* ── On (Figma "Type" switch_ON) ───────────────────────────────────── */
+.input:checked + .base {
+  --_track: var(--az-surface-primary-med-em);
+  --_offset: var(--_travel);
+}
+.input:checked + .base .check {
+  display: block;
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+/* Figma draws no hover or pressed state for the toggle. */
+/* Focus/primary replaces the bezel: the ring is exactly as wide. */
+.input:focus-visible + .base {
+  --_bezel: none;
+  --_ring: var(--az-effect-focus-primary);
+}
+.input:focus-visible + .base .track {
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+}
+.input:disabled {
+  cursor: not-allowed;
+}
+.input:disabled + .base {
+  --_bezel: none;
+  --_track: var(--az-surface-disabled-med-em);
+  --_mark: var(--az-text-base-em);
+}
+/* A switch that is off and disabled shows a dash on the thumb. */
+.input:disabled:not(:checked) + .base .dash {
+  display: block;
+}
+
+/*
+ * Forced colours drop fills, gradients and shadows: system colours keep the
+ * track, the thumb and the dash visible (the check is an SVG and follows `color`).
+ */
+@media (forced-colors: active) {
+  .track,
+  .thumb {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .dash {
+    background-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
+}

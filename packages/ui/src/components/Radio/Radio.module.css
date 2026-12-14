@@ -1,0 +1,148 @@
+/*
+ * Radio — Figma: Radio buttons / Radio
+ * A transparent native <input type="radio"> covers the control and carries
+ * state, focus and the hit area; `.box`, right after it, is what Figma draws and
+ * reads the state from the input. Private custom properties (--_*) are the slots.
+ */
+.root {
+  /* Never a target under 24px: the small size is 20px, so the input overflows it. */
+  --_hit: max(var(--_size), var(--az-space-7xl));
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  vertical-align: middle;
+}
+
+.input {
+  position: absolute;
+  inset-block-start: calc((var(--_size) - var(--_hit)) / 2);
+  inset-inline-start: calc((var(--_size) - var(--_hit)) / 2);
+  width: var(--_hit);
+  height: var(--_hit);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.box {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_fill: transparent;
+  --_fill-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-dark-s0-light-s2),
+    var(--az-surface-special-light-s0-dark-s4)
+  );
+  --_stroke: var(--az-outline-med-em);
+  --_outline: linear-gradient(var(--_stroke), var(--_stroke));
+  --_outline-width: 2px; /* raw: Figma stroke weight, inside */
+  --_shadow: var(--az-effect-component-effect-primary-default);
+  --_backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+  --_dot: var(--az-text-primary-on-primary);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--_box);
+  height: var(--_box);
+  border-radius: var(--az-radius-round);
+  background-color: var(--_fill);
+  background-image: var(--_fill-image);
+  box-shadow: var(--_shadow);
+  backdrop-filter: var(--_backdrop);
+  /* Pointer events fall through to the input underneath. */
+  pointer-events: none;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.dot {
+  display: none;
+  flex-shrink: 0;
+  width: 0.5rem; /* raw: 8px, Figma ellipse, the same in both sizes */
+  height: 0.5rem; /* raw: 8px, Figma ellipse, the same in both sizes */
+  border-radius: var(--az-radius-round);
+  background-color: var(--_dot);
+  box-shadow: var(--az-effect-small-dark-shadow);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.sm {
+  --_size: var(--az-space-5xl);
+  --_box: var(--az-space-4xl);
+}
+.md {
+  --_size: var(--az-space-7xl);
+  --_box: var(--az-space-5xl);
+}
+
+/* ── Active (Figma "State") ────────────────────────────────────────── */
+.input:checked + .box {
+  --_fill: var(--az-surface-primary-med-em);
+  --_fill-image: none;
+  --_outline: none;
+}
+.input:checked + .box .dot {
+  display: block;
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+/* Figma draws hover for the inactive radio only. */
+@media (hover: hover) {
+  .input:hover:not(:disabled, :checked) + .box {
+    --_stroke: var(--az-outline-primary-low-em-alpha);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover. */
+.input:active:not(:disabled, :checked) + .box {
+  --_stroke: var(--az-outline-primary-low-em-alpha);
+}
+/* Focus/primary takes the place of the resting effect. */
+.input:focus-visible + .box {
+  --_shadow: var(--az-effect-focus-primary);
+  --_backdrop: none;
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+}
+.input:disabled {
+  cursor: not-allowed;
+}
+.input:disabled + .box {
+  --_fill: var(--az-surface-disabled-med-em);
+  --_fill-image: none;
+  --_outline: none;
+  --_dot: var(--az-surface-disabled-base-em);
+}
+
+/*
+ * Forced colours drop fills, gradients and shadows: system colours keep the
+ * edge of the circle and the dot visible.
+ */
+@media (forced-colors: active) {
+  .box {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .dot {
+    background-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
+  }
+}
