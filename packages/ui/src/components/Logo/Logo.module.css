@@ -1,0 +1,22 @@
+/*
+ * Logo, Logomark, Logotype — Figma: Logo page.
+ * The artwork is generated SVG; these rules only size and align it.
+ * `--_size` is the height of the mark; everything else follows from it.
+ */
+.root {
+  --_size: 12rem; /* raw: Figma draws the logo at 192px and defines no size scale */
+
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--_size);
+  vertical-align: middle;
+}
+.art {
+  width: auto;
+  height: 100%;
+}
+/* Logomark + Logotype: 48px apart on a 192px tall logo. */
+.logo {
+  gap: calc(var(--_size) / 4);
+}

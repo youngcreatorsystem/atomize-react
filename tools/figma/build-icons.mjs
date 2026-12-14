@@ -7,10 +7,11 @@
  * Requires the local decode (.figma/decoded). The generated files are committed,
  * so CI never needs the Figma source.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { cssColor, gid, loadDocument } from './lib.mjs';
+import { gid, loadDocument } from './lib.mjs';
+import { createPainter } from './paint.mjs';
 import { loadBlobs, collectShapes, coverage } from './geometry.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -66,44 +67,7 @@ for (const node of doc.nodes) {
  * in several colours (Add, Verification tick, brand logos): those keep their own
  * paints, bound to design tokens wherever Figma binds them to a variable.
  */
-const variables = JSON.parse(readFileSync(join(root, 'tokens/figma/variables.json'), 'utf8'));
-const tokenMeta = JSON.parse(
-  readFileSync(join(root, 'packages/ui/src/tokens/generated/tokens.json'), 'utf8'),
-);
-const cssVarById = new Map();
-for (const collection of variables.collections) {
-  const generated = tokenMeta.collections.find((c) => c.name === collection.name);
-  for (const variable of collection.variables) {
-    const token = generated?.tokens.find((t) => t.name === variable.name);
-    if (token) cssVarById.set(variable.id, token.cssVar);
-  }
-}
-const colorOf = (color, colorVar) => {
-  const id = colorVar?.value?.alias?.guid ? gid(colorVar.value.alias.guid) : null;
-  const cssVar = id ? cssVarById.get(id) : null;
-  return cssVar ? `var(${cssVar})` : cssColor(color);
-};
-const round2 = (n) => Math.round(n * 100) / 100;
-const solidKey = (paint) =>
-  [paint.color.r, paint.color.g, paint.color.b].map((v) => Math.round(v * 255)).join(',');
-
-/** End points of a Figma linear gradient, in icon coordinates. */
-function gradientPoints(paint, shape) {
-  const { m00, m01, m02, m10, m11, m12 } = paint.transform;
-  const det = m00 * m11 - m01 * m10;
-  // Figma stores the matrix from the node's unit square to gradient space, where the ramp runs along x.
-  const toNode = (x, y) => [
-    (m11 * (x - m02) - m01 * (y - m12)) / det,
-    (-m10 * (x - m02) + m00 * (y - m12)) / det,
-  ];
-  const t = shape.transform;
-  const toIcon = ([x, y]) => {
-    const px = x * shape.node.size.x;
-    const py = y * shape.node.size.y;
-    return [round2(t.m00 * px + t.m01 * py + t.m02), round2(t.m10 * px + t.m11 * py + t.m12)];
-  };
-  return [...toIcon(toNode(0, 0.5)), ...toIcon(toNode(1, 0.5))];
-}
+const { colorOf, gradientPoints, round2, solidKey } = createPainter(root);
 
 function paintShapes(shapes) {
   const base = (s) => ({

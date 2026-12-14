@@ -29,3 +29,5 @@ export * from './icons';
 
 // Components
 export * from './components/Button';
+export * from './components/IconButton';
+export * from './components/Logo';

@@ -23,7 +23,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
-    "figma:token": "node tools/figma/token.mjs"
+    "figma:token": "node tools/figma/token.mjs",
+    "assets:build": "node tools/figma/build-assets.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

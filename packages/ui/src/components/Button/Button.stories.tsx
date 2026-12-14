@@ -1,5 +1,5 @@
 import { defineStories, Labeled, Row, Stack, type Story } from '@atomize/story';
-import { IconArrowRight, IconCheck, IconPlus, IconSearch } from '../../icons';
+import { IconArrowRight, IconCheck, IconPlus } from '../../icons';
 import {
   Button,
   buttonSizes,
@@ -156,17 +156,6 @@ export default defineStories<ButtonProps>({
             </Labeled>
           ))}
         </Stack>
-      ),
-    },
-    {
-      name: 'Icon only',
-      description: 'Without a label the button needs aria-label.',
-      controls: false,
-      render: () => (
-        <Row>
-          <Button variant="secondary" leftIcon={<IconSearch />} aria-label="Search" />
-          <Button variant="quaternary" leftIcon={<IconPlus />} aria-label="Add" />
-        </Row>
       ),
     },
     {

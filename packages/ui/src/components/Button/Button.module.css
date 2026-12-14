@@ -51,6 +51,18 @@
   width: 100%;
 }
 
+/*
+ * Square, icon-only layout — Figma: Buttons / Icon_button. Used by IconButton,
+ * which shares every variant and state with Button but draws a larger icon.
+ */
+.iconOnly {
+  --az-icon-size: var(--_icon-only);
+
+  width: var(--_height);
+  padding: 0;
+  flex-shrink: 0;
+}
+
 /* ── Slots ─────────────────────────────────────────────────────────── */
 .left,
 .right {
@@ -88,6 +100,7 @@
 
 /* ── Sizes ─────────────────────────────────────────────────────────── */
 .xs {
+  --_icon-only: var(--az-space-3xl);
   --_height: var(--az-space-7xl);
   --_padding-inline: var(--az-space-sm);
   --_gap: var(--az-space-zero);
@@ -102,6 +115,7 @@
   --_tracking: var(--az-type-caption-1-medium-tracking);
 }
 .sm {
+  --_icon-only: var(--az-space-4xl);
   --_height: var(--az-space-10xl);
   --_padding-inline: var(--az-space-md);
   --_gap: var(--az-space-xxs);
@@ -116,6 +130,7 @@
   --_tracking: var(--az-type-caption-2-medium-tracking);
 }
 .md {
+  --_icon-only: var(--az-space-5xl);
   --_height: var(--az-space-12xl);
   --_padding-inline: var(--az-space-lg);
   --_gap: var(--az-space-xxs);
@@ -130,6 +145,7 @@
   --_tracking: var(--az-type-body-1-medium-tracking);
 }
 .lg {
+  --_icon-only: var(--az-space-7xl);
   --_height: var(--az-space-14xl);
   --_padding-inline: var(--az-space-xl);
   --_gap: var(--az-space-xxs);
@@ -144,6 +160,7 @@
   --_tracking: var(--az-type-body-2-medium-tracking);
 }
 .xl {
+  --_icon-only: var(--az-space-9xl);
   --_height: var(--az-space-16xl);
   --_padding-inline: var(--az-space-2xl);
   --_gap: var(--az-space-xxs);
