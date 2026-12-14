@@ -1,2 +1,9 @@
 export { listItemLeadSizes, type ListItemContentProps, type ListItemLeadSize } from './content';
-export { ListItem, listItemSizes, type ListItemProps, type ListItemSize } from './ListItem';
+export {
+  ListItem,
+  listItemSizes,
+  listItemVariants,
+  type ListItemProps,
+  type ListItemSize,
+  type ListItemVariant,
+} from './ListItem';

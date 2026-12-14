@@ -1,8 +1,6 @@
 import { forwardRef, type ReactNode } from 'react';
 import { Select as SelectPrimitive } from 'radix-ui';
-import clsx from 'clsx';
 import { ListItem, type ListItemProps } from '../ListItem';
-import menuStyles from '../Menu/Menu.module.css';
 
 export interface SelectItemProps extends Omit<
   ListItemProps,
@@ -34,7 +32,7 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
 ) {
   return (
     <SelectPrimitive.Item asChild value={value} disabled={disabled} textValue={textValue}>
-      <ListItem ref={ref} interactive className={clsx(menuStyles.item, className)} {...rest}>
+      <ListItem ref={ref} variant="menu" interactive className={className} {...rest}>
         <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       </ListItem>
     </SelectPrimitive.Item>

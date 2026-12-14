@@ -48,5 +48,27 @@
     "accountAvatar": {
       "node": "22108:27780"
     }
+  },
+  "Settings": {
+    "profile": {
+      "image": "5cc3f3966c9f2fc86b9280ed6a5516be44567f80",
+      "in": "22109:30356",
+      "size": [40, 40]
+    },
+    "rosalieBrooks": {
+      "image": "6cd6d2bf4acbb8893fe16aaeaf1e8665398b9c27",
+      "in": "16115:26376",
+      "size": [40, 40]
+    },
+    "jordanBlake": {
+      "image": "da90b4e63b4b3c871de51dfb33e51a4d106a3ca9",
+      "in": "16115:26537",
+      "size": [40, 40]
+    },
+    "emilyAnderson": {
+      "image": "40c3c4bba428257f6d6b5cfb3db5d7894727cb79",
+      "in": "16115:26826",
+      "size": [40, 40]
+    }
   }
 }

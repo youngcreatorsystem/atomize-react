@@ -158,7 +158,7 @@ describe('Select', () => {
     expect(trigger()).toHaveAttribute('aria-expanded', 'true');
     expect(trigger()).toHaveAttribute('aria-controls', list.id);
     expect(screen.getAllByRole('option')).toHaveLength(4);
-    expect(option('Polygon')).toHaveClass('root', 'md', 'interactive', 'item');
+    expect(option('Polygon')).toHaveClass('root', 'md', 'menu', 'interactive');
     expect(option('Polygon')).toHaveTextContent('Polygon Layer 2 New');
     expect(option('Solana')).toHaveAttribute('aria-disabled', 'true');
   });
@@ -480,7 +480,7 @@ describe('Select', () => {
       </Select>,
     );
     expect(ref.current).toBe(screen.getByTestId('eth'));
-    expect(ref.current).toHaveClass('root', 'item', 'row');
+    expect(ref.current).toHaveClass('root', 'menu', 'row');
     expect(ref.current).toHaveAttribute('role', 'option');
   });
 

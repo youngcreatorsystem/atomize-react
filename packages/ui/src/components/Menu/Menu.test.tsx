@@ -84,7 +84,7 @@ describe('Menu', () => {
     const user = userEvent.setup();
     render(<Fixture />);
     await user.click(trigger());
-    expect(item('Profile')).toHaveClass('root', 'md', 'interactive', 'item');
+    expect(item('Profile')).toHaveClass('root', 'md', 'menu', 'interactive');
     expect(item(/Activity/)).toHaveTextContent('02');
   });
 
@@ -309,7 +309,7 @@ describe('Menu', () => {
     const link = item('Profile');
     expect(link.tagName).toBe('A');
     expect(link).toHaveAttribute('href', '#profile');
-    expect(link).toHaveClass('root', 'item');
+    expect(link).toHaveClass('root', 'menu');
   });
 
   it('portals into the given container', () => {

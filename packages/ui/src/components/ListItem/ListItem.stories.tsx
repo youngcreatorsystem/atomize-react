@@ -17,7 +17,7 @@ import { Toggle } from '../Toggle';
 import { Token } from '../Token';
 import { Wallet } from '../Wallet';
 import { listItemLeadSizes } from './content';
-import { ListItem, listItemSizes, type ListItemProps, type ListItemSize } from './ListItem';
+import { ListItem, listItemSizes, listItemVariants, type ListItemProps, type ListItemSize } from './ListItem';
 
 const avatar =
   'data:image/svg+xml,' +
@@ -106,13 +106,15 @@ export default defineStories<ListItemProps>({
   usage: [
     'It is the building block of Menu, Select and of any list of entries. On its own it is a plain row: give it meaning with the element you render it as.',
     'For a row that does something, render a link or a button with asChild: <ListItem asChild><a href="/profile">Profile</a></ListItem>. The hover and pressed states come with it.',
+    'In a panel of links or actions that is not a Menu (an account panel, a popover), use variant="menu": the tighter, rounded rows Figma draws inside a Dropmenu. Menu and Select set it themselves.',
     'Mark the current entry with active, and say so to assistive technology too (aria-current on a link, aria-pressed on a button).',
     'Controls placed in a slot (a Checkbox as lead action, a Button at the end) stay independent: do not also make the whole row a link or a button, interactive content cannot be nested.',
   ],
   figma: { page: 'List', components: ['List'] },
-  args: { children: 'Primary', size: 'md', leadSize: 'md' },
+  args: { children: 'Primary', size: 'md', variant: 'list', leadSize: 'md' },
   controls: {
     size: { type: 'radio', options: listItemSizes },
+    variant: { type: 'radio', options: listItemVariants },
     leadSize: { type: 'radio', options: listItemLeadSizes },
     children: { type: 'text', description: 'Primary text.' },
     secondaryText: { type: 'text' },
@@ -272,6 +274,26 @@ export default defineStories<ListItemProps>({
           </ListItem>
           <ListItem asChild leftIcon={<IconSettings />} rightIcon={<IconChevronRight />}>
             <a href="#settings">Settings</a>
+          </ListItem>
+        </nav>
+      ),
+    },
+    {
+      name: 'Menu rows',
+      description:
+        'variant="menu": what Figma\'s Dropmenu overrides on the rows it holds, 8px above and below and rounded corners. Menu and Select use it; set it yourself in a panel of your own.',
+      layout: 'padded',
+      controls: false,
+      render: () => (
+        <nav aria-label="Account" style={column}>
+          <ListItem asChild variant="menu" leftIcon={<IconUser />}>
+            <a href="#profile">Profile</a>
+          </ListItem>
+          <ListItem asChild variant="menu" active aria-current="page" leftIcon={<IconSettings />}>
+            <a href="#settings">Settings</a>
+          </ListItem>
+          <ListItem asChild variant="menu" leftIcon={<IconActivity />}>
+            <button type="button">Activity</button>
           </ListItem>
         </nav>
       ),

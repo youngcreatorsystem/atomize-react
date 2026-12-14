@@ -15,10 +15,20 @@ export const listItemSizes = ['md', 'lg', 'xl'] as const;
 
 export type ListItemSize = (typeof listItemSizes)[number];
 
+export const listItemVariants = ['list', 'menu'] as const;
+
+export type ListItemVariant = (typeof listItemVariants)[number];
+
 export interface ListItemProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>, ListItemContentProps {
   /** Paddings, gaps, icon and image sizes and type scale. */
   size?: ListItemSize;
+  /**
+   * `menu` is the look Figma's Dropmenu gives the rows it holds, in a menu, a
+   * select or a panel of links: 8px above and below whatever the size, and
+   * rounded corners. `Menu` and `Select` set it on their items.
+   */
+  variant?: ListItemVariant;
   /**
    * Marks the row as the current one (Figma State "active"): the selected
    * entry of a list, the page you are on. It only paints: expose the state too,
@@ -46,13 +56,23 @@ export interface ListItemProps
  * text group, icons, tags and actions at the end. Three sizes.
  */
 export const ListItem = forwardRef<HTMLDivElement, ListItemProps>(function ListItem(
-  { size = 'md', leadSize = 'md', active = false, interactive, asChild = false, className, ...props },
+  {
+    size = 'md',
+    variant = 'list',
+    leadSize = 'md',
+    active = false,
+    interactive,
+    asChild = false,
+    className,
+    ...props
+  },
   ref,
 ) {
   const [{ children, ...slots }, rest] = splitListItemContent(props);
   const classes = clsx(
     styles.root,
     styles[size],
+    variant === 'menu' && styles.menu,
     (interactive ?? asChild) && styles.interactive,
     active && styles.active,
     className,

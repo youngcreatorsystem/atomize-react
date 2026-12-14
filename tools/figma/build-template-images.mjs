@@ -2,7 +2,11 @@
 /**
  * Generates the photographs the example screens (Figma: "Example Screens")
  * place directly on the canvas, for the templates that rebuild those screens.
- *   tools/figma/template-images.json      which layer goes to which template
+ *   tools/figma/template-images.json      which picture goes to which template:
+ *     { "node": "<id>" }                               the image fill of a layer
+ *     { "image": "<hash>", "in": "<id>", "size": [w, h] }  a fill overridden inside
+ *       the instance "in" (an avatar, say), which is no layer of its own; "size"
+ *       is the size Figma draws it at
  *   → packages/ui/src/templates/<Template>/images/<name>.webp
  *   → packages/ui/src/templates/<Template>/images.ts   (name → URL)
  *
@@ -49,11 +53,22 @@ for (const [template, images] of Object.entries(manifest)) {
   mkdirSync(outDir, { recursive: true });
 
   const lines = [];
-  for (const [name, { node: id, alt }] of Object.entries(images)) {
+  for (const [name, entry] of Object.entries(images)) {
+    const { alt } = entry;
+    const id = entry.node ?? entry.in;
     const node = byId.get(id);
     if (!node) throw new Error(`${template}.${name}: node ${id} not found`);
-    const paint = (node.fillPaints ?? []).find((p) => p.type === 'IMAGE' && p.visible !== false);
-    if (!paint) throw new Error(`${template}.${name}: node ${id} has no image fill`);
+    let paint;
+    let drawn;
+    if (entry.node) {
+      paint = (node.fillPaints ?? []).find((p) => p.type === 'IMAGE' && p.visible !== false);
+      drawn = [node.size.x, node.size.y];
+    } else {
+      const overridden = (node.symbolData?.symbolOverrides ?? []).flatMap((o) => o.fillPaints ?? []);
+      paint = overridden.find((p) => p.type === 'IMAGE' && p.visible !== false && hashOf(p) === entry.image);
+      drawn = entry.size;
+    }
+    if (!paint) throw new Error(`${template}.${name}: node ${id} has no such image fill`);
     const source = join(imagesDir, hashOf(paint));
     if (!existsSync(source))
       throw new Error(`Image ${hashOf(paint)} not found: unzip the .fig images into .figma/extracted/images`);
@@ -75,7 +90,7 @@ for (const [template, images] of Object.entries(manifest)) {
       }
     }
     // Keep enough pixels for the longer side of the layer, never upscale.
-    const want = [node.size.x * SCALE, node.size.y * SCALE];
+    const want = [drawn[0] * SCALE, drawn[1] * SCALE];
     const ratio = shown ? Math.max(want[0] / shown[0], want[1] / shown[1]) : 1;
     const resize = shown && ratio < 1 ? ['-resize', String(Math.ceil(shown[0] * ratio)), '0'] : [];
     // `heroPhoto` → hero-photo.webp
@@ -91,7 +106,7 @@ for (const [template, images] of Object.entries(manifest)) {
     ]);
     total += statSync(out).size;
     lines.push(
-      `/** Figma: ${node.name} (${id}), drawn ${Math.round(node.size.x)}×${Math.round(node.size.y)}.${alt ? ` ${alt}` : ''} */`,
+      `/** Figma: ${entry.node ? '' : 'a fill inside '}${node.name} (${id}), drawn ${Math.round(drawn[0])}×${Math.round(drawn[1])}.${alt ? ` ${alt}` : ''} */`,
       `export { default as ${name} } from './images/${file}.webp';`,
     );
   }

@@ -1,6 +1,6 @@
 /*
  * Menu — Figma: List / Dropmenu.
- * The surface and what it holds (.surface, .search, .scroller, .list, .item)
+ * The surface and what it holds (.surface, .search, .scroller, .list)
  * are shared with Select, whose list of options is the same panel.
  */
 .surface {
@@ -60,10 +60,4 @@
 .content .list {
   inline-size: 0;
   min-inline-size: 100%;
-}
-
-/* What Dropmenu overrides on the List rows it holds: tighter padding and rounded corners. */
-.surface .item {
-  padding-block: var(--az-space-md);
-  border-radius: var(--az-radius-component-lg);
 }

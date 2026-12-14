@@ -239,6 +239,13 @@
   --_tracking-description: var(--az-type-para-normal-tracking);
 }
 
+/* What Figma's Dropmenu overrides on the List rows it holds: tighter padding and rounded corners. */
+.menu {
+  --_pad-block: var(--az-space-md);
+
+  border-radius: var(--az-radius-component-lg);
+}
+
 /* ── States ────────────────────────────────────────────────────────── */
 @media (hover: hover) {
   .interactive:hover:not(:disabled, [aria-disabled='true'], [data-disabled]) {

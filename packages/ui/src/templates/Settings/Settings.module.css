@@ -1,0 +1,285 @@
+/*
+ * Settings — Figma: Example Screens / "Example 2 — Settings" (22109:30347).
+ * Page layout only: the rail is a Sidebar, the navigation of the settings two
+ * SidebarNav, the table a Table, and the rows of the account menu ListItems.
+ * This sheet places them and draws what Figma draws by hand in the frame: the
+ * surfaces of the two side panels, the page header, the "Invite" card and the
+ * panel of the account menu. Every value is a token.
+ */
+.root {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas: 'rail panel content';
+  align-items: start;
+  box-sizing: border-box;
+  /* The frame is one screen: 1728×1040. */
+  min-block-size: 100dvh;
+  background-color: var(--az-surface-special-light-s1-dark-s2);
+  color: var(--az-text-high-em);
+}
+
+/* ── Rail (Figma "Sidebar", State=collapsed) ───────────────────────── */
+/*
+ * The Sidebar fills the height of what holds it: this box is one screen tall
+ * and stays in place while the page scrolls. It carries the fill Figma
+ * overrides onto the instance, which has none of its own.
+ */
+.rail {
+  position: sticky;
+  inset-block-start: 0;
+  grid-area: rail;
+  block-size: 100dvh;
+  background-color: var(--az-surface-special-light-s1-dark-s2);
+}
+
+/* The avatar of the rail opens the account menu: a round button around it. */
+.accountTrigger {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--az-radius-round);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Settings navigation (Figma "Sidebar", State=expanded, sections only) ── */
+/*
+ * Figma: 280px wide, a fill and a line on its inner edge, the blur of the
+ * Sidebar behind it. "Sections": 12px a side, 8px between its parts.
+ */
+.panel {
+  position: sticky;
+  inset-block-start: 0;
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 17.5rem; /* raw: Figma sizes this Sidebar instance 280px wide, there is no size token for it */
+  block-size: 100dvh;
+  padding: 0 var(--az-space-xl) var(--az-space-3xl);
+  gap: var(--az-space-md);
+  overflow-y: auto;
+  border-inline-end: 1px solid var(--az-outline-base-em);
+  background-color: var(--az-surface-special-light-s2-dark-s3);
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+}
+.section {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: var(--az-space-md);
+}
+/* Figma "Section_heading": Overline/normal, which is set in capitals, in a 44px box. */
+.sectionHeading {
+  display: block;
+  padding: var(--az-space-7xl) var(--az-space-md) var(--az-space-md);
+  overflow: hidden;
+  color: var(--az-text-low-em);
+  font: var(--az-type-overline-normal);
+  letter-spacing: var(--az-type-overline-normal-tracking);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* Figma overrides the top padding of the second heading to Space/10xl. */
+.section + .section .sectionHeading {
+  padding-block-start: var(--az-space-10xl);
+}
+
+/* ── Page ──────────────────────────────────────────────────────────── */
+/*
+ * Figma pads the page 80px a side and draws the cards 1008px wide. The gutter
+ * gives way first when the column narrows, down to 24px, so the cards keep
+ * their width as long as they can; then the cards follow the column.
+ */
+.content {
+  --_card-max: 63rem; /* raw: Figma draws the card and the table 1008px wide, there is no size token for it */
+  --_gutter-min: var(--az-space-7xl);
+  --_gutter: clamp(var(--_gutter-min), (100cqi - var(--_card-max)) / 2, var(--az-space-20xl));
+
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  /* The gutter is measured against this column (cqi), whatever stands beside it. */
+  container-type: inline-size;
+}
+
+/*
+ * Figma "Header": 64px above the title, 24px under the line that follows it.
+ * Figma also gives it Blur/96, for a page that would scroll under it; it draws
+ * no such state, so the header scrolls with the page and has nothing to blur.
+ */
+.header {
+  display: flex;
+  flex-direction: column;
+  padding: var(--az-space-18xl) var(--_gutter) var(--az-space-7xl);
+  gap: var(--az-space-xs);
+}
+.title {
+  margin: 0;
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-2-medium);
+  letter-spacing: var(--az-type-heading-2-medium-tracking);
+}
+.subtitle {
+  margin: 0;
+  color: var(--az-text-low-em);
+  font: var(--az-type-body-2-normal);
+  letter-spacing: var(--az-type-body-2-normal-tracking);
+}
+
+/* The card starts 40px under the header, the table 32px under the card. */
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--az-space-12xl) var(--_gutter);
+  gap: var(--az-space-10xl);
+}
+
+/* ── Invite (Figma "Invite") ───────────────────────────────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-inline-size: var(--_card-max);
+  padding: var(--az-space-3xl);
+  gap: var(--az-space-3xl);
+  border-radius: var(--az-radius-5xl);
+  background-color: var(--az-surface-special-light-s0-dark-s3);
+  box-shadow: var(--az-effect-elevation-e3);
+}
+.cardTitle {
+  margin: 0;
+  color: var(--az-text-med-em);
+  font: var(--az-type-title-2-medium);
+  letter-spacing: var(--az-type-title-2-medium-tracking);
+}
+/* Figma "Bottom": the field takes the room the button leaves. */
+.invite {
+  display: flex;
+  align-items: center;
+  gap: var(--az-space-xl);
+}
+.inviteField {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+/* ── Table ─────────────────────────────────────────────────────────── */
+.members {
+  max-inline-size: var(--_card-max);
+}
+/* Figma paints "Invite Pending" in Text/info_med_em, in the place of the role. */
+.pending {
+  color: var(--az-text-info-med-em);
+}
+
+/* ── Account menu (Figma "Dropmenu") ───────────────────────────────── */
+/* A panel next to the avatar: a stroke, the elevation and a blurred fill, 8px around and between its parts. */
+.account {
+  display: flex;
+  /* Radix copies it to the positioned wrapper. */
+  z-index: var(--az-layer-popover);
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 15.5rem; /* raw: Figma draws the Dropmenu of this frame 248px wide, there is no size token for it */
+  max-inline-size: var(--radix-popover-content-available-width);
+  padding: var(--az-space-md);
+  gap: var(--az-space-md);
+  border-radius: var(--az-radius-big-component-sm);
+  background-color: var(--az-surface-special-light-s0-dark-s4);
+  box-shadow:
+    inset 0 0 0 1px var(--az-outline-base-em),
+    var(--az-effect-elevation-e3);
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+}
+/* Figma "Theme": a pill holding the label and the switcher. */
+.theme {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-xs);
+  gap: var(--az-space-sm);
+  border-radius: var(--az-radius-component-2xl);
+  background-color: var(--az-surface-special-light-s2-dark-s3);
+}
+.themeLabel {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  padding-inline: var(--az-space-xl);
+  overflow: hidden;
+  color: var(--az-text-med-em);
+  font: var(--az-type-body-1-medium);
+  letter-spacing: var(--az-type-body-1-medium-tracking);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.accountLinks {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The stroke and the elevation are shadows, dropped in forced-colors mode: give the panel a real edge. */
+@media (forced-colors: active) {
+  .account {
+    border: 1px solid CanvasText;
+  }
+}
+
+/*
+ * Below the desktop breakpoint the three columns do not fit: the navigation of
+ * the settings moves above the page, across its width, and scrolls with it.
+ * The rail stays.
+ */
+@media (max-width: 1279px) {
+  /* raw: below the 1280px desktop breakpoint (tokens/generated/axes.ts) */
+  .root {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'rail panel'
+      'rail content';
+  }
+  .panel {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow-y: visible;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--az-outline-base-em);
+  }
+}
+
+/*
+ * Mobile: a tighter gutter and less room above the title; the button of the
+ * card goes under the field, as wide as the card.
+ */
+@media (max-width: 767px) {
+  /* raw: mobile is below the 768px tablet breakpoint (tokens/generated/axes.ts) */
+  .content {
+    --_gutter-min: var(--az-space-3xl);
+  }
+  .header {
+    padding-block-start: var(--az-space-10xl);
+  }
+  .body {
+    padding-block-start: var(--az-space-7xl);
+  }
+  .invite {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .inviteField {
+    flex: none;
+  }
+}

@@ -252,7 +252,7 @@ export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(function MenuI
 ) {
   return (
     <DropdownMenu.Item asChild disabled={disabled} onSelect={onSelect} textValue={textValue}>
-      <ListItem ref={ref} interactive className={clsx(styles.item, className)} {...rest} />
+      <ListItem ref={ref} variant="menu" interactive className={className} {...rest} />
     </DropdownMenu.Item>
   );
 });

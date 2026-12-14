@@ -23,8 +23,18 @@ describe('ListItem', () => {
     render(<ListItem data-testid="row">Profile</ListItem>);
     const row = screen.getByTestId('row');
     expect(row).toHaveClass('root', 'md');
+    expect(row).not.toHaveClass('menu');
     expect(row).not.toHaveClass('interactive');
     expect(row).not.toHaveClass('active');
+  });
+
+  it('takes the look of a menu row with variant="menu", at any size', () => {
+    render(
+      <ListItem variant="menu" size="lg" data-testid="row">
+        Profile
+      </ListItem>,
+    );
+    expect(screen.getByTestId('row')).toHaveClass('root', 'lg', 'menu');
   });
 
   it.each(listItemSizes)('renders the %s size', (size) => {
