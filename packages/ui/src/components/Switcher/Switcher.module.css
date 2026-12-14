@@ -1,0 +1,310 @@
+/*
+ * Switcher — Figma: Switcher / Switcher, Switcher_item
+ * The track sets the size and the selected look as custom properties; the
+ * items inherit them, so an item needs no class of its own per size or look.
+ */
+.root {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  /* Outline/base_em is a plain colour: a one-stop gradient draws it as an inside stroke. */
+  --_outline: linear-gradient(var(--az-outline-base-em), var(--az-outline-base-em));
+  --_outline-width: 1px;
+  --_track-shadow: none;
+
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  vertical-align: middle;
+  padding: var(--_track-padding);
+  gap: var(--az-space-sm);
+  border-radius: var(--_track-radius);
+  background-color: var(--_track-fill);
+  box-shadow: var(--_track-shadow);
+}
+
+/* ── Track (Figma Switcher "Type") ─────────────────────────────────── */
+.default {
+  --_track-fill: var(--az-surface-special-secondary-alpha-base);
+}
+.secondary {
+  --_track-fill: var(--az-surface-special-light-s0-dark-s2);
+  --_track-shadow: var(--az-effect-elevation-e1);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_track-padding: var(--az-space-xs);
+  --_track-radius: var(--az-radius-component-md);
+  --_height: var(--az-space-7xl);
+  --_padding-inline: var(--az-space-sm);
+  --_gap: var(--az-space-zero);
+  --_radius: var(--az-radius-component-xs);
+  --_icon: var(--az-space-2xl);
+  --_image: var(--az-space-xl);
+  --_left-gap: var(--az-space-xs);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-caption-1-medium);
+  --_font-secondary: var(--az-type-caption-1-normal);
+  --_tracking: var(--az-type-caption-1-medium-tracking);
+}
+.sm {
+  --_track-padding: var(--az-space-xs);
+  --_track-radius: var(--az-radius-component-lg);
+  --_height: var(--az-space-10xl);
+  --_padding-inline: var(--az-space-md);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-sm);
+  --_icon: var(--az-space-3xl);
+  --_image: var(--az-space-3xl);
+  --_left-gap: var(--az-space-sm);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-caption-2-medium);
+  --_font-secondary: var(--az-type-caption-2-normal);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+}
+.md {
+  --_track-padding: var(--az-space-sm);
+  --_track-radius: var(--az-radius-component-2xl);
+  --_height: var(--az-space-11xl);
+  --_padding-inline: var(--az-space-lg);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-md);
+  --_icon: var(--az-space-4xl);
+  --_image: var(--az-space-4xl);
+  --_left-gap: var(--az-space-sm);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-body-1-medium);
+  --_font-secondary: var(--az-type-body-1-normal);
+  --_tracking: var(--az-type-body-1-medium-tracking);
+}
+.lg {
+  --_track-padding: var(--az-space-sm);
+  --_track-radius: var(--az-radius-component-3xl);
+  --_height: var(--az-space-13xl);
+  --_padding-inline: var(--az-space-xl);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-lg);
+  --_icon: var(--az-space-5xl);
+  --_image: var(--az-space-5xl);
+  --_left-gap: var(--az-space-md);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-body-2-medium);
+  --_font-secondary: var(--az-type-body-2-normal);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+}
+.xl {
+  --_track-padding: var(--az-space-sm);
+  --_track-radius: var(--az-radius-component-4xl);
+  --_height: var(--az-space-15xl);
+  --_padding-inline: var(--az-space-2xl);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-xl);
+  --_icon: var(--az-space-7xl);
+  --_image: var(--az-space-7xl);
+  --_left-gap: var(--az-space-md);
+  --_text-padding: var(--az-space-sm);
+  --_text-gap: var(--az-space-sm);
+  --_font: var(--az-type-title-2-medium);
+  --_font-secondary: var(--az-type-title-2-normal);
+  --_tracking: var(--az-type-title-2-medium-tracking);
+}
+
+/* ── Selected look (Figma Switcher_item "Type") ────────────────────── */
+.activePrimary {
+  --_active-fill: var(--az-surface-primary-med-em);
+  --_active-overlay-hover: var(--az-surface-hover-overlay);
+  --_active-text: var(--az-text-primary-on-primary);
+  --_active-text-secondary: var(--az-text-secondary-on-primary);
+  --_active-outline: var(--az-fill-outline-primary);
+  --_active-shadow: var(--az-effect-component-effect-primary-default);
+  --_active-shadow-hover: var(--az-effect-component-effect-primary-hover);
+  --_active-backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+}
+.activePrimaryLight {
+  --_active-fill: var(--az-surface-primary-base-em-alpha);
+  --_active-overlay-hover: var(--az-surface-hover-overlay-inverse);
+  --_active-text: var(--az-text-primary-high-em);
+  --_active-text-secondary: var(--az-text-primary-med-em);
+  --_active-outline: none;
+  --_active-shadow: none;
+  --_active-shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_active-backdrop: none;
+}
+.activeSecondary {
+  --_active-fill: var(--az-surface-special-secondary-alpha-base);
+  --_active-overlay-hover: var(--az-surface-hover-overlay-inverse);
+  --_active-text: var(--az-text-high-em);
+  --_active-text-secondary: var(--az-text-low-em);
+  --_active-outline: var(--az-fill-outline-secondary);
+  --_active-shadow: var(--az-effect-elevation-e2);
+  --_active-shadow-hover: var(--az-effect-elevation-e4);
+  --_active-backdrop: none;
+}
+.active {
+  --_active-fill: var(--az-surface-special-light-s0-dark-s5);
+  --_active-overlay-hover: var(--az-surface-hover-overlay);
+  --_active-text: var(--az-text-high-em);
+  --_active-text-secondary: var(--az-text-low-em);
+  --_active-outline: var(--az-fill-outline-secondary);
+  --_active-shadow: var(--az-effect-elevation-e3);
+  --_active-shadow-hover: var(--az-effect-elevation-e4);
+  --_active-backdrop: none;
+}
+.activeNeutral {
+  --_active-fill: var(--az-inverse-white-alpha-88);
+  --_active-overlay-hover: var(--az-surface-hover-overlay);
+  --_active-text: var(--az-text-inverse-black);
+  --_active-text-secondary: var(--az-inverse-black-alpha-72);
+  --_active-outline: var(--az-fill-outline-primary);
+  --_active-shadow: var(--az-effect-component-effect-primary-default);
+  --_active-shadow-hover: var(--az-effect-component-effect-primary-hover);
+  --_active-backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+}
+
+/* ── Item (Figma Switcher_item, Type=inactive at rest) ─────────────── */
+.item {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  /*
+   * What is painted. The selected state and the browser states swap these;
+   * the track's own --_outline is inherited, so the item resets it here.
+   */
+  --_fill: var(--az-transparent-inverse);
+  --_overlay: transparent;
+  --_color: var(--az-text-low-em);
+  --_color-secondary: var(--az-text-base-em);
+  --_outline: none;
+  --_outline-width: 1px;
+  --_effect: none;
+  --_backdrop: none;
+  --az-icon-size: var(--_icon);
+
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--_height);
+  margin: 0;
+  padding: var(--az-space-xs) var(--_padding-inline);
+  gap: var(--_gap);
+  border: 0;
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+  box-shadow: var(--_effect);
+  backdrop-filter: var(--_backdrop);
+  color: var(--_color);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+.item[data-state='checked'] {
+  --_fill: var(--_active-fill);
+  --_color: var(--_active-text);
+  --_color-secondary: var(--_active-text-secondary);
+  --_outline: var(--_active-outline);
+  --_effect: var(--_active-shadow);
+  --_backdrop: var(--_active-backdrop);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.left,
+.right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--_left-gap);
+}
+.image {
+  width: var(--_image);
+  height: var(--_image);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+  object-fit: cover;
+}
+.text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: var(--_text-padding);
+  gap: var(--_text-gap);
+}
+.primaryText,
+.secondaryText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.secondaryText {
+  color: var(--_color-secondary);
+  font: var(--_font-secondary);
+  letter-spacing: var(--_tracking);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+@media (hover: hover) {
+  .item:hover:not(:disabled) {
+    --_color: var(--az-text-med-em);
+  }
+  .item[data-state='checked']:hover:not(:disabled) {
+    --_overlay: var(--_active-overlay-hover);
+    --_color: var(--_active-text);
+    --_effect: var(--_active-shadow-hover);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover. */
+.item:active:not(:disabled) {
+  --_color: var(--az-text-med-em);
+}
+.item[data-state='checked']:active:not(:disabled) {
+  --_overlay: var(--_active-overlay-hover);
+  --_color: var(--_active-text);
+  --_effect: var(--_active-shadow-hover);
+}
+/* Figma draws no focus state: the kit's gray focus ring replaces the resting shadow, as on Button. */
+.item:focus-visible {
+  --_effect: var(--az-effect-focus-gray);
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+}
+/* Figma draws no disabled state: the colours are the ones of a disabled Button. */
+.item:disabled {
+  --_color: var(--az-text-base-em);
+  --_color-secondary: var(--az-text-base-em);
+  cursor: not-allowed;
+}
+.item[data-state='checked']:disabled {
+  --_fill: var(--az-surface-disabled-base-em);
+  --_outline: none;
+  --_effect: none;
+  --_backdrop: none;
+}
+
+/* Forced colours drop fills and shadows: a system-colour edge keeps the selected item visible. */
+@media (forced-colors: active) {
+  .item[data-state='checked']:not(:focus-visible) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

@@ -90,3 +90,6 @@ export * from './components/Select';
 export * from './components/TableCell';
 export * from './components/ProfileDropdown';
 export * from './components/WalletSelection';
+export * from './components/Switcher';
+export * from './components/Tabs';
+export * from './components/Pagination';

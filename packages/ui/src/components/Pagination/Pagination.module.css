@@ -1,0 +1,162 @@
+/*
+ * Pagination — Figma: Pagination / Pagination
+ * The controls are Button and IconButton instances, the divider is a Divider,
+ * the "Go to page" field is an Input and the page size a Select. This sheet
+ * only lays them out and draws what is not an instance (the "1 / 10" status
+ * and the labels).
+ */
+.root {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-block: var(--az-space-xl) var(--az-space-xs);
+  padding-inline: var(--az-space-3xl);
+  gap: var(--az-space-xl);
+}
+
+/* ── Layouts (Figma "Page") ────────────────────────────────────────── */
+/* first, center, last: pages at the start, the slots pushed to the end. */
+.pages {
+  flex-wrap: wrap;
+}
+.lessPages {
+  justify-content: center;
+  padding-block: var(--az-space-xs);
+  gap: var(--az-space-md);
+}
+.loadMore {
+  flex-direction: column;
+}
+
+/* ── Controls (Figma "Pages": previous, numbers, next) ─────────────── */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  gap: var(--az-space-xl);
+}
+.lessPages .controls {
+  gap: var(--az-space-md);
+}
+.numbers {
+  display: flex;
+  /* A range too long for the row wraps instead of overflowing. */
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: var(--az-space-xs);
+  list-style: none;
+}
+.item {
+  display: flex;
+}
+/* Figma fixes a one-digit page to a 32px square; longer numbers hug. */
+.root .page,
+.root .ellipsis {
+  min-width: var(--az-space-10xl);
+}
+/* The ellipsis is drawn as a quaternary Button, but it is not a control. */
+.root .ellipsis {
+  pointer-events: none;
+}
+
+/* ── less_pages: "1 / 10" ──────────────────────────────────────────── */
+.status {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--az-space-sm) var(--az-space-md);
+  gap: var(--az-space-sm);
+  border-radius: var(--az-radius-component-sm);
+  background-color: var(--az-surface-special-light-s0-dark-s2);
+  box-shadow: var(--az-effect-component-effect-secondary-default);
+  backdrop-filter: var(--az-effect-component-effect-secondary-default-backdrop);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+  white-space: nowrap;
+}
+.current {
+  color: var(--az-text-primary-med-em);
+}
+.total {
+  color: var(--az-text-low-em);
+}
+
+/* ── Extras (Figma "Right": Goto_page, Results_count) ──────────────── */
+.extra {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  gap: var(--az-space-xl);
+}
+.goToPage,
+.resultsCount {
+  display: flex;
+  align-items: center;
+  gap: var(--az-space-md);
+  color: var(--az-text-low-em);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+  white-space: nowrap;
+}
+/* The Input_field instance hugs its content in Figma; an Input fills its container by default. */
+.root .goToField {
+  flex: none;
+  inline-size: auto;
+}
+/* Figma overrides the length of the Divider_vertical instance to Space/3xl. */
+.extra .divider {
+  align-self: center;
+  block-size: var(--az-space-3xl);
+}
+
+/* ── load_more: "Displaying 35 of 2979 results" ────────────────────── */
+.info {
+  color: var(--az-text-low-em);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+  text-align: center;
+}
+/* Figma sets the figure in Text/high_em, at the same weight as the rest. */
+.info strong {
+  color: var(--az-text-high-em);
+  font-weight: inherit;
+}
+
+/*
+ * Figma "mobile": the pages centred on a row of their own with one sibling
+ * fewer, the results below, no "Go to page".
+ */
+@media (max-width: 767px) {
+  /* raw: mobile is below the 768px tablet breakpoint (tokens/generated/axes.ts) */
+  .pages {
+    flex-direction: column;
+  }
+  .pages .extra {
+    flex: none;
+    justify-content: center;
+  }
+  .wideOnly,
+  .goToPage,
+  .extra .divider {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  /* raw: the tablet breakpoint (tokens/generated/axes.ts) */
+  .narrowOnly {
+    display: none;
+  }
+}

@@ -1,0 +1,204 @@
+/*
+ * Tabs — Figma: Tab Navigation / Tab_nav, Tab_nav_item
+ * The root sets the size as custom properties; the list and the tabs inherit
+ * them. Figma draws the list and its items only: a panel has no look of its own.
+ */
+.root {
+  /* Figma draws no focus state: tabs and panels use the kit's gray focus ring. */
+  --_focus: var(--az-effect-focus-gray);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_list-gap: var(--az-space-5xl);
+  --_height: var(--az-space-7xl);
+  --_gap: var(--az-space-zero);
+  --_icon: var(--az-space-2xl);
+  --_image: var(--az-space-xl);
+  --_left-gap: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-caption-1-medium);
+  --_font-secondary: var(--az-type-caption-1-normal);
+  --_tracking: var(--az-type-caption-1-medium-tracking);
+}
+.sm {
+  --_list-gap: var(--az-space-7xl);
+  --_height: var(--az-space-10xl);
+  --_gap: var(--az-space-xxs);
+  --_icon: var(--az-space-3xl);
+  --_image: var(--az-space-3xl);
+  --_left-gap: var(--az-space-sm);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-caption-2-medium);
+  --_font-secondary: var(--az-type-caption-2-normal);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+}
+.md {
+  --_list-gap: var(--az-space-8xl);
+  --_height: var(--az-space-12xl);
+  --_gap: var(--az-space-xxs);
+  --_icon: var(--az-space-4xl);
+  --_image: var(--az-space-5xl);
+  --_left-gap: var(--az-space-sm);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-body-1-medium);
+  --_font-secondary: var(--az-type-body-1-normal);
+  --_tracking: var(--az-type-body-1-medium-tracking);
+}
+.lg {
+  --_list-gap: var(--az-space-9xl);
+  --_height: var(--az-space-14xl);
+  --_gap: var(--az-space-xxs);
+  --_icon: var(--az-space-5xl);
+  --_image: var(--az-space-7xl);
+  --_left-gap: var(--az-space-md);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-body-2-medium);
+  --_font-secondary: var(--az-type-body-2-normal);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+}
+.xl {
+  --_list-gap: var(--az-space-10xl);
+  --_height: var(--az-space-16xl);
+  --_gap: var(--az-space-xxs);
+  --_icon: var(--az-space-7xl);
+  --_image: var(--az-space-9xl);
+  --_left-gap: var(--az-space-md);
+  --_text-gap: var(--az-space-sm);
+  --_font: var(--az-type-title-2-medium);
+  --_font-secondary: var(--az-type-title-2-normal);
+  --_tracking: var(--az-type-title-2-medium-tracking);
+}
+
+/* ── List (Figma Tab_nav) ──────────────────────────────────────────── */
+.list {
+  display: flex;
+  /* Figma draws one row that fits: when it does not, the tabs wrap instead of overflowing. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_list-gap);
+}
+
+/* ── Tab (Figma Tab_nav_item, Type=inactive at rest) ───────────────── */
+.tab {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  --_color: var(--az-text-low-em);
+  --_color-secondary: var(--az-text-base-em);
+  --_indicator: transparent;
+  --az-icon-size: var(--_icon);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--_height);
+  margin: 0;
+  padding: 0;
+  padding-block-end: var(--az-space-md);
+  gap: var(--_gap);
+  border: 0;
+  background-color: var(--az-transparent-inverse);
+  color: var(--_color);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 150ms ease;
+}
+/* The 2px stroke Figma draws inside the bottom edge of the selected tab. */
+.tab::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--az-space-xxs);
+  background-color: var(--_indicator);
+  pointer-events: none;
+  transition: background-color 150ms ease;
+}
+.tab[data-state='active'] {
+  --_color: var(--az-text-high-em);
+  --_color-secondary: var(--az-text-low-em);
+  --_indicator: var(--az-outline-inverse-white);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.left,
+.right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.left {
+  padding-inline-end: var(--az-space-xs);
+  gap: var(--_left-gap);
+}
+.right {
+  padding-inline-start: var(--az-space-xs);
+}
+.image {
+  width: var(--_image);
+  height: var(--_image);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+  object-fit: cover;
+}
+.text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_text-gap);
+}
+.secondaryText {
+  color: var(--_color-secondary);
+  font: var(--_font-secondary);
+  letter-spacing: var(--_tracking);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+/* Figma draws hover for the unselected tab only. */
+@media (hover: hover) {
+  .tab:hover:not(:disabled, [data-state='active']) {
+    --_color: var(--az-text-med-em);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover. */
+.tab:active:not(:disabled, [data-state='active']) {
+  --_color: var(--az-text-med-em);
+}
+/* Figma draws no disabled state: the text takes the kit's disabled colour. */
+.tab:disabled {
+  --_color: var(--az-text-base-em);
+  --_color-secondary: var(--az-text-base-em);
+  cursor: not-allowed;
+}
+
+/* ── Panel ─────────────────────────────────────────────────────────── */
+.panel {
+  composes: focusRing from '../../styles/shared.module.css';
+}
+/* A force-mounted panel stays in the DOM while its tab is not selected: keep it out of sight and of the accessibility tree. */
+.panel[data-state='inactive'] {
+  display: none;
+}
+
+/* Forced colours drop background colours: a system colour keeps the selected tab marked. */
+@media (forced-colors: active) {
+  .tab[data-state='active']::after {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tab::after {
+    transition: none;
+  }
+}
