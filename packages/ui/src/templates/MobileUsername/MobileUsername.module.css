@@ -1,0 +1,33 @@
+/*
+ * MobileUsername — Figma: Example Screens / "Username" (22183:22479).
+ * Page layout only: the frame, the header and the heading come from
+ * shared/mobile, the controls are library components.
+ */
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+/* The form takes the rest of the screen: the field at the top, the buttons at the bottom. */
+.form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding-inline: var(--az-space-7xl);
+}
+/* Figma: the field 56px under the sentence. */
+.field {
+  margin-block-start: var(--az-space-16xl);
+}
+/*
+ * Figma pins the two buttons to the bottom, 8px apart, 18px above the home
+ * indicator bar. The padding above keeps them off the field on a short screen.
+ */
+.actions {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: auto;
+  padding-block: var(--az-space-7xl) var(--az-space-4xl);
+  gap: var(--az-space-md);
+}

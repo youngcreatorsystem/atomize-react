@@ -58,6 +58,13 @@ describe('MobileDevice', () => {
     expect(screen.getByRole('figure', { name: 'yoursite.com' })).toBeInTheDocument();
   });
 
+  it('pins the mobile type scale on the screen, bars included', () => {
+    const { container } = render(<MobileDevice>Screen</MobileDevice>);
+    const pinned = container.querySelector('[data-az-scale="mobile"]');
+    expect(pinned).toContainElement(container.querySelector('[data-part="screen"]') as HTMLElement);
+    expect(pinned).toContainElement(container.querySelector('[data-part="status-bar"]') as HTMLElement);
+  });
+
   it('puts the screen first, then the status bar and the bottom bar over it', () => {
     render(<MobileDevice data-testid="device">Screen</MobileDevice>);
     const display = screen.getByTestId('device').querySelector('.screen') as HTMLElement;

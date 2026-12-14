@@ -1,0 +1,203 @@
+/*
+ * MobilePortfolio — Figma: Example Screens / "Portfolio" (22102:74553).
+ * Page layout, and the parts Figma draws as plain frames and text: the account
+ * row, the balance, the line of the chart and the earnings row. Buttons,
+ * navigations and the rows of assets are library components.
+ */
+.root {
+  /* The docked navigation owns the bottom edge: it carries the room for the home indicator itself. */
+  --mobile-screen-inset-bottom: 0px;
+}
+
+.srOnly {
+  composes: srOnly from '../../styles/shared.module.css';
+}
+
+/* ── Account (Figma "List": 72px row, 16px under the status bar) ─────── */
+.account {
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  margin-block-start: var(--az-space-3xl);
+  padding: var(--az-space-xl) var(--az-space-7xl);
+  gap: var(--az-space-xl);
+}
+/* Figma "image": a round 40px portrait with Elevation/e1. A plain surface when there is no source. */
+.avatar {
+  display: block;
+  flex: none;
+  inline-size: var(--az-space-12xl);
+  block-size: var(--az-space-12xl);
+  overflow: hidden;
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-surface-s3);
+  box-shadow: var(--az-effect-elevation-e1);
+}
+.avatarImage {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.accountText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+}
+.accountName {
+  margin: 0;
+  overflow: hidden;
+  color: var(--az-text-high-em);
+  font: var(--az-type-body-2-medium);
+  letter-spacing: var(--az-type-body-2-medium-tracking);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.accountAddress {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: var(--az-space-xs);
+  color: var(--az-text-low-em);
+  font: var(--az-type-body-1-normal);
+  letter-spacing: var(--az-type-body-1-normal-tracking);
+}
+.copyIcon {
+  --az-icon-size: var(--az-space-3xl);
+
+  display: inline-flex;
+  flex: none;
+  color: var(--az-text-med-em);
+}
+
+/* ── Main ──────────────────────────────────────────────────────────── */
+.main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin-block-start: var(--az-space-md);
+  gap: var(--az-space-7xl);
+}
+
+/* Figma "Portfolio": balance, chart and actions, 8px apart, 24px from the edges. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--az-space-7xl);
+  gap: var(--az-space-md);
+}
+.balance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--az-space-md);
+}
+.balanceValue {
+  margin: 0;
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-5-medium);
+  letter-spacing: var(--az-type-heading-5-medium-tracking);
+}
+.balanceChange {
+  margin: 0;
+  color: var(--az-text-success-med-em);
+  font: var(--az-type-body-1-medium);
+  letter-spacing: var(--az-type-body-1-medium-tracking);
+}
+
+/* Figma "Chart": the line, the earnings row and the switcher, 24px apart. */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--az-space-7xl);
+}
+/* The line: a 4px stroke of Outline/primary_med_em, round at its ends. It stretches with the screen. */
+.plot {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--az-space-23xl);
+  overflow: visible;
+  fill: none;
+  stroke: var(--az-outline-primary-med-em);
+  stroke-width: var(--az-space-xs);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Figma "Total earnings": a 40px row with a hairline above and below, inside the frame. */
+.earnings {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding-block: calc(var(--az-space-md) - 1px);
+  gap: var(--az-space-sm);
+  border-block: 1px solid var(--az-outline-base-em);
+  font: var(--az-type-body-2-medium);
+  letter-spacing: var(--az-type-body-2-medium-tracking);
+}
+.earningsLabel {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  color: var(--az-text-med-em);
+}
+.earningsValue {
+  flex: none;
+  color: var(--az-text-success-med-em);
+}
+/* Figma "Nav_wrap" centres the switcher. */
+.ranges {
+  display: flex;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+/* Figma "Button_group": 24px under the chart, 6px apart; "Deposit" hugs, the other two share the rest. */
+.actions {
+  display: flex;
+  align-items: center;
+  padding-block-start: var(--az-space-7xl);
+  gap: var(--az-space-sm);
+}
+.action {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+/* ── Assets (Figma "deposits") ─────────────────────────────────────── */
+.assets {
+  display: flex;
+  flex-direction: column;
+}
+/* Figma "Header": a 48px row with a hairline above, inside the frame. */
+.assetsTitle {
+  margin: 0;
+  padding-block: calc(var(--az-space-xl) - 1px) var(--az-space-xl);
+  padding-inline: var(--az-space-7xl);
+  border-block-start: 1px solid var(--az-outline-base-em);
+  color: var(--az-text-low-em);
+  font: var(--az-type-body-2-medium);
+  letter-spacing: var(--az-type-body-2-medium-tracking);
+}
+/*
+ * Figma pads the rows 24px from the edges. A row pads itself 12px: the list
+ * adds the other 12px around it.
+ */
+.assetList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--az-space-xl);
+  list-style: none;
+}
+
+/* ── Navigation (Figma "Mobile_nav", pinned to the bottom, over the content) ── */
+.dock {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  flex: none;
+  margin-block-start: auto;
+}

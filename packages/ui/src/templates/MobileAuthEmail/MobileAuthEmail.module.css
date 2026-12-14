@@ -1,0 +1,26 @@
+/*
+ * MobileAuthEmail — Figma: Example Screens / "Authentication - Email" (22143:25610).
+ * Page layout only: the frame, the header and the heading come from
+ * shared/mobile, the controls are library components.
+ */
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* Figma: the field 56px under the sentence, then button and link 16px apart, 24px from the edges. */
+.form {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--az-space-16xl);
+  padding-inline: var(--az-space-7xl);
+  gap: var(--az-space-3xl);
+}
+/* Figma centres the link under the button. */
+.referral {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}

@@ -8,6 +8,8 @@
  *
  * Templates are examples for the explorer, not part of the published package,
  * so the images are plain files that the bundler serves, not data URIs.
+ * The crop of a layer is applied; Figma's image adjustments (exposure,
+ * temperature, vibrance…) are not: there is no public definition of them.
  *
  * Requires the local decode (.figma/decoded), the images unzipped from the .fig
  * (.figma/extracted/images) and `cwebp` (brew install webp). The output is committed.
@@ -56,15 +58,37 @@ for (const [template, images] of Object.entries(manifest)) {
     if (!existsSync(source))
       throw new Error(`Image ${hashOf(paint)} not found: unzip the .fig images into .figma/extracted/images`);
 
-    // The layer crops the picture ("fill"): keep enough pixels for its longer side.
+    // What the layer shows of the picture. "Crop" (STRETCH) stores the visible
+    // part in the paint's transform, as fractions of the picture; "fill" centres
+    // and covers, which the browser does again with object-fit.
     const size = pngSize(source);
+    let shown = size;
+    let crop = [];
+    if (size && paint.imageScaleMode === 'STRETCH' && paint.transform) {
+      const { m00, m02, m11, m12 } = paint.transform;
+      const box = [m02 * size[0], m12 * size[1], m00 * size[0], m11 * size[1]].map(Math.round);
+      const inside = box[0] >= 0 && box[1] >= 0 && box[0] + box[2] <= size[0] && box[1] + box[3] <= size[1];
+      if (!inside) throw new Error(`${template}.${name}: the crop of ${id} leaves the picture`);
+      if (box[2] < size[0] || box[3] < size[1]) {
+        crop = ['-crop', ...box.map(String)];
+        shown = [box[2], box[3]];
+      }
+    }
+    // Keep enough pixels for the longer side of the layer, never upscale.
     const want = [node.size.x * SCALE, node.size.y * SCALE];
-    const ratio = size ? Math.max(want[0] / size[0], want[1] / size[1]) : 1;
-    const resize = size && ratio < 1 ? ['-resize', String(Math.ceil(size[0] * ratio)), '0'] : [];
+    const ratio = shown ? Math.max(want[0] / shown[0], want[1] / shown[1]) : 1;
+    const resize = shown && ratio < 1 ? ['-resize', String(Math.ceil(shown[0] * ratio)), '0'] : [];
     // `heroPhoto` → hero-photo.webp
     const file = name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
     const out = join(outDir, `${file}.webp`);
-    execFileSync('cwebp', ['-quiet', '-q', '82', '-alpha_q', '100', '-m', '6', ...resize, source, '-o', out]);
+    execFileSync('cwebp', [
+      ...['-quiet', '-q', '82', '-alpha_q', '100', '-m', '6'],
+      ...crop,
+      ...resize,
+      source,
+      '-o',
+      out,
+    ]);
     total += statSync(out).size;
     lines.push(
       `/** Figma: ${node.name} (${id}), drawn ${Math.round(node.size.x)}×${Math.round(node.size.y)}.${alt ? ` ${alt}` : ''} */`,

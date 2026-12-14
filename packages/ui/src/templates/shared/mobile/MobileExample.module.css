@@ -1,0 +1,24 @@
+/*
+ * MobileExample — story fixtures of the mobile templates.
+ * The frame of the plain story: the Figma artboard of a phone screen. It is a
+ * scroll container, so a screen taller than the frame scrolls in it and a
+ * docked navigation sticks to its bottom edge, as on a phone.
+ */
+.plain {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 25.125rem; /* raw: the mobile artboard is 402px wide */
+  max-inline-size: 100%;
+  block-size: 54.625rem; /* raw: Figma draws the phone screen 874px tall */
+  margin-inline: auto;
+  overflow: auto;
+}
+
+/* A fixture control in the middle of an otherwise empty screen. */
+.fixture {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: var(--az-space-7xl);
+}

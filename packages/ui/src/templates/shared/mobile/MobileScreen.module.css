@@ -1,0 +1,78 @@
+/*
+ * MobileScreen — the frame shared by the mobile templates (Figma: Example
+ * Screens, the 402×874 phone screens). Page layout only; every value is a token.
+ *
+ * Insets: Figma draws the status bar over the first 56px of every screen and a
+ * browser bar, a keyboard or the home indicator over its bottom edge. On a real
+ * phone those are the safe-area insets; in a mock-up the frame around the
+ * screen gives them in `--mobile-screen-inset-top` / `--mobile-screen-inset-bottom`.
+ * Private custom properties carry the component's name: a screen is arbitrary
+ * content and must not inherit a generic one.
+ */
+.screen {
+  --_mobile-screen-inset-top: var(--mobile-screen-inset-top, env(safe-area-inset-top, 0px));
+  --_mobile-screen-inset-bottom: var(--mobile-screen-inset-bottom, env(safe-area-inset-bottom, 0px));
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 100%;
+  padding-block: var(--_mobile-screen-inset-top) var(--_mobile-screen-inset-bottom);
+  background-color: var(--az-surface-s1);
+  color: var(--az-text-high-em);
+}
+
+/* Figma "List": the 64px row under the status bar, 16px below it, that holds the back control. */
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  margin-block-start: var(--az-space-3xl);
+  padding: var(--az-space-xl) var(--az-space-7xl);
+  gap: var(--az-space-xl);
+}
+/* The button only carries the semantics and the focus ring: the drawing is the FeatureIcon inside. */
+.back {
+  composes: focusRing from '../../../styles/shared.module.css';
+
+  --_focus: var(--az-effect-focus-gray);
+
+  display: inline-flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--az-radius-component-sm);
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Figma "Text_wrap": heading and sentence, 24px under the header, 24px from the edges. */
+.intro {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  margin-block-start: var(--az-space-7xl);
+  padding-inline: var(--az-space-7xl);
+  gap: var(--az-space-md);
+}
+.title {
+  margin: 0;
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-4-semibold);
+  letter-spacing: var(--az-type-heading-4-semibold-tracking);
+  /* Figma breaks some headings by hand: a line break in the string is kept. */
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+.description {
+  margin: 0;
+  color: var(--az-text-low-em);
+  font: var(--az-type-body-2-normal);
+  letter-spacing: var(--az-type-body-2-normal-tracking);
+  overflow-wrap: break-word;
+}

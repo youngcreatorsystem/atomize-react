@@ -1,0 +1,60 @@
+/*
+ * MobileAuthCode — Figma: Example Screens / "Authentication - Code entered" (22143:25755).
+ * Page layout only: the frame, the header and the heading come from
+ * shared/mobile, the controls are library components.
+ */
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* Figma: the code 72px under the sentence, "Continue" 20px under "Resend code", 24px from the edges. */
+.form {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--az-space-19xl);
+  padding-inline: var(--az-space-7xl);
+  gap: var(--az-space-5xl);
+}
+/* The cells and, 8px under them and centred, "Resend code". */
+.code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--az-space-md);
+}
+/*
+ * Figma "Resend code": a bare text layer (Body 1/normal, Text/med_em), not a
+ * Link or a Button instance. It is an action, so it is a button that keeps the
+ * look of the text; Figma draws no hover state for it.
+ */
+.resend {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  --_focus: var(--az-effect-focus-gray);
+
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--az-radius-xs);
+  background-color: transparent;
+  color: var(--az-text-med-em);
+  font: var(--az-type-body-1-normal);
+  letter-spacing: var(--az-type-body-1-normal-tracking);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* "Continue" and, 16px under it and centred, the referral link. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--az-space-3xl);
+}
+.referral {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}

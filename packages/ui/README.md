@@ -49,6 +49,10 @@ Five independent axes, set with `ThemeProvider` props or `themeAttributes()` on 
 
 Documentation, live examples and the changelog are in the [repository](https://github.com/youngcreatorsystem/atomize-react).
 
+## Mobile type scale
+
+Below 768px the text styles switch to the kit's mobile scale by media query. To get the same scale on part of a page whatever the window measures (a phone mocked up on a desktop page), set `data-az-scale="mobile"` on the element: `MobileDevice` does it for its screen.
+
 ## Overlays
 
 Menus, selects, tooltips, toasts and modals are rendered in a portal at the end of `<body>` and keep the theme of the `ThemeProvider` they were opened from. Their stacking order is set by four custom properties, which you can override on `:root` to fit the z-index scale of your application:

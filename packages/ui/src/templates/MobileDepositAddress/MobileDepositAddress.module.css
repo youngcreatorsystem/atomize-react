@@ -1,0 +1,117 @@
+/*
+ * MobileDepositAddress — Figma: Example Screens / "Deposit address" (22108:28967).
+ * Page layout, and the content of the sheet that Figma draws as plain frames
+ * and text. The sheet, the dragger, the QR code, the networks and the buttons
+ * are library components.
+ */
+.root {
+  /*
+   * The sheet and its scrim are fixed: layout containment makes the screen
+   * their containing block and their stacking context, so they stay inside it
+   * — under the chrome of a device mock-up — instead of covering the viewport.
+   */
+  contain: layout;
+}
+
+/* The screen behind the sheet. Figma draws it empty. */
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* Figma "Modal_header": a 40px row with the dragger 16px from the top, and no hairline under it. */
+.handle {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  block-size: var(--az-space-12xl);
+  padding-block-start: var(--az-space-3xl);
+}
+
+/*
+ * Figma "Body": three groups, centred, 32px apart, 64px from the top and the
+ * bottom. The body of the Modal pads its content 20px: this adds the other 44px.
+ */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--az-space-13xl);
+  gap: var(--az-space-10xl);
+}
+
+/* Figma "Text_wrap": the caption and, 4px under it, the address with the copy glyph. */
+.address {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--az-space-xs);
+}
+.addressLabel {
+  margin: 0;
+  color: var(--az-text-high-em);
+  font: var(--az-type-body-2-medium);
+  letter-spacing: var(--az-type-body-2-medium-tracking);
+}
+.addressValue {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: var(--az-space-sm);
+  color: var(--az-text-primary-med-em);
+  font: var(--az-type-heading-1-normal);
+  letter-spacing: var(--az-type-heading-1-normal-tracking);
+}
+.copyIcon {
+  --az-icon-size: var(--az-space-7xl);
+
+  display: inline-flex;
+  flex: none;
+  color: var(--az-text-high-em);
+}
+
+/*
+ * Figma "QR": a 256px card, white in every theme (Surface/white), with a 1px
+ * stroke inside and Elevation/e3. Never wider than the sheet.
+ */
+.qrCard {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 16rem; /* raw: Figma draws the QR card 256px wide; no token */
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--az-radius-9xl);
+  background-color: var(--az-surface-white);
+  box-shadow:
+    inset 0 0 0 1px var(--az-outline-low-em),
+    var(--az-effect-elevation-e3);
+}
+/*
+ * Figma paints the symbol Text/black on the white card. The QRCode draws in
+ * the text colour of the theme, which is light on the dark themes: without
+ * this one declaration the code would vanish there. Two classes, so it wins
+ * over the component's own colour whatever the order of the stylesheets.
+ */
+.qrCard .qrCode {
+  color: var(--az-text-black);
+}
+
+/* Figma "Text_wrap": the caption and, 8px under it, the group of networks. */
+.networks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--az-space-md);
+}
+.networksLabel {
+  margin: 0;
+  color: var(--az-text-low-em);
+  font: var(--az-type-caption-2-normal);
+  letter-spacing: var(--az-type-caption-2-normal-tracking);
+  text-align: center;
+}

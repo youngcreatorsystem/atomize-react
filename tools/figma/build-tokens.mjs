@@ -138,7 +138,7 @@ const block = (selector, decls, comment) => {
     `${comment ? `/* ${comment} */\n` : ''}${selector} {\n${decls.map((d) => `  ${d}`).join('\n')}\n}`,
   );
 };
-const scopeAll = `:root,\n[data-${PREFIX}-theme],\n[data-${PREFIX}-brand],\n[data-${PREFIX}-accent],\n[data-${PREFIX}-radius],\n[data-${PREFIX}-typeface]`;
+const scopeAll = `:root,\n[data-${PREFIX}-theme],\n[data-${PREFIX}-brand],\n[data-${PREFIX}-accent],\n[data-${PREFIX}-radius],\n[data-${PREFIX}-typeface],\n[data-${PREFIX}-scale]`;
 
 const meta = {
   prefix: PREFIX,
@@ -220,10 +220,18 @@ for (const name of order) {
         void i;
       }
       if (!mobile) blocks.push(`/* Typography — typeface axis */\n${parts.join('\n')}`);
-      else
+      else {
         blocks.push(
           `/* Typography — mobile scale */\n@media (max-width: ${MOBILE_MAX}px) {\n${parts.join('\n').replace(/^/gm, '  ')}\n}`,
         );
+        // The same scale for a subtree, whatever the window measures: a phone
+        // mocked up on a desktop page. One block serves every typeface, which
+        // holds only while their mobile modes change the same values.
+        const bodies = new Set(parts.map((part) => part.slice(part.indexOf('{'))));
+        if (bodies.size !== 1) throw new Error('Typography: the mobile modes of the typefaces differ');
+        const pinned = `[data-${PREFIX}-scale="mobile"],\n[data-${PREFIX}-scale="mobile"] [data-${PREFIX}-typeface]`;
+        blocks.push(`/* Typography — mobile scale, pinned on a subtree */\n${pinned} ${[...bodies][0]}`);
+      }
     }
     continue;
   }

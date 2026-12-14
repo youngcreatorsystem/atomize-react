@@ -1,0 +1,67 @@
+/*
+ * MobileAddBiometrics — Figma: Example Screens / "Add Biometrics" (22108:29334).
+ * Page layout and the card around the switch, which Figma draws as plain
+ * frames; the switch and the button are library components.
+ */
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/*
+ * Figma pins the card and the button to the bottom: the button 26px above the
+ * home indicator bar, the card 68px above the button. The padding above keeps
+ * the card off the text on a short screen.
+ */
+.bottom {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: auto;
+  padding: var(--az-space-7xl) var(--az-space-7xl) var(--az-space-8xl);
+  gap: 4.25rem; /* raw: Figma places the card 68px above the button; no token */
+}
+
+/* Figma "biometrics": an 8px rim of Surface/s3 around the row. */
+.card {
+  padding: var(--az-space-md);
+  border-radius: var(--az-radius-component-5xl);
+  background-color: var(--az-surface-s3);
+}
+/* Figma "Wrap": the raised row, 76px tall, with the icon, the text and the switch. */
+.row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: 4.75rem; /* raw: Figma hard-codes the row at 76px tall */
+  padding-block: var(--az-space-md);
+  padding-inline: var(--az-space-5xl) var(--az-space-3xl);
+  gap: var(--az-space-3xl);
+  border-radius: var(--az-radius-component-2xl);
+  background-color: var(--az-surface-special-light-s0-dark-s1);
+  box-shadow: var(--az-effect-elevation-e3);
+  cursor: pointer;
+}
+.icon {
+  --az-icon-size: var(--az-space-10xl);
+
+  display: inline-flex;
+  flex: none;
+  color: var(--az-text-low-em);
+}
+/* Figma "Toggle_label": the text takes the room, the switch follows 12px after it. */
+.setting {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--az-space-xl);
+}
+.text {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  color: var(--az-text-med-em);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+}

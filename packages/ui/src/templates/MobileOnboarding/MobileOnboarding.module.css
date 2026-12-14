@@ -1,0 +1,80 @@
+/*
+ * MobileOnboarding — Figma: Example Screens / "Onboarding" (22143:25518).
+ * Page layout only: the frame comes from shared/mobile, the indicator and the
+ * button are library components.
+ */
+.root {
+  position: relative;
+  /* The backdrop sits behind the content and over the surface of the screen. */
+  isolation: isolate;
+}
+
+/*
+ * Figma fills the screen with a photograph and, over it, a gradient from
+ * transparent at 48% to Surface/Special/light-s0_dark-s2 at 72%. Until the
+ * raster exists the photograph is a plain surface.
+ */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--az-surface-s3);
+}
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-transparent-inverse) 48%,
+    var(--az-surface-special-light-s0-dark-s2) 72%
+  );
+}
+.photo {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Figma pins everything to the bottom, centred, 24px from the edges: the
+ * legal note ends 10px above the home indicator bar. The padding above keeps
+ * the heading off the top on a short screen.
+ */
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-7xl) var(--az-space-7xl) var(--az-space-lg);
+  text-align: center;
+}
+.title {
+  margin: 0;
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-4-semibold);
+  letter-spacing: var(--az-type-heading-4-semibold-tracking);
+  /* Figma breaks the heading by hand: the line break in the string is kept. */
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+/* Figma: the dots 16px under the heading, the button 24px under the dots. */
+.indicator {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--az-space-3xl) var(--az-space-7xl);
+}
+/* Figma: the note 16px under the button. */
+.legal {
+  margin-block: var(--az-space-3xl) 0;
+  margin-inline: 0;
+  color: var(--az-text-low-em);
+  font: var(--az-type-caption-2-normal);
+  letter-spacing: var(--az-type-caption-2-normal-tracking);
+  white-space: pre-line;
+}

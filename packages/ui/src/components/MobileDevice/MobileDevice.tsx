@@ -70,7 +70,8 @@ export const MobileDevice = forwardRef<HTMLDivElement, MobileDeviceProps>(functi
         </span>
         <div className={styles.body}>
           <div className={styles.bezel}>
-            <div className={styles.screen}>
+            {/* A phone shows the mobile type scale, whatever the window around the mock-up measures. */}
+            <div className={styles.screen} data-az-scale="mobile">
               <div className={styles.content} data-part="screen">
                 {children}
               </div>

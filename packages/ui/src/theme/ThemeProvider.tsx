@@ -12,7 +12,7 @@ export interface ThemeAxes {
   accent: Accent;
   /** Corner style. Figma collection "Radius". */
   radius: Radius;
-  /** Font pairing. Figma collection "Typography" (mobile scale switches by media query). */
+  /** Font pairing. Figma collection "Typography" (the mobile scale switches by media query, or with `data-az-scale="mobile"` on a subtree). */
   typeface: Typeface;
 }
 

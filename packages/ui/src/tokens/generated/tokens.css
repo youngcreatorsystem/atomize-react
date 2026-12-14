@@ -1917,13 +1917,46 @@
   }
 }
 
+/* Typography — mobile scale, pinned on a subtree */
+[data-az-scale="mobile"],
+[data-az-scale="mobile"] [data-az-typeface] {
+  --az-typeface-size-display-3: 2.75rem;
+  --az-typeface-size-display-2: 2.75rem;
+  --az-typeface-size-display-1: 2.75rem;
+  --az-typeface-size-heading-6: 2.5rem;
+  --az-typeface-size-heading-5: 2.25rem;
+  --az-typeface-size-heading-4: 1.875rem;
+  --az-typeface-size-heading-2: 1.375rem;
+  --az-typeface-size-heading-3: 1.625rem;
+  --az-typeface-size-heading-1: 1.25rem;
+  --az-typeface-size-title-2: 1.0625rem;
+  --az-typeface-size-title-1: 1.0625rem;
+  --az-typeface-size-body-2: 1.0625rem;
+  --az-typeface-size-body-1: 0.9375rem;
+  --az-typeface-size-caption-2: 0.875rem;
+  --az-typeface-size-caption-1: 0.75rem;
+  --az-typeface-size-overline: 0.75rem;
+  --az-typeface-line-height-display-3: 3rem;
+  --az-typeface-line-height-display-2: 3rem;
+  --az-typeface-line-height-display-1: 3rem;
+  --az-typeface-line-height-heading-6: 2.75rem;
+  --az-typeface-line-height-heading-5: 2.75rem;
+  --az-typeface-line-height-heading-4: 2.5rem;
+  --az-typeface-line-height-heading-3: 2rem;
+  --az-typeface-line-height-heading-2: 1.75rem;
+  --az-typeface-line-height-body-1: 1.25rem;
+  --az-typeface-line-height-caption-2: 1.25rem;
+  --az-typeface-line-height-overline: 1rem;
+}
+
 /* Text styles — `font: var(--az-type-*)` + `letter-spacing: var(--az-type-*-tracking)` */
 :root,
 [data-az-theme],
 [data-az-brand],
 [data-az-accent],
 [data-az-radius],
-[data-az-typeface] {
+[data-az-typeface],
+[data-az-scale] {
   --az-type-display-3-normal: var(--az-typeface-weight-display-normal) var(--az-typeface-size-display-3) / var(--az-typeface-line-height-display-3) var(--az-typeface-family-display);
   --az-type-display-3-normal-tracking: var(--az-typeface-letter-spacing-sm);
   --az-type-display-3-medium: var(--az-typeface-weight-display-medium) var(--az-typeface-size-display-3) / var(--az-typeface-line-height-display-3) var(--az-typeface-family-display);
@@ -2068,7 +2101,8 @@
 [data-az-brand],
 [data-az-accent],
 [data-az-radius],
-[data-az-typeface] {
+[data-az-typeface],
+[data-az-scale] {
   --az-effect-blur-8-backdrop: blur(4px);
   --az-effect-blur-16-backdrop: blur(8px);
   --az-effect-blur-24-backdrop: blur(12px);
@@ -2110,7 +2144,8 @@
 [data-az-brand],
 [data-az-accent],
 [data-az-radius],
-[data-az-typeface] {
+[data-az-typeface],
+[data-az-scale] {
   --az-fill-fill-special-sheet: linear-gradient(180deg, var(--az-surface-s1) 0%, var(--az-surface-special-light-s0-dark-s3) 100%);
   --az-fill-outline-special: linear-gradient(180deg, var(--az-outline-med-em) 48%, var(--az-inverse-black-alpha-40) 100%);
   --az-fill-outline-sheet-special: linear-gradient(180deg, var(--az-outline-low-em) 48%, var(--az-inverse-white-alpha-12) 100%);
