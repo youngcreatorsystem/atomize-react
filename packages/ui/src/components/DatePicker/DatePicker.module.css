@@ -1,0 +1,344 @@
+/*
+ * DatePicker — Figma: Date Picker / Datepicker (Type = Range, Single, Single_sm).
+ * The panel and its layout only: days, navigation, footer buttons, dividers,
+ * date fields and shortcuts are the library's Button, IconButton, Divider,
+ * Input and SidebarNav. The mode and size classes on the root set the private
+ * custom properties (--_*) the parts read; every value is a token.
+ */
+.root {
+  --_gap: var(--az-space-xl);
+  --_body-padding: var(--az-space-md) 0;
+  --_body-gap: var(--az-space-10xl);
+  --_grid-gap: var(--az-space-md);
+  --_footer-gap: var(--az-space-md);
+  /* Radius of the Button of a day, for the ends of a range. */
+  --_day-radius: var(--az-radius-component-md);
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: var(--az-space-xl);
+  gap: var(--_gap);
+  border-radius: var(--az-radius-big-component-md);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-blur-base-light),
+    var(--az-surface-special-light-s0-dark-s2)
+  );
+  /* Figma strokes the panel inside: an inset ring keeps the 12px padding measured from the edge. */
+  box-shadow:
+    var(--az-effect-elevation-e3),
+    inset 0 0 0 1px var(--az-outline-base-em);
+  backdrop-filter: var(--az-effect-blur-96-backdrop);
+  color: var(--az-text-med-em);
+  vertical-align: top;
+}
+
+/* ── Modes and sizes (Figma "Type") ────────────────────────────────── */
+/* Single: the header, the summary and the calendar share one column, seven days wide. */
+.single {
+  inline-size: calc(7 * var(--az-space-12xl) + 2 * var(--az-space-xl));
+}
+/* Single_sm: Figma leaves no room under the calendar, the 16px gap of the panel follows. */
+.sm {
+  --_gap: var(--az-space-3xl);
+  --_body-padding: var(--az-space-md) 0 0;
+  --_grid-gap: var(--az-space-xl);
+  --_footer-gap: var(--az-space-3xl);
+  --_day-radius: var(--az-radius-component-sm);
+}
+.range {
+  --_body-padding: 0 0 var(--az-space-3xl);
+  --_grid-gap: var(--az-space-7xl);
+}
+
+/* ── Month header (Figma "Month_year") ─────────────────────────────── */
+.header {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-fill-outline-sheet-special);
+  --_outline-width: 1px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: var(--az-space-xs);
+  gap: var(--az-space-xs);
+  border-radius: var(--az-radius-component-lg);
+  background-image: var(--az-fill-fill-special-sheet);
+}
+.title {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  padding-inline: var(--az-space-xs);
+  gap: var(--az-space-xs);
+  white-space: nowrap;
+}
+.titleSegment {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.titleMonth {
+  color: var(--az-text-med-em);
+  font: var(--az-type-para-semibold);
+  letter-spacing: var(--az-type-para-semibold-tracking);
+}
+.titleYear {
+  color: var(--az-text-base-em);
+  font: var(--az-type-para-medium);
+  letter-spacing: var(--az-type-para-medium-tracking);
+}
+/* "Previous" points against the reading direction, "next" along it. */
+.chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* ── Body (Figma "Wrap") ───────────────────────────────────────────── */
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--_body-padding);
+  gap: var(--_body-gap);
+}
+/*
+ * Range: shortcuts and months side by side, flush as Figma draws them (the
+ * shortcuts bring their own 64px of room). They wrap when the panel is
+ * narrower than its content, which Figma does not draw.
+ */
+.range .body {
+  flex-flow: row wrap;
+  justify-content: space-between;
+  gap: var(--az-space-12xl) 0;
+}
+
+/* Figma "Sidebar": a Sidebar_nav sm, 144px wide, with 64px after it. */
+.sidebar {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding-inline-end: var(--az-space-18xl);
+}
+.shortcuts {
+  min-inline-size: 9rem; /* raw: 144px, the width Figma gives the Sidebar_nav instance; no token */
+}
+/* The item is drawn for a link: this takes the native look off the button that carries it. */
+.shortcut {
+  margin: 0;
+  border: 0;
+  text-align: start;
+  appearance: none;
+}
+
+.months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--az-space-12xl);
+}
+/* Figma "Dates": one month of the range, seven days wide. */
+.month {
+  display: flex;
+  flex-direction: column;
+  inline-size: calc(7 * var(--az-space-12xl));
+  max-inline-size: 100%;
+  gap: var(--_grid-gap);
+}
+
+/* ── Summary of a single date (Figma "Range_Wrap") ─────────────────── */
+.summary {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-fill-outline-sheet-special);
+  --_outline-width: 1px;
+
+  /*
+   * Figma pads the pill 40px and 44px at the sides and spreads the three parts
+   * between them, which leaves room for "Saturday" only. Here the 16px gap is
+   * the least distance from the edge, the two ".summaryPad" spacers add the
+   * rest and are the first to give way, and the weekday is cut last.
+   */
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: 7rem; /* raw: 112px, the height Figma draws (an 80px line and 2 × 16px); keeps the empty summary as tall */
+  padding-block: var(--az-space-3xl);
+  gap: var(--az-space-3xl);
+  border-radius: var(--az-radius-round);
+  background-image: var(--az-fill-fill-special-sheet);
+  box-shadow: var(--az-effect-special-sm);
+  white-space: nowrap;
+}
+.summaryPad {
+  flex: 1 0 0;
+  max-inline-size: calc(var(--az-space-12xl) - var(--az-space-3xl));
+}
+.summaryPad:last-child {
+  max-inline-size: calc(var(--az-space-13xl) - var(--az-space-3xl));
+}
+.summaryDay {
+  flex: none;
+  color: var(--az-text-high-em);
+  font: var(--az-type-display-1-normal);
+  letter-spacing: var(--az-type-display-1-normal-tracking);
+}
+.summaryDash {
+  flex: none;
+  margin-inline: auto;
+  color: var(--az-text-base-em);
+  font: var(--az-type-heading-5-normal);
+  letter-spacing: var(--az-type-heading-5-normal-tracking);
+}
+.summaryInfo {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+  gap: var(--az-space-xs);
+}
+.summaryMonth {
+  color: var(--az-text-med-em);
+  font: var(--az-type-heading-1-semibold);
+  letter-spacing: var(--az-type-heading-1-semibold-tracking);
+}
+.summaryWeekday {
+  overflow: hidden;
+  color: var(--az-text-base-em);
+  font: var(--az-type-title-1-medium);
+  letter-spacing: var(--az-type-title-1-medium-tracking);
+  text-overflow: ellipsis;
+}
+/* Not drawn in Figma: the summary before a day is picked. */
+.summaryEmpty {
+  flex: 1;
+  padding-inline: var(--az-space-3xl);
+  color: var(--az-text-med-em);
+  font: var(--az-type-title-1-medium);
+  letter-spacing: var(--az-type-title-1-medium-tracking);
+  text-align: center;
+  white-space: normal;
+}
+
+/* ── Calendar (Figma "Days" and "Numbers") ─────────────────────────── */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_grid-gap);
+}
+.weekdays,
+.week {
+  display: flex;
+}
+.weekday {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  color: var(--az-text-base-em);
+  font: var(--az-type-caption-1-medium);
+  letter-spacing: var(--az-type-caption-1-medium-tracking);
+  text-align: center;
+}
+.weeks {
+  display: flex;
+  flex-direction: column;
+}
+.cell {
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+/*
+ * The Button of a day: Figma fixes it to the 40px of its column and keeps the
+ * height of its size, so the number is centred with no inline padding.
+ */
+.grid .day {
+  flex: 1 1 0;
+  padding-inline: 0;
+}
+
+/*
+ * Range. Figma wraps each end in a "selected" frame: the range tint behind the
+ * primary Button, rounded on the outer side, with Elevation/e2. The days in
+ * between are primary-light Buttons with square corners, rounded again where a
+ * week row starts and ends.
+ */
+.rangeStart,
+.rangeEnd {
+  background-color: var(--az-surface-primary-base-em-alpha);
+  box-shadow: var(--az-effect-elevation-e2);
+}
+.rangeStart,
+.rangeEnd:first-child {
+  border-start-start-radius: var(--_day-radius);
+  border-end-start-radius: var(--_day-radius);
+}
+.rangeEnd,
+.rangeStart:last-child {
+  border-start-end-radius: var(--_day-radius);
+  border-end-end-radius: var(--_day-radius);
+}
+.grid .dayInRange {
+  border-radius: 0;
+}
+.grid .cell:first-child .dayInRange {
+  border-start-start-radius: var(--_day-radius);
+  border-end-start-radius: var(--_day-radius);
+}
+.grid .cell:last-child .dayInRange {
+  border-start-end-radius: var(--_day-radius);
+  border-end-end-radius: var(--_day-radius);
+}
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_footer-gap);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--az-space-md);
+}
+/* Single: the two buttons share the width of the panel. */
+.single .action {
+  flex: 1 1 0;
+}
+/* Range: date fields at the start, buttons at the end, wrapping when there is no room. */
+.range .footer {
+  flex-flow: row wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--az-space-xl);
+}
+.fields {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--az-space-md);
+}
+.fields .field {
+  inline-size: 7.5rem; /* raw: 120px, the width Figma gives each date field of a range; no token */
+}
+.fieldSeparator {
+  flex-shrink: 0;
+  color: var(--az-text-low-em);
+  font: var(--az-type-body-1-medium);
+  letter-spacing: var(--az-type-body-1-medium-tracking);
+}
+
+/* ── Not painted ───────────────────────────────────────────────────── */
+/* The announcement of the visible months, and the spoken form of the summary. */
+.live {
+  composes: srOnly from '../../styles/shared.module.css';
+}
+/* The control that carries the applied value in a form: out of sight, out of reach of the pointer. */
+.formValue {
+  composes: srOnly from '../../styles/shared.module.css';
+
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  pointer-events: none;
+}
