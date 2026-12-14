@@ -79,3 +79,8 @@ export * from './components/TextField';
 export * from './components/TextareaField';
 export * from './components/OtpField';
 export * from './components/FloatingTextField';
+export * from './components/Keyboard';
+export * from './components/MobileBrowserWindow';
+export * from './components/MobileDevice';
+export * from './components/BrowserWindow';
+export * from './components/FileCover';

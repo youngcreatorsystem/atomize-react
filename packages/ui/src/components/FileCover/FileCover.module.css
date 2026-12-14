@@ -1,0 +1,186 @@
+/*
+ * FileCover — Figma: Project Thumbnail / File_cover
+ * Two layouts, no states. The status, the people and the mark are
+ * ProjectStatus, AvatarGroup and Logomark instances; this sheet lays them out
+ * and draws the surface, the titles and the website pill.
+ *
+ * Responsive: Figma draws the cover 1728×960, the desktop artboard. The root
+ * is that wide at most and never wider than its container; the drawing
+ * (`.stage`) is laid out at 1728px and scaled down by `container width / 1728`,
+ * so the cover is the same picture at any width — a thumbnail.
+ * The type scale of the kit shrinks on small viewports, which a picture laid
+ * out at 1728px must not follow: the text styles keep their family, weight and
+ * tracking tokens and pin the desktop size, marked `raw`.
+ * Private custom properties carry the component's name: the slots are
+ * arbitrary content and must not inherit a generic one.
+ */
+.root {
+  --_file-cover-width: 108rem; /* raw: Figma draws the cover 1728px wide, the desktop artboard */
+  --_file-cover-height: 60rem; /* raw: Figma hard-codes the cover at 960px tall */
+  /* The drawing scales from the corner it starts in. */
+  --_file-cover-origin: 0 0;
+
+  container-type: inline-size;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--_file-cover-width);
+  max-inline-size: 100%;
+  aspect-ratio: 1728 / 960;
+}
+
+/* The cover mirrors in right-to-left layouts, and then scales from its top right corner. */
+.root:dir(rtl) {
+  --_file-cover-origin: 100% 0;
+}
+
+.stage {
+  display: flex;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: var(--_file-cover-width);
+  block-size: var(--_file-cover-height);
+  overflow: hidden;
+  border-radius: var(--az-radius-14xl);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-s2) 0%,
+    var(--_file-cover-surface) var(--_file-cover-surface-stop)
+  );
+  /* A 2px stroke inside, over the Special_sm effect. */
+  box-shadow:
+    inset 0 0 0 var(--az-space-xxs) var(--az-outline-low-em),
+    var(--az-effect-special-sm);
+  transform-origin: var(--_file-cover-origin);
+  /* atan2 of two lengths is their ratio as an angle, tan turns it into a number: container width / 1728px. */
+  transform: scale(min(1, tan(atan2(100cqi, var(--_file-cover-width)))));
+}
+
+/* ── Variants (Figma "Type") ───────────────────────────────────────── */
+/* Type 1: the project name in the middle. Figma pins its title to the second typeface (Typeface_2). */
+.project {
+  --_file-cover-surface: var(--az-surface-special-light-s0-dark-s2);
+  --_file-cover-surface-stop: 36%;
+  --_file-cover-title-family: var(--az-font-display-2);
+}
+/* Type 2: one page of a project. Its title follows the typeface of the theme. */
+.page {
+  --_file-cover-surface: var(--az-surface-special-light-s0-dark-s3);
+  --_file-cover-surface-stop: 64%;
+  --_file-cover-title-family: var(--az-typeface-family-display);
+}
+
+/* ── Rows ──────────────────────────────────────────────────────────── */
+/* Figma "Header" and "Footer": 156px rows padded 40px, their two items at the ends. */
+.band {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  block-size: 9.75rem; /* raw: Figma hard-codes the header and the footer at 156px tall */
+  padding: var(--az-space-12xl);
+}
+.status,
+.avatars,
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+/* The people stay at the end of their row when there is no status before them. */
+.avatars {
+  margin-inline-start: auto;
+}
+.band > .logo {
+  margin-inline-start: auto;
+}
+
+/* Figma "Center": takes the height the rows leave. */
+.center {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-block-size: 0;
+}
+.project .center {
+  justify-content: center;
+  padding-block-end: var(--az-space-10xl);
+}
+.page .center {
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--az-space-20xl) var(--az-space-18xl) var(--az-space-18xl);
+}
+
+/* ── Text ──────────────────────────────────────────────────────────── */
+/*
+ * The 176/200 title. Figma binds its family, weight and tracking to variables
+ * and hard-codes the size. Its drop shadow is a text shadow; the inner shadow
+ * Figma adds (0 4 8, White/40) has no equivalent on text in CSS.
+ */
+.title {
+  color: var(--az-text-high-em);
+  font-family: var(--_file-cover-title-family);
+  font-weight: var(--az-typeface-weight-display-normal);
+  font-size: 11rem; /* raw: Figma hard-codes the title at 176px, no text style */
+  line-height: 12.5rem; /* raw: Figma hard-codes the line height of the title at 200px */
+  letter-spacing: var(--az-typeface-letter-spacing-sm);
+  text-shadow: 0 1px 1px var(--az-elevation-shadow);
+  overflow-wrap: anywhere;
+}
+.project .title {
+  text-align: center;
+}
+/* Figma "Text": the project name over the page name, 16px apart. */
+.text {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--az-space-3xl);
+}
+/* Figma "Top": the project name in Heading 6/medium, 6px in from the sides. */
+.overline {
+  padding-inline: var(--az-space-sm);
+  color: var(--az-text-low-em);
+  font: var(--az-type-heading-6-medium);
+  font-size: 3.875rem; /* raw: Heading 6 at the desktop artboard (62px); the cover does not follow the viewport */
+  line-height: 4.25rem; /* raw: Heading 6 at the desktop artboard (68px) */
+  letter-spacing: var(--az-type-heading-6-medium-tracking);
+  text-shadow: 0 1px 1px var(--az-elevation-shadow);
+  overflow-wrap: anywhere;
+}
+
+/* ── Website ───────────────────────────────────────────────────────── */
+/* Figma "Website": a 72px pill, Fill_special_sheet with the Outline/Sheet_special stroke. */
+.website {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-fill-outline-sheet-special);
+  --_outline-width: 1px;
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--az-space-4xl) var(--az-space-9xl);
+  border-radius: var(--az-radius-round);
+  background-image: var(--az-fill-fill-special-sheet);
+  box-shadow: var(--az-effect-special-sm);
+  color: var(--az-text-med-em);
+  font: var(--az-type-heading-2-medium);
+  font-size: 1.5625rem; /* raw: Heading 2 at the desktop artboard (25px); the cover does not follow the viewport */
+  line-height: 2.25rem; /* raw: Heading 2 at the desktop artboard (36px) */
+  letter-spacing: var(--az-type-heading-2-medium-tracking);
+  white-space: nowrap;
+}
+.websiteText {
+  /* The stroke of the pill is its own: nothing passed as the website may inherit it. */
+  --_outline: initial;
+  --_outline-width: initial;
+}

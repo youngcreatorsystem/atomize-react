@@ -1,0 +1,168 @@
+/*
+ * MobileDevice — Figma: Mobile Device / Mobile_device
+ * A picture of a phone around a real screen. Every colour of the hardware is
+ * a Primitives variable in Figma, so the phone looks the same in every theme.
+ * Sizes that Figma binds to Space and Radius variables use those tokens; the
+ * few it hard-codes are written in rem and marked `raw`.
+ *
+ * Responsive: Figma draws the phone 438×906 around a 402×874 display. The root
+ * is that wide at most and never wider than its container; the drawing
+ * (`.stage`) is laid out at 438px and scaled down by `container width / 438`,
+ * so the phone and the screen in it keep Figma's proportions at any width.
+ *
+ * The hardware is placed with physical offsets on purpose: a phone has its
+ * buttons on the left whatever the reading direction, and the screen must
+ * inherit the direction of the page, so `direction` is left alone.
+ * Private custom properties carry the component's name: the screen is
+ * arbitrary content and must not inherit a generic one.
+ */
+.root {
+  --_mobile-device-width: 27.375rem; /* raw: Figma draws the phone 438px wide: a 402px display, two 8px rims and the 4px buttons */
+  --_mobile-device-height: 56.625rem; /* raw: Figma draws the phone 906px tall */
+
+  container-type: inline-size;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--_mobile-device-width);
+  max-inline-size: 100%;
+  aspect-ratio: 438 / 906;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  inline-size: var(--_mobile-device-width);
+  block-size: var(--_mobile-device-height);
+  transform-origin: 0 0;
+  /* atan2 of two lengths is their ratio as an angle, tan turns it into a number: container width / 438px. */
+  transform: scale(min(1, tan(atan2(100cqi, var(--_mobile-device-width)))));
+}
+
+/* ── Variants (Figma "Style") ──────────────────────────────────────── */
+.black {
+  --_mobile-device-body: var(--az-color-dark-900);
+  --_mobile-device-bezel: var(--az-color-dark-950);
+  --_mobile-device-edge-top: var(--az-color-dark-800);
+  --_mobile-device-edge-bottom: var(--az-color-dark-900);
+  --_mobile-device-glow: var(--az-color-white-24);
+  --_mobile-device-button-light: var(--az-color-white-12);
+  --_mobile-device-button-shine: var(--az-color-white-24);
+  --_mobile-device-button-shade: var(--az-color-black-56);
+}
+.white {
+  --_mobile-device-body: var(--az-color-dark-100);
+  --_mobile-device-bezel: var(--az-color-dark-50);
+  --_mobile-device-edge-top: var(--az-color-dark-200);
+  --_mobile-device-edge-bottom: var(--az-color-dark-300);
+  --_mobile-device-glow: var(--az-color-black-24);
+  --_mobile-device-button-light: var(--az-color-black-3);
+  --_mobile-device-button-shine: var(--az-color-black-6);
+  --_mobile-device-button-shade: var(--az-color-black-18);
+}
+
+/* ── Hardware ──────────────────────────────────────────────────────── */
+/* Figma "Buttons": three 4px keys on the left edge, 176px from the top, 32px apart. */
+.buttons {
+  display: flex;
+  position: absolute;
+  top: 11rem; /* raw: Figma hard-codes 176px above the first side button */
+  left: 0;
+  flex-direction: column;
+  gap: var(--az-space-10xl);
+}
+.button {
+  inline-size: var(--az-space-xs);
+  block-size: 4.25rem; /* raw: Figma hard-codes the volume buttons at 68px tall */
+  border-top-left-radius: var(--az-radius-xxs);
+  border-bottom-left-radius: var(--az-radius-xxs);
+  background-color: var(--_mobile-device-body);
+  box-shadow:
+    inset 1px 0 1px 0 var(--_mobile-device-button-light),
+    inset var(--az-space-xxs) 0 var(--az-space-xxs) 0 var(--_mobile-device-button-shine),
+    inset 0 var(--az-space-xxs) 1px 0 var(--_mobile-device-button-shade);
+}
+.button:first-child {
+  block-size: var(--az-space-13xl);
+}
+
+/* Figma "Solid_layer": the body, 434×906, an 8px rim around the bezel. */
+.body {
+  position: absolute;
+  top: 0;
+  left: var(--az-space-xs);
+  box-sizing: border-box;
+  padding: var(--az-space-md);
+  border-radius: var(--az-radius-16xl);
+  background-color: var(--_mobile-device-body);
+  box-shadow:
+    0 var(--az-space-xxs) var(--az-space-xxs) -0.09375rem var(--az-elevation-shadow),
+    /* raw: the Figma drop shadow has a -1.5px spread */ inset 0 calc(var(--az-space-md) * -1)
+      var(--az-space-md) 0 var(--az-color-white-9),
+    inset 0 0 var(--az-space-xs) 0 var(--az-color-white-40);
+}
+
+/* Figma "Container": the bezel, 418×890, an 8px rim around the display, with a 1px gradient stroke inside. */
+.bezel {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: linear-gradient(to bottom, var(--_mobile-device-edge-top), var(--_mobile-device-edge-bottom));
+  --_outline-width: 1px;
+
+  box-sizing: border-box;
+  padding: var(--az-space-md);
+  border-radius: var(--az-radius-15xl);
+  background-color: var(--_mobile-device-bezel);
+  box-shadow: inset 0 0 var(--az-space-sm) 0 var(--_mobile-device-glow);
+}
+
+/*
+ * Figma "Device": the display, 402×874, clipped to its 56px corners. Figma
+ * fills it with a photograph; here it shows the children.
+ * It is a query container of its own: container queries and `cqi` units on the
+ * screen measure the 402px display, not the scaled-down phone around it.
+ */
+.screen {
+  /* The stroke of the bezel is its own: nothing on the screen may inherit it. */
+  --_outline: initial;
+  --_outline-width: initial;
+
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  inline-size: 25.125rem; /* raw: the display is 402px wide, the mobile artboard */
+  block-size: 54.625rem; /* raw: Figma hard-codes the display at 874px tall */
+  overflow: hidden;
+  border-radius: var(--az-radius-14xl);
+}
+
+/* ── Screen ────────────────────────────────────────────────────────── */
+.content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* Figma lays both bars over the display, out of the flow: the status bar at the top… */
+.statusBar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  pointer-events: none;
+}
+/*
+ * …and the bottom bar at the bottom, where it draws the home indicator a shade
+ * stronger. The wrapper takes no presses itself: a see-through bar lets them
+ * reach the screen, a bar that wants them (the rule has no specificity) gets them.
+ */
+.bottomBar {
+  --_mobile-browser-window-indicator: var(--az-inverse-white-alpha-88);
+
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  pointer-events: none;
+}
+:where(.bottomBar) > * {
+  pointer-events: auto;
+}

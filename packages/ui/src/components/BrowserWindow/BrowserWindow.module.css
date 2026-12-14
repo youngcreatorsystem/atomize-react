@@ -1,0 +1,161 @@
+/*
+ * BrowserWindow — Figma: Miscellaneous / Browser_window
+ * One component, no variants and no states. Figma draws the toolbar alone,
+ * 1728×56, the desktop artboard; here the page given as children sits under
+ * it. The history and action buttons are IconButtonGroup instances and the
+ * address is an Input; this sheet lays them out and draws the two things the
+ * kit has no component for: the window controls and the sidebar dropdown.
+ *
+ * Responsive: the frame fills its container. The toolbar keeps its 56px height
+ * and its 40px controls at any width; the address is 640px wide at most and
+ * gives way first, then, where even that is not enough, the secondary
+ * clusters are left out (see the container query at the end).
+ * Private custom properties carry the component's name: the page is arbitrary
+ * content and must not inherit a generic one.
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+/* The address, for assistive technology: the toolbar itself is a hidden picture. */
+.caption {
+  composes: srOnly from '../../styles/shared.module.css';
+}
+
+/* The query container of the toolbar. The page is outside it, so its own container queries are untouched. */
+.chrome {
+  container-type: inline-size;
+  flex: none;
+}
+
+.bar {
+  /*
+   * Figma pins the address to the centre of the bar, out of the flow. Two
+   * equal side columns give the same picture while there is room, and let the
+   * address shrink before anything overlaps when there is not.
+   */
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 40rem) minmax(max-content, 1fr); /* raw: Figma hard-codes the address at 640px wide */
+  align-items: center;
+  box-sizing: border-box;
+  block-size: var(--az-space-16xl);
+  padding: var(--az-space-md) var(--az-space-5xl);
+  gap: var(--az-space-3xl);
+  border-start-start-radius: var(--az-radius-7xl);
+  border-start-end-radius: var(--az-radius-7xl);
+  background-color: var(--az-inverse-black-alpha-56);
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+  /* A picture of controls: no hover and no cursor. */
+  pointer-events: none;
+}
+
+/* Figma "Left": the window controls and the navigation, 29px apart. */
+.start {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 1.8125rem; /* raw: Figma hard-codes 29px between the window controls and the navigation */
+}
+
+/* Figma "controls": three 16px discs, 12px apart. */
+.controls {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--az-space-xl);
+}
+/*
+ * Each disc has Component_effect/primary_default; the frame around them has
+ * Elevation/e3, which a frame without a fill casts from what it contains.
+ */
+.control {
+  flex: none;
+  inline-size: var(--az-space-3xl);
+  block-size: var(--az-space-3xl);
+  border-radius: var(--az-radius-round);
+  background-color: var(--_browser-window-control);
+  box-shadow: var(--az-effect-component-effect-primary-default), var(--az-effect-elevation-e3);
+}
+.close {
+  --_browser-window-control: var(--az-surface-danger-med-em);
+}
+.minimize {
+  --_browser-window-control: var(--az-surface-warning-med-em);
+}
+.zoom {
+  --_browser-window-control: var(--az-surface-success-med-em);
+}
+
+/* Figma "nav": the sidebar dropdown and the history buttons, 10px apart. */
+.nav {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--az-space-lg);
+}
+/*
+ * Figma: a Dropdown instance in its "focus" state, 64×40, with its label
+ * switched off: the panel icon and a chevron, 18px each. The kit has no
+ * Dropdown component yet, so the box is drawn here with the same tokens.
+ */
+.sidebar {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --az-icon-size: var(--az-space-4xl);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: var(--az-space-18xl);
+  block-size: var(--az-space-12xl);
+  padding: var(--az-space-md) var(--az-space-lg);
+  gap: var(--az-space-xs);
+  border-radius: var(--az-radius-component-md);
+  background-color: var(--az-surface-special-light-s0-dark-s4);
+  box-shadow: var(--az-effect-component-effect-secondary-default);
+  backdrop-filter: var(--az-effect-component-effect-secondary-default-backdrop);
+  color: var(--az-text-med-em);
+}
+
+/* The address fills its column, up to the 640px of Figma. This rule outranks Input's own by one class. */
+.bar .address {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/*
+ * Figma pads the bar 20px at the start and 12px at the end. The bar is padded
+ * 20px on both sides so the address stays on its centre, and the actions are
+ * pulled out by the difference.
+ */
+.bar .actions {
+  justify-self: end;
+  margin-inline-end: calc(var(--az-space-xl) - var(--az-space-5xl));
+}
+
+.page {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/*
+ * Figma draws the toolbar at the desktop artboard only (and a separate
+ * Mobile_browser_window for phones). Under 560px the window controls, both
+ * clusters and a readable address no longer fit side by side: the navigation
+ * and the actions are left out so the bar never overflows.
+ */
+@container (max-width: 35rem) {
+  .nav,
+  .bar .actions {
+    display: none;
+  }
+}

@@ -50,6 +50,8 @@ body {
 }
 .ex-docs {
   display: grid;
+  /* A story is never wider than the page: wide components must fit or scroll inside their frame. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--az-space-10xl);
   padding: 1px;
 }

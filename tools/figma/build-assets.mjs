@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { gid, loadDocument } from './lib.mjs';
-import { loadBlobs, collectShapes } from './geometry.mjs';
+import { blobToPath, loadBlobs, collectShapes } from './geometry.mjs';
 import { createPainter } from './paint.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -61,6 +61,26 @@ const FILES = {
     { node: '22132:50673', name: 'KeyboardEmojiSolid' },
     { node: '12050:290', name: 'StatusWifi' },
     { node: '12051:6', name: 'StatusLens' },
+    // Keyboard glyphs typed as SF Symbols: the outlines Figma derived for the text are used,
+    // since the typeface is not distributed. `text` is a text layer, alone or inside `instance`.
+    { instance: '22121:16533', text: '22116:33223', name: 'KeyboardShiftFilled' },
+    { instance: '22122:36011', text: '22116:33223', name: 'KeyboardShift' },
+    { instance: '22121:16541', text: '22116:33223', name: 'KeyboardDelete' },
+    { instance: '22122:36489', name: 'KeyboardDeleteLeft' },
+    { instance: '22121:16545', name: 'KeyboardReturn' },
+    { text: '22121:16689', name: 'KeyboardMic' },
+    { text: '22122:36262', name: 'KeyboardSearch' },
+    { node: '22122:36384', name: 'KeyboardAbc' },
+    { node: '22122:36363', name: 'KeyboardCategoryStarEyes' },
+    { node: '22122:36365', name: 'KeyboardCategoryRecents' },
+    { node: '22122:36367', name: 'KeyboardCategoryEmoji' },
+    { node: '22122:36369', name: 'KeyboardCategoryDogs' },
+    { node: '22122:36371', name: 'KeyboardCategoryFoodAndDrink' },
+    { node: '22122:36373', name: 'KeyboardCategoryVehicles' },
+    { node: '22122:36375', name: 'KeyboardCategoryObjects' },
+    { node: '22122:36377', name: 'KeyboardCategoryFavorites' },
+    { node: '22122:36379', name: 'KeyboardCategoryFlags' },
+    { node: '22122:36381', name: 'KeyboardCategoryDelete' },
   ],
 };
 
@@ -176,6 +196,58 @@ function build(node, name, { literals = {}, inset = 0 } = {}) {
   };
 }
 
+/**
+ * Artwork from the glyph outlines Figma keeps for a text layer (em units, y up),
+ * for text set in a typeface that cannot be shipped. Inside an instance, the
+ * overridden text is the one whose characters the instance replaces.
+ */
+function buildText(entry) {
+  const byId = (id) => doc.nodes.find((n) => n.guid && gid(n.guid) === id);
+  let textNode = entry.text ? byId(entry.text) : null;
+  let derived = textNode?.derivedTextData;
+  if (entry.instance) {
+    const instance = byId(entry.instance);
+    if (!instance) throw new Error(`${entry.name}: instance ${entry.instance} not found`);
+    const last = (path) => gid(path.guids[path.guids.length - 1]);
+    const typed = (instance.symbolData?.symbolOverrides ?? []).filter((o) => o.textData);
+    const target = entry.text ?? (typed.length === 1 ? last(typed[0].guidPath) : null);
+    if (!target) throw new Error(`${entry.name}: name the text layer, ${typed.length} are overridden`);
+    textNode = byId(target);
+    derived = (instance.derivedSymbolData ?? []).find(
+      (d) => d.derivedTextData && last(d.guidPath) === target,
+    )?.derivedTextData;
+  }
+  if (!textNode || !derived?.glyphs?.length) throw new Error(`${entry.name}: no glyph outlines`);
+  const paint = (textNode.fillPaints ?? []).find((p) => p.visible !== false);
+  if (paint?.type !== 'SOLID') throw new Error(`${entry.name}: text paint is not a solid colour`);
+  const fill = colorOf(paint.color, paint.colorVar);
+  const opacity = fill.startsWith('var(') ? 1 : (paint.opacity ?? 1);
+  // Glyph outlines close a contour before opening the next one, so they start with a
+  // close command: an SVG path must start with a move, and end closed.
+  const outline = (g) =>
+    `${blobToPath(blobs[g.commandsBlob], {
+      m00: g.fontSize,
+      m01: 0,
+      m02: g.position.x,
+      m10: 0,
+      m11: -g.fontSize,
+      m12: g.position.y,
+    }).replace(/^Z/, '')}Z`;
+  const s = derived.glyphs.map((g) => ({
+    d: outline(g),
+    ...(opacity < 1 ? { o: round2(opacity) } : {}),
+    f: fill,
+  }));
+  return {
+    name: entry.name,
+    figma: `${textNode.name} (${entry.instance ?? entry.text})`,
+    box: [round2(derived.layoutSize.x), round2(derived.layoutSize.y)],
+    layers: [{ s }],
+    gradients: [],
+    images: [],
+  };
+}
+
 mkdirSync(outDir, { recursive: true });
 for (const [file, entries] of Object.entries(FILES)) {
   const arts = [];
@@ -198,6 +270,8 @@ for (const [file, entries] of Object.entries(FILES)) {
       }
       members.sort((a, b) => a[0].localeCompare(b[0]));
       if (entry.registry) registries.push({ name: entry.registry, set: entry.set, members });
+    } else if (entry.text || entry.instance) {
+      arts.push(buildText(entry));
     } else if (entry.node) {
       const node = doc.nodes.find((n) => n.guid && gid(n.guid) === entry.node);
       if (!node) throw new Error(`Node ${entry.node} not found`);

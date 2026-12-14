@@ -1,0 +1,282 @@
+/*
+ * Keyboard — Figma: Mobile Keyboard / Keyboard, Keyboard_spacebar, Keyboard_autocorrection
+ * A picture of the iOS keyboard. The keys are KeyboardKey instances; this sheet
+ * lays them out and applies the sizes Figma overrides on them. Colours are the
+ * Keyboard/… tokens. The geometry is hard-coded in Figma (no Space or Radius
+ * variable is bound): where a value equals a Space token the token is used, the
+ * rest is written in rem and marked `raw`.
+ *
+ * Responsive: Figma draws the keyboard 402px wide, the mobile artboard. The
+ * root is that wide at most and never wider than its container; the drawing
+ * (`.stage`) is laid out at 402px and scaled down by `container width / 402`,
+ * so every proportion is Figma's at any width.
+ * Figma draws no states: nothing here is interactive.
+ */
+.root {
+  --_kb-width: 25.125rem; /* raw: Figma draws the keyboard 402px wide, the mobile artboard */
+  --_kb-height: 21.5rem; /* raw: the letter and number keyboards are 344px tall in Figma */
+  --_kb-ratio: 402 / 344;
+
+  container-type: inline-size;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--_kb-width);
+  max-inline-size: 100%;
+  aspect-ratio: var(--_kb-ratio);
+  /* A keyboard keeps the order of its keys in right-to-left layouts. */
+  direction: ltr;
+}
+
+.stage {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: var(--_kb-width);
+  block-size: var(--_kb-height);
+  overflow: hidden;
+  border-start-start-radius: var(--az-space-9xl);
+  border-start-end-radius: var(--az-space-9xl);
+  border-end-end-radius: var(--az-space-16xl);
+  border-end-start-radius: var(--az-space-16xl);
+  background-image: var(--az-fill-keyboard-background);
+  /* Figma strokes the top edge only, inside. */
+  box-shadow: inset 0 1px 0 var(--az-keyboard-outline-low-em);
+  backdrop-filter: var(--az-effect-blur-24-backdrop);
+  color: var(--az-keyboard-text-med-em);
+  /* SF Compact is Apple's and is not distributed: the system typeface stands in where it is missing. */
+  font-family:
+    'SF Compact',
+    'SF Pro Text',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-weight: 400;
+  font-size: var(--az-space-4xl);
+  line-height: var(--az-space-5xl);
+  letter-spacing: 0;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  /* atan2 of two lengths is their ratio as an angle, tan turns it into a number: container width / 402px. */
+  transform: scale(min(1, tan(atan2(100cqi, var(--_kb-width)))));
+}
+
+/* ── Variants (Figma "Type") ───────────────────────────────────────── */
+.numeric {
+  --_kb-height: 20rem; /* raw: the number pad is 320px tall in Figma */
+  --_kb-ratio: 402 / 320;
+}
+.emoji {
+  --_kb-height: 24.375rem; /* raw: the emoji keyboard is 390px tall in Figma */
+  --_kb-ratio: 402 / 390;
+}
+
+/* ── Body ──────────────────────────────────────────────────────────── */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 24rem; /* raw: Figma hard-codes the body at 384px, 9px in from each edge */
+  margin-inline: auto;
+  padding-block: var(--az-space-lg);
+}
+/* The number pad has no emoji and dictation row: Figma leaves 80px under the keys. */
+.numeric .body {
+  padding-block-end: var(--az-space-20xl);
+}
+
+/* ── Keyboard_autocorrection: SF Compact 18/20, words 32px apart ───── */
+.autocorrection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-block: var(--az-space-md);
+  gap: var(--az-space-10xl);
+  text-align: center;
+}
+.suggestion {
+  flex: none;
+}
+/* Figma "Divider_vertical": an 8×20 box with a hairline down its middle. */
+.divider {
+  flex: none;
+  inline-size: var(--az-space-md);
+  block-size: var(--az-space-5xl);
+  background-image: linear-gradient(var(--az-keyboard-outline-low-em), var(--az-keyboard-outline-low-em));
+  background-position: center;
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+}
+
+/* ── Keys ──────────────────────────────────────────────────────────── */
+.keys {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-block-start: var(--az-space-xl);
+  gap: var(--az-space-lg);
+}
+.numeric .keys {
+  gap: var(--az-space-sm);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  gap: var(--az-space-sm);
+}
+/* Figma "Row_3": shift, the letters and delete, 14.5px apart. */
+.rowSpread {
+  gap: 0.90625rem; /* raw: Figma hard-codes 14.5px between shift, the letters and delete */
+}
+.rowInner {
+  flex: none;
+  inline-size: 16.6875rem; /* raw: Figma hard-codes the middle of the third row at 267px */
+}
+/* Keyboard_spacebar: takes what its row leaves; its keys are 9px apart. */
+.spacebar {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-inline-size: 0;
+  gap: 0.5625rem; /* raw: Figma hard-codes 9px between the space bar and its extra keys */
+}
+
+/*
+ * Sizes and paints Figma overrides on Keyboard_key instances. KeyboardKey has
+ * no runtime variable for its width, so these rules outrank its own by one
+ * class.
+ */
+/* Shift, delete, "+=" and the extra keys of the space bar: 44×44. */
+.stage .square {
+  inline-size: var(--az-space-13xl);
+}
+/* The space bar, the punctuation of the numbers keyboard and the number pad share the row evenly. */
+.stage .grow {
+  flex: 1 1 0;
+  inline-size: auto;
+  min-inline-size: 0;
+}
+/*
+ * Delete of the number pad: Figma removes the fill of the key. A frame without
+ * a fill casts its shadow from what it contains, hence the filter.
+ */
+.stage .flat {
+  background-color: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 1px var(--az-keyboard-key-shadow));
+}
+
+/* ── Emoji_Mic: the emoji switch and dictation, 28px glyphs ────────── */
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--az-space-7xl) var(--az-space-7xl) var(--az-space-4xl);
+}
+.bottomGlyph {
+  --az-icon-size: var(--az-space-9xl);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--az-space-9xl);
+  block-size: var(--az-space-9xl);
+}
+/* Figma "ABC": 36×14, centred on the 28px row. */
+.abc {
+  inline-size: var(--az-space-11xl);
+}
+
+/* ── Emoji keyboard ────────────────────────────────────────────────── */
+/* Figma "Search": a 36px pill, SF Pro Text 18/20. */
+.search {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--az-space-11xl);
+  padding-inline: var(--az-space-lg);
+  gap: var(--az-space-sm);
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-keyboard-input-background);
+  color: var(--az-keyboard-text-low-em);
+  font-family:
+    'SF Pro Text',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+/* Figma: a 22×20 glyph box. */
+.searchGlyph {
+  --az-icon-size: var(--az-space-5xl);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--az-space-6xl);
+  block-size: var(--az-space-5xl);
+}
+.searchText {
+  flex: none;
+}
+.emojis {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--az-space-3xl) var(--az-space-xs) 0;
+}
+/* The rows are wider than the keyboard, as in Figma: the frame clips them. */
+.emojiRow {
+  display: flex;
+  align-items: center;
+  gap: var(--az-space-lg);
+}
+/* Figma "Types": ten 32px cells spread over the row. */
+.categories {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--az-space-md);
+}
+.category {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--az-space-10xl);
+  block-size: var(--az-space-10xl);
+  border-radius: var(--az-radius-round);
+}
+.categoryActive {
+  background-color: var(--az-keyboard-emoji-active-background);
+}
+
+/* ── Home_indicator: a 144×5 bar, 8px above the bottom edge ────────── */
+.homeIndicator {
+  position: absolute;
+  inset-block-end: var(--az-space-md);
+  inset-inline: 0;
+  inline-size: 9rem; /* raw: Figma hard-codes the home indicator at 144px wide */
+  block-size: 0.3125rem; /* raw: Figma hard-codes the home indicator at 5px tall */
+  margin-inline: auto;
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-keyboard-text-high-em);
+}

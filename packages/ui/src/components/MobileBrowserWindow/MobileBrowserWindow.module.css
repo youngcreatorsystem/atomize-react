@@ -1,0 +1,94 @@
+/*
+ * MobileBrowserWindow — Figma: Miscellaneous / Mobile_browser_window
+ * One component, no variants and no states. Figma draws the bar alone, 402×100,
+ * at the bottom of a phone screen; here it floats over the bottom edge of the
+ * page given as children. The buttons and the field are IconButton and Input
+ * instances; this sheet lays them out and applies the fill Figma overrides.
+ *
+ * Responsive: the frame fills its container up to 402px, the mobile artboard.
+ * The bar keeps its 100px height and its 48px controls; the address takes the
+ * width that is left and shrinks with the container.
+ * Private custom properties carry the component's name: the page is arbitrary
+ * content and must not inherit a generic one.
+ */
+.root {
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 25.125rem; /* raw: Figma draws the bar 402px wide, the mobile artboard */
+  margin: 0;
+  /*
+   * The bar is a see-through picture: a press on it goes to what lies under it,
+   * the page here or the screen of a MobileDevice. Only the page takes presses.
+   */
+  pointer-events: none;
+}
+
+/* The address, for assistive technology: the bar itself is a hidden picture. */
+.caption {
+  composes: srOnly from '../../styles/shared.module.css';
+}
+
+/* The page and the bar share one cell, so the bar lies over the page's bottom edge. */
+.page {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  pointer-events: auto;
+}
+
+.bar {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  align-items: center;
+  align-self: end;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  block-size: 6.25rem; /* raw: Figma hard-codes the bar at 100px tall */
+  padding: var(--az-space-3xl) var(--az-space-10xl) var(--az-space-zero);
+  gap: var(--az-space-xl);
+  background-color: var(--az-color-transparent-1);
+}
+
+/* Figma "Top": back, the address and the menu, 12px apart. */
+.top {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-inline-size: 0;
+  gap: var(--az-space-xl);
+}
+/*
+ * The address takes the room between the two buttons. Figma starts from the
+ * "filled_dark" field and overrides its fill with Surface/s3; Input has no
+ * runtime variable for it, so this rule outranks its own by one class.
+ */
+.top .address {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  background-color: var(--az-surface-s3);
+}
+
+/*
+ * Figma "Home_indicator": a 144×5 bar in a 24px row, 11px under the controls
+ * and 8px above the bottom edge. MobileDevice draws it a shade stronger
+ * (Inverse_white/alpha_88) and says so through the custom property.
+ */
+.homeIndicator {
+  flex: none;
+  inline-size: 9rem; /* raw: Figma hard-codes the home indicator at 144px wide */
+  max-inline-size: 100%;
+  block-size: 0.3125rem; /* raw: Figma hard-codes the home indicator at 5px tall */
+  margin-block: 0.6875rem var(--az-space-md); /* raw: Figma hard-codes 11px above the home indicator */
+  border-radius: var(--az-radius-round);
+  background-color: var(--_mobile-browser-window-indicator, var(--az-inverse-white-alpha-80));
+  backdrop-filter: var(--az-effect-blur-24-backdrop);
+}
+
+/* A translucent fill vanishes when the system forces a palette: use its text colour. */
+@media (forced-colors: active) {
+  .homeIndicator {
+    background-color: CanvasText;
+  }
+}
