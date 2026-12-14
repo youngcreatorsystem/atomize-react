@@ -1,0 +1,111 @@
+/*
+ * DigitInput — Figma: Input fields / Digit_input.
+ * One cell of a code; the root is the native <input>. The `lg` size is the
+ * override Input_field draws for its "digit_lg" code.
+ * Private custom properties (--_*) are the "slots"; every value is a token.
+ */
+.root {
+  --_fill: var(--az-surface-s2);
+  --_overlay: transparent;
+  --_ring: 0 0 0 0 transparent;
+  --_text: var(--az-text-med-em);
+  --_placeholder: var(--az-text-low-em);
+
+  box-sizing: border-box;
+  width: var(--az-space-16xl);
+  min-width: 0;
+  height: var(--_height);
+  margin: 0;
+  padding: var(--_pad-block) var(--_pad-inline);
+  border: 0;
+  border-radius: var(--az-radius-component-md);
+  /* The focus ring is a shadow; this keeps an edge in forced-colors mode. */
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  background-color: var(--_fill);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+  box-shadow: var(--_ring);
+  color: var(--_text);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  text-align: center;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+.root::placeholder {
+  color: var(--_placeholder);
+  opacity: 1;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.md {
+  --_height: var(--az-space-17xl);
+  --_pad-block: var(--az-space-xl);
+  --_pad-inline: var(--az-space-lg);
+  --_font: var(--az-type-heading-2-medium);
+  --_tracking: var(--az-type-heading-2-medium-tracking);
+}
+.lg {
+  --_height: var(--az-space-21xl);
+  --_pad-block: var(--az-space-5xl);
+  --_pad-inline: var(--az-space-xl);
+  --_font: var(--az-type-heading-4-medium);
+  --_tracking: var(--az-type-heading-4-medium-tracking);
+}
+
+/* ── Surface (Figma "*_dark" states: a cell on a darker surface) ───── */
+.dark {
+  --_fill: var(--az-surface-special-light-s3-dark-s4);
+}
+/* Filled on the dark surface: the digit is stronger. */
+.dark:not(:placeholder-shown) {
+  --_text: var(--az-text-high-em);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+@media (hover: hover) {
+  .root:hover {
+    --_overlay: var(--az-surface-hover-overlay-inverse);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover. */
+.root:active {
+  --_overlay: var(--az-surface-hover-overlay-inverse);
+}
+/* Figma "active": the cell has focus. */
+.root:focus-visible {
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
+  --_overlay: transparent;
+  --_ring: var(--az-effect-focus-gray);
+  --_text: var(--az-text-high-em);
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+}
+/* Figma "danger": drawn the same with and without focus. */
+.root[aria-invalid='true'] {
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
+  --_overlay: transparent;
+  --_ring: var(--az-effect-focus-danger);
+  --_text: var(--az-text-high-em);
+}
+.root:disabled {
+  --_fill: var(--az-surface-disabled-base-em);
+  --_overlay: transparent;
+  --_ring: 0 0 0 0 transparent;
+  --_text: var(--az-text-base-em);
+  --_placeholder: var(--az-text-base-em);
+  /* Safari dims disabled text on its own; the colour is already the disabled token. */
+  -webkit-text-fill-color: currentcolor;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

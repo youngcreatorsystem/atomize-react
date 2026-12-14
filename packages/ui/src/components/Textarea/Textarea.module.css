@@ -1,0 +1,43 @@
+/*
+ * Textarea — Figma: Input fields / Input_cell, Type=textarea.
+ * The box, the shared part of the sizes and every state live in Input/field.module.css.
+ */
+.root {
+  --_control-pad: var(--az-space-xxs);
+
+  align-items: stretch;
+  min-height: var(--_min-height);
+  padding-block: var(--_pad-block);
+  padding-inline: var(--_pad-inline);
+}
+
+.control {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  /* Figma hugs the text above a minimum height and draws no resize handle. */
+  resize: none;
+  field-sizing: content;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_min-height: var(--az-space-16xl);
+  --_pad-block: var(--az-space-md);
+}
+.sm {
+  --_min-height: var(--az-space-19xl);
+  --_pad-block: var(--az-space-md);
+}
+.md {
+  --_min-height: 6rem; /* raw: Figma sets a 96px minimum height, there is no token for it */
+  --_pad-block: var(--az-space-md);
+}
+.lg {
+  --_min-height: var(--az-space-22xl);
+  --_pad-block: var(--az-space-lg);
+}
+.xl {
+  --_min-height: 8rem; /* raw: Figma sets a 128px minimum height, there is no token for it */
+  --_pad-block: var(--az-space-xl);
+}

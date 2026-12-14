@@ -8,6 +8,8 @@
  */
 const PSEUDO = /:(hover|focus-visible|active)(?![\w-])/g;
 const SHEET_ID = 'az-explorer-pseudo';
+/** A disabled control can never be focused, so a forced focus must skip it too. */
+const GUARD: Record<string, string> = { 'focus-visible': ':not(:disabled)' };
 
 /** Splits a selector list on its top-level commas, leaving `:not(a, b)` and `:is(a, b)` whole. */
 function splitSelectors(list: string) {
@@ -33,7 +35,9 @@ function collect(rules: CSSRuleList, out: string[]) {
       if (!rule.selectorText.match(PSEUDO)) continue;
       const selector = splitSelectors(rule.selectorText)
         .filter((part) => part.match(PSEUDO))
-        .map((part) => part.replace(PSEUDO, (_, state: string) => `:is([data-pseudo="${state}"] *)`))
+        .map((part) =>
+          part.replace(PSEUDO, (_, state: string) => `:is([data-pseudo="${state}"] *)${GUARD[state] ?? ''}`),
+        )
         .join(',');
       out.push(`${selector}{${rule.style.cssText}}`);
     } else if (rule instanceof CSSMediaRule || rule instanceof CSSSupportsRule) {

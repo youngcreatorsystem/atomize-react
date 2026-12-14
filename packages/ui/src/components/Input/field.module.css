@@ -1,0 +1,172 @@
+/*
+ * Field box — Figma: Input fields / Input_cell.
+ * The box, its sizes and its states, shared by Input and Textarea. Input_cell
+ * has no State axis of its own: the states are the ones Input_field draws on it
+ * (default, hover, *_dark, filled, active, danger, disabled).
+ * Private custom properties (--_*) are the "slots"; every value is a token.
+ */
+.box {
+  --_fill: var(--az-surface-s2);
+  --_overlay: transparent;
+  --_stroke: var(--az-outline-base-em);
+  --_ring: 0 0 0 0 transparent;
+  --_value: var(--az-text-med-em);
+  --_placeholder: var(--az-text-low-em);
+  --_secondary: var(--az-text-low-em);
+  --_icon-left: var(--az-text-low-em);
+  --_icon-right: var(--az-text-low-em);
+  --_image-opacity: 1;
+
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--_radius);
+  /* The stroke and the focus ring are shadows; this keeps an edge in forced-colors mode. */
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  background-color: var(--_fill);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+  box-shadow:
+    inset 0 0 0 1px var(--_stroke),
+    var(--_ring);
+  color: var(--_value);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  cursor: text;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+/* The native <input> / <textarea>: it only brings the text, the box draws the rest. */
+.control {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--_control-pad, 0);
+  border: 0;
+  border-radius: 0;
+  outline: 0; /* focus is drawn on the box, see States */
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  appearance: none;
+}
+.control::placeholder {
+  color: var(--_placeholder);
+  opacity: 1;
+}
+.control:disabled {
+  /* Safari dims disabled text on its own; the colour is already the disabled token. */
+  -webkit-text-fill-color: currentcolor;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* ── Sizes: what Input and Textarea have in common ─────────────────── */
+.xs {
+  --_pad-inline: var(--az-space-sm);
+  --_radius: var(--az-radius-component-xs);
+  --_font: var(--az-type-caption-1-medium);
+  --_font-secondary: var(--az-type-caption-1-normal);
+  --_tracking: var(--az-type-caption-1-medium-tracking);
+}
+.sm {
+  --_pad-inline: var(--az-space-md);
+  --_radius: var(--az-radius-component-sm);
+  --_font: var(--az-type-caption-2-medium);
+  --_font-secondary: var(--az-type-caption-2-normal);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+}
+.md {
+  --_pad-inline: var(--az-space-lg);
+  --_radius: var(--az-radius-component-md);
+  --_font: var(--az-type-body-1-medium);
+  --_font-secondary: var(--az-type-body-1-normal);
+  --_tracking: var(--az-type-body-1-medium-tracking);
+}
+.lg {
+  --_pad-inline: var(--az-space-xl);
+  --_radius: var(--az-radius-component-lg);
+  --_font: var(--az-type-body-2-medium);
+  --_font-secondary: var(--az-type-body-2-normal);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+}
+.xl {
+  --_pad-inline: var(--az-space-2xl);
+  --_radius: var(--az-radius-component-xl);
+  --_font: var(--az-type-title-2-medium);
+  --_font-secondary: var(--az-type-title-2-normal);
+  --_tracking: var(--az-type-title-2-medium-tracking);
+}
+
+/* ── Surface (Figma "*_dark" states: a field on a darker surface) ──── */
+.dark {
+  --_fill: var(--az-surface-special-light-s3-dark-s4);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+/* Filled: the control holds a value, i.e. its placeholder is not showing. */
+.box:has(.control:not(:placeholder-shown)) {
+  --_icon-left: var(--az-text-med-em);
+  --_icon-right: var(--az-text-med-em);
+}
+.dark:has(.control:not(:placeholder-shown)) {
+  --_value: var(--az-text-high-em);
+  --_icon-left: var(--az-text-high-em);
+  --_icon-right: var(--az-text-high-em);
+}
+@media (hover: hover) {
+  .box:hover {
+    --_overlay: var(--az-surface-hover-overlay-inverse);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover. */
+.box:active {
+  --_overlay: var(--az-surface-hover-overlay-inverse);
+}
+/* Figma "active": the control has focus. */
+.box:has(.control:focus-visible) {
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
+  --_overlay: transparent;
+  --_ring: var(--az-effect-focus-primary);
+  --_value: var(--az-text-high-em);
+  --_secondary: var(--az-text-high-em);
+  --_icon-left: var(--az-text-high-em);
+  --_icon-right: var(--az-text-med-em);
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+}
+/* Figma "danger": drawn the same with and without focus. */
+.box:has(.control[aria-invalid='true']) {
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
+  --_overlay: transparent;
+  --_ring: var(--az-effect-focus-danger);
+  --_value: var(--az-text-high-em);
+  --_icon-left: var(--az-text-danger-med-em);
+  --_icon-right: var(--az-text-danger-med-em);
+}
+.box:has(.control:disabled) {
+  --_fill: var(--az-surface-disabled-base-em);
+  --_overlay: transparent;
+  --_ring: 0 0 0 0 transparent;
+  --_value: var(--az-text-base-em);
+  --_placeholder: var(--az-text-base-em);
+  --_secondary: var(--az-text-base-em);
+  --_icon-left: var(--az-text-base-em);
+  --_icon-right: var(--az-text-base-em);
+  --_image-opacity: 0.16; /* raw: Figma dims the image of a disabled field to 16%, there is no opacity token */
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
+  }
+}

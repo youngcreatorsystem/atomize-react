@@ -1,0 +1,354 @@
+/*
+ * FloatingInput and FloatingTextarea — Figma: Input fields / Input_cell_special.
+ * The label lives inside the box: it rests where the value will be and floats
+ * above it once the control has focus or a value (Figma State=resting / focused).
+ * Colours of the states are the ones Input_field_special draws on the cell.
+ * Private custom properties (--_*) are the "slots"; every value is a token.
+ */
+.root {
+  --_fill: var(--az-surface-s2);
+  --_overlay: transparent;
+  --_stroke: var(--az-outline-low-em);
+  --_value: var(--az-text-med-em);
+  --_placeholder: var(--az-text-low-em);
+  --_secondary: var(--az-text-low-em);
+  --_label-rest: var(--az-text-low-em);
+  --_label-float: var(--az-text-low-em);
+  --_label-support: var(--az-text-low-em);
+  --_icon-left: var(--az-text-low-em);
+  --_icon-right: var(--az-text-low-em);
+  --_image-opacity: 1;
+
+  /* Resting geometry; the "floated" rule below swaps these. */
+  --_pad-block: var(--_pad-block-rest);
+  --_label: var(--_label-rest);
+  --_label-font: var(--_font);
+  --_label-font-support: var(--_font-secondary);
+  --_label-pad: var(--_label-pad-rest);
+  --_wrap-row: 1;
+  --_wrap-opacity: 0;
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--_height);
+  margin: 0;
+  padding-block: var(--_pad-block);
+  padding-inline: var(--_pad-inline);
+  gap: var(--az-space-xxs);
+  border-radius: var(--_radius);
+  /* The stroke is a shadow; this keeps an edge in forced-colors mode. */
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  background-color: var(--_fill);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+  box-shadow: inset 0 0 0 1px var(--_stroke);
+  color: var(--_value);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  cursor: text;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.left,
+.right {
+  --az-icon-size: var(--_icon);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 150ms ease;
+}
+.left {
+  gap: var(--_left-gap);
+  color: var(--_icon-left);
+}
+.right {
+  gap: var(--az-space-sm);
+  color: var(--_icon-right);
+}
+.image {
+  width: var(--_image);
+  height: var(--_image);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+  object-fit: cover;
+  opacity: var(--_image-opacity);
+}
+
+/*
+ * Label and value share one grid cell while the label rests (the value row is
+ * there but transparent, so the control stays clickable and focusable) and
+ * take a row each once the label floats.
+ */
+.text {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+}
+.label {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  min-width: 0;
+  padding-inline: var(--_label-pad);
+  gap: var(--az-space-xs);
+  color: var(--_label);
+  font: var(--_label-font);
+  cursor: text;
+  transition: color 150ms ease;
+}
+.labelText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.labelSupport {
+  flex-shrink: 0;
+  color: var(--_label-support);
+  font: var(--_label-font-support);
+  white-space: nowrap;
+}
+.wrap {
+  display: flex;
+  grid-area: var(--_wrap-row) / 1;
+  align-items: center;
+  min-width: 0;
+  padding-inline: var(--_wrap-pad);
+  gap: var(--az-space-xs);
+  opacity: var(--_wrap-opacity);
+}
+/* The native <input> / <textarea>: it only brings the text, the box draws the rest. */
+.control {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0; /* focus is drawn on the box, see States */
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  appearance: none;
+}
+.control::placeholder {
+  color: var(--_placeholder);
+  opacity: 1;
+}
+.control:disabled {
+  /* Safari dims disabled text on its own; the colour is already the disabled token. */
+  -webkit-text-fill-color: currentcolor;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.secondaryText {
+  flex-shrink: 0;
+  color: var(--_secondary);
+  font: var(--_font-secondary);
+  white-space: nowrap;
+}
+/* Same rule as Input: the secondary text follows the value where the control can hug it. */
+@supports (field-sizing: content) {
+  .withSecondary .control {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 100%;
+    field-sizing: content;
+  }
+}
+
+.button {
+  /* Figma switches the button to the "round" radius mode so it follows the pill. */
+  --az-radius-component-xs: var(--az-radius-round);
+  --az-radius-component-sm: var(--az-radius-round);
+  --az-radius-component-md: var(--az-radius-round);
+  --az-radius-component-lg: var(--az-radius-round);
+  --az-radius-component-xl: var(--az-radius-round);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-inline-start: var(--az-space-sm);
+  gap: var(--az-space-xs);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.md {
+  --_height: var(--az-space-16xl);
+  --_radius: var(--az-radius-round);
+  --_pad-inline: var(--az-space-3xl);
+  --_pad-block-rest: var(--az-space-3xl);
+  --_pad-block-float: var(--az-space-lg);
+  --_label-pad-rest: var(--az-space-sm);
+  --_label-pad-float: var(--az-space-md);
+  --_wrap-pad: var(--az-space-md);
+  --_left-gap: var(--az-space-sm);
+  --_icon: var(--az-space-5xl);
+  --_image: var(--az-space-7xl);
+  --_font: var(--az-type-para-medium);
+  --_font-secondary: var(--az-type-para-normal);
+  --_font-float: var(--az-type-caption-1-normal);
+  --_tracking: var(--az-type-para-medium-tracking);
+}
+.lg {
+  --_height: var(--az-space-18xl);
+  --_radius: var(--az-radius-round);
+  --_pad-inline: var(--az-space-3xl);
+  --_pad-block-rest: var(--az-space-3xl);
+  --_pad-block-float: var(--az-space-xl);
+  --_label-pad-rest: var(--az-space-md);
+  --_label-pad-float: var(--az-space-md);
+  --_wrap-pad: var(--az-space-md);
+  --_left-gap: var(--az-space-md);
+  --_icon: var(--az-space-6xl);
+  --_image: var(--az-space-10xl);
+  --_font: var(--az-type-body-2-medium);
+  --_font-secondary: var(--az-type-body-2-normal);
+  --_font-float: var(--az-type-caption-2-normal);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+}
+
+/* Figma "default_with_button": the button sits in the pill, inset on three sides. */
+.withButton {
+  --_pad-block-rest: var(--az-space-md);
+  --_pad-block-float: var(--az-space-md);
+  --_label-pad-rest: var(--az-space-md);
+
+  padding-inline-end: var(--az-space-md);
+}
+
+/* ── Multiline (Figma Type=textarea) ───────────────────────────────── */
+.multiline {
+  --_pad-block-float: var(--_pad-block-rest);
+  --_label-pad-rest: var(--az-space-xxs);
+  --_label-pad-float: var(--az-space-xxs);
+  --_wrap-pad: var(--az-space-xxs);
+
+  align-items: stretch;
+}
+.multiline.md {
+  --_height: 6rem; /* raw: Figma sets a 96px minimum height, there is no token for it */
+  --_radius: var(--az-radius-component-lg);
+  --_pad-inline: var(--az-space-lg);
+  --_pad-block-rest: var(--az-space-md);
+}
+.multiline.lg {
+  --_height: var(--az-space-22xl);
+  --_radius: var(--az-radius-component-xl);
+  --_pad-inline: var(--az-space-xl);
+  --_pad-block-rest: var(--az-space-lg);
+}
+.multiline .label {
+  align-items: flex-start;
+  align-self: start;
+}
+.multiline .labelText {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.multiline .wrap {
+  /* While the label rests the textarea covers the whole box, label included. */
+  grid-row-end: -1;
+  align-items: stretch;
+}
+.multiline .control {
+  display: block;
+  /* Figma hugs the text above a minimum height and draws no resize handle. */
+  resize: none;
+  field-sizing: content;
+}
+
+/* ── Surface (Figma "*_dark" states: a field on a darker surface) ──── */
+.dark {
+  --_fill: var(--az-surface-special-light-s3-dark-s4);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+/* Floated label (Figma State=focused): the control has focus or holds a value, typed or autofilled. */
+.root:has(.control:is(:focus-visible, :not(:placeholder-shown), :autofill)) {
+  --_pad-block: var(--_pad-block-float);
+  --_label: var(--_label-float);
+  --_label-font: var(--_font-float);
+  --_label-font-support: var(--_font-float);
+  --_label-pad: var(--_label-pad-float);
+  --_wrap-row: 2;
+  --_wrap-opacity: 1;
+}
+/* Filled: the control holds a value, i.e. its placeholder is not showing. */
+.root:has(.control:not(:placeholder-shown)) {
+  --_icon-left: var(--az-text-med-em);
+  --_icon-right: var(--az-text-med-em);
+}
+.dark:has(.control:not(:placeholder-shown)) {
+  --_value: var(--az-text-high-em);
+}
+@media (hover: hover) {
+  .root:hover {
+    --_overlay: var(--az-surface-hover-overlay-inverse);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover. */
+.root:active {
+  --_overlay: var(--az-surface-hover-overlay-inverse);
+}
+/* Figma "active": the control has focus. Figma marks it with the fill alone, no focus effect. */
+.root:has(.control:focus-visible) {
+  --_fill: var(--az-surface-special-light-s3-dark-s4);
+  --_overlay: transparent;
+  --_value: var(--az-text-high-em);
+  --_icon-left: var(--az-text-high-em);
+  --_icon-right: var(--az-text-med-em);
+  outline: var(--az-space-xxs) solid transparent; /* a ring in forced-colors mode, where the fill is lost */
+  outline-offset: var(--az-space-xxs);
+}
+/* Figma "danger": drawn with the label resting; a floated label keeps its own colour. */
+.root:has(.control[aria-invalid='true']) {
+  --_fill: var(--az-surface-danger-base-em-alpha);
+  --_overlay: transparent;
+  --_value: var(--az-text-high-em);
+  --_label-rest: var(--az-text-high-em);
+  --_icon-left: var(--az-text-danger-med-em);
+  --_icon-right: var(--az-text-danger-med-em);
+}
+.root:has(.control:disabled) {
+  --_fill: var(--az-surface-s2);
+  --_overlay: transparent;
+  --_value: var(--az-text-base-em);
+  --_placeholder: var(--az-text-base-em);
+  --_secondary: var(--az-text-base-em);
+  --_label-rest: var(--az-text-base-em);
+  --_label-float: var(--az-text-base-em);
+  --_label-support: var(--az-text-base-em);
+  --_icon-left: var(--az-text-base-em);
+  --_icon-right: var(--az-text-base-em);
+  --_image-opacity: 0.16; /* raw: Figma dims the image of a disabled field to 16%, there is no opacity token */
+  cursor: not-allowed;
+}
+.root:has(.control:disabled) .label {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .left,
+  .right,
+  .label {
+    transition: none;
+  }
+}

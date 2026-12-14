@@ -1,0 +1,145 @@
+/*
+ * Input — Figma: Input fields / Input_cell, Type=default and default_with_button.
+ * The box, the shared part of the sizes and every state live in field.module.css.
+ */
+.root {
+  align-items: center;
+  min-height: var(--_height);
+  padding-block: var(--_pad-block);
+  padding-inline: var(--_pad-inline);
+  gap: var(--az-space-xs);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.left,
+.right {
+  --az-icon-size: var(--_icon);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 150ms ease;
+}
+.left {
+  gap: var(--_left-gap);
+  color: var(--_icon-left);
+}
+.right {
+  gap: var(--az-space-sm);
+  color: var(--_icon-right);
+}
+.image {
+  width: var(--_image);
+  height: var(--_image);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+  object-fit: cover;
+  opacity: var(--_image-opacity);
+}
+.text {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+  padding-inline: var(--_text-padding);
+  gap: var(--_text-gap);
+}
+.control {
+  flex: 1 1 0;
+  width: 100%;
+}
+.secondaryText {
+  flex-shrink: 0;
+  color: var(--_secondary);
+  font: var(--_font-secondary);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+/*
+ * Figma draws the secondary text right after the value. Where the browser can
+ * size a control by its content the input hugs its text; elsewhere it fills
+ * the row and the secondary text sits at the end.
+ */
+@supports (field-sizing: content) {
+  .withSecondary .control {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 100%;
+    field-sizing: content;
+  }
+}
+
+/* Figma "default_with_button": the button sits in the box, inset on three sides. */
+.withButton {
+  padding-block: var(--_button-inset);
+  padding-inline-end: var(--_button-inset);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-inline-start: var(--az-space-sm);
+  gap: var(--az-space-xs);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_height: var(--az-space-7xl);
+  --_pad-block: var(--az-space-xs);
+  --_button-inset: var(--az-space-zero);
+  --_text-padding: var(--az-space-xxs);
+  --_text-gap: var(--az-space-xs);
+  --_left-gap: var(--az-space-xs);
+  --_icon: var(--az-space-2xl);
+  --_image: var(--az-space-xl);
+}
+.sm {
+  --_height: var(--az-space-10xl);
+  --_pad-block: var(--az-space-md);
+  --_button-inset: var(--az-space-xs);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_left-gap: var(--az-space-sm);
+  --_icon: var(--az-space-3xl);
+  --_image: var(--az-space-3xl);
+}
+.md {
+  --_height: var(--az-space-12xl);
+  --_pad-block: var(--az-space-md);
+  --_button-inset: var(--az-space-xs);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_left-gap: var(--az-space-sm);
+  --_icon: var(--az-space-4xl);
+  --_image: var(--az-space-5xl);
+}
+.lg {
+  --_height: var(--az-space-14xl);
+  --_pad-block: var(--az-space-xl);
+  --_button-inset: var(--az-space-xs);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_left-gap: var(--az-space-md);
+  --_icon: var(--az-space-5xl);
+  --_image: var(--az-space-7xl);
+}
+.xl {
+  --_height: var(--az-space-16xl);
+  --_pad-block: var(--az-space-2xl);
+  --_button-inset: var(--az-space-xs);
+  --_text-padding: var(--az-space-sm);
+  --_text-gap: var(--az-space-sm);
+  --_left-gap: var(--az-space-md);
+  --_icon: var(--az-space-7xl);
+  --_image: var(--az-space-9xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .left,
+  .right,
+  .secondaryText {
+    transition: none;
+  }
+}

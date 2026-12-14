@@ -1,0 +1,66 @@
+/*
+ * HintLabel — Figma: Input fields / Hint_label
+ * The danger and disabled colours come from Input_field State=danger / disabled.
+ */
+.root {
+  --_text: var(--az-text-med-em);
+  --_support: var(--az-text-low-em);
+  --_icon: var(--az-text-high-em);
+  --az-icon-size: var(--az-space-3xl);
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--az-space-xxs);
+  gap: var(--az-space-xs);
+  color: var(--_text);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+}
+
+.text,
+.supportText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.supportText {
+  color: var(--_support);
+  font: var(--_font-support);
+}
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--_icon);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.sm {
+  --_font: var(--az-type-caption-2-medium);
+  --_font-support: var(--az-type-caption-2-normal);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+}
+.md {
+  --_font: var(--az-type-para-medium);
+  --_font-support: var(--az-type-para-normal);
+  --_tracking: var(--az-type-para-medium-tracking);
+}
+.lg {
+  --_font: var(--az-type-body-2-medium);
+  --_font-support: var(--az-type-body-2-normal);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+}
+
+/* ── Tones ─────────────────────────────────────────────────────────── */
+.danger {
+  --_text: var(--az-text-danger-med-em);
+  --_icon: var(--az-text-danger-med-em);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+.root[data-disabled] {
+  --_text: var(--az-text-base-em);
+  --_support: var(--az-text-base-em);
+  --_icon: var(--az-text-base-em);
+}
