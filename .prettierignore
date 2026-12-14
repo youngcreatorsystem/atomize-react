@@ -8,3 +8,4 @@ packages/ui/src/assets/generated
 docs/01-inventory.md
 .figma
 .changeset/*.md
+**/CHANGELOG.md
