@@ -97,3 +97,4 @@ export * from './components/Tooltip';
 export * from './components/Alert';
 export * from './components/Toast';
 export * from './components/InfoNote';
+export * from './components/Modal';

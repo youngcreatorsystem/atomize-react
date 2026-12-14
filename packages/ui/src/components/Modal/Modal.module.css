@@ -1,0 +1,333 @@
+/*
+ * Modal — Figma: Modals / Modal, Modal_header, Modal_actions
+ * The scrim, the dragger, the buttons, the feature icon and the scrollbar are
+ * the existing components; this sheet draws the panel and lays its parts out.
+ * Private custom properties (--_*) are the variant "slots"; every value is a
+ * token. Figma defines no motion for the modal: it opens and closes at once.
+ */
+
+/*
+ * Figma defines no stacking order: scrim and modal sit on the library's modal
+ * layer, under popovers, toasts and tooltips. The modal follows the scrim in
+ * the document, so it paints over it.
+ */
+.overlay,
+.content {
+  z-index: var(--az-layer-modal);
+}
+
+/* ── Content (Figma "Modal") ───────────────────────────────────────── */
+.content {
+  /* Room kept between the modal and the edges of the viewport; Figma does not draw one. */
+  --_margin: var(--az-space-5xl);
+  /* Placement slots: the panel in the middle of the viewport. The sheet rewrites them. */
+  --_inset-block-start: 0;
+  --_auto-margin: auto;
+  --_inline-size: min(30rem, 100% - 2 * var(--_margin)); /* raw: Figma hard-codes the 480px width; no token */
+  --_max-block-size: calc(100% - 2 * var(--_margin));
+  --_radius-start: var(--_radius);
+  --_radius-end: var(--_radius);
+  --_safe-area: 0;
+  --_dragger: none;
+
+  position: fixed;
+  inset-block: var(--_inset-block-start) 0;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: var(--_inline-size);
+  block-size: fit-content;
+  max-block-size: var(--_max-block-size);
+  margin: var(--_auto-margin);
+  padding-block-end: var(--_safe-area);
+  overflow: hidden;
+  border-start-start-radius: var(--_radius-start);
+  border-start-end-radius: var(--_radius-start);
+  border-end-start-radius: var(--_radius-end);
+  border-end-end-radius: var(--_radius-end);
+  background-image: var(--az-fill-modal-bg-alpha-light);
+  box-shadow: var(--_elevation);
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+  color: var(--az-text-high-em);
+  /* The dialog itself takes focus only when nothing inside can: it shows no ring. */
+  outline: none;
+}
+/* Figma: a 1px stroke inside, over the content. A border, so it survives forced-colors mode. */
+.content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--az-outline-base-em);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.compact {
+  --_radius: var(--az-radius-big-component-sm);
+  --_elevation: var(--az-effect-elevation-e4);
+  --_body-padding-block: var(--az-space-5xl);
+}
+.large {
+  --_radius: var(--az-radius-big-component-md);
+  --_elevation: var(--az-effect-elevation-e5);
+  --_body-padding-block: var(--az-space-7xl);
+}
+
+/*
+ * ── Layout: the mobile sheet ───────────────────────────────────────
+ * Figma has no mobile variant of the component, only the "Modal_dragger
+ * (mobile)" switch of the header and one example screen: the modal as wide as
+ * the artboard, attached to its bottom edge, with Radius/big_component/radius_lg
+ * on the top corners. The same slots are set by `mobile` and, below the tablet
+ * breakpoint, by `auto`.
+ */
+.mobile {
+  --_inset-block-start: auto;
+  --_auto-margin: 0;
+  --_inline-size: 100%;
+  --_max-block-size: calc(100% - var(--_margin));
+  --_radius-start: var(--az-radius-big-component-lg);
+  --_radius-end: var(--az-radius-0);
+  /* The example pads the actions by the height of the browser bar over them: here, the device's own inset. */
+  --_safe-area: env(safe-area-inset-bottom, 0px);
+  --_dragger: block;
+}
+@media (max-width: 767.98px) {
+  .auto {
+    --_inset-block-start: auto;
+    --_auto-margin: 0;
+    --_inline-size: 100%;
+    --_max-block-size: calc(100% - var(--_margin));
+    --_radius-start: var(--az-radius-big-component-lg);
+    --_radius-end: var(--az-radius-0);
+    --_safe-area: env(safe-area-inset-bottom, 0px);
+    --_dragger: block;
+  }
+}
+
+/* ── Header (Figma "Modal_header") ─────────────────────────────────── */
+.header {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  /* Figma strokes the bottom edge inside the frame: the border takes its pixel from the padding. */
+  padding-block: var(--_header-padding-start) calc(var(--_header-padding-end) - 1px);
+  padding-inline: var(--az-space-5xl);
+  gap: var(--_header-gap);
+  border-block-end: 1px solid var(--az-outline-base-em);
+}
+.spacingCompact {
+  --_header-padding-start: var(--az-space-3xl);
+  --_header-padding-end: var(--az-space-3xl);
+  --_header-gap: var(--az-space-md);
+  --_header-icon-padding: var(--az-space-xl);
+  --_dragger-offset: var(--az-space-sm);
+}
+.spacingLarge {
+  --_header-padding-start: var(--az-space-19xl);
+  --_header-padding-end: var(--az-space-10xl);
+  --_header-gap: var(--az-space-3xl);
+  --_header-icon-padding: var(--az-space-md);
+  --_dragger-offset: var(--az-space-xs);
+}
+
+/*
+ * Type scale of the title: by header spacing, or by the size of the modal for
+ * a title outside a header.
+ */
+.compact,
+.spacingCompact {
+  --_title-sm: var(--az-type-title-1-semibold);
+  --_title-sm-tracking: var(--az-type-title-1-semibold-tracking);
+  --_title-md: var(--az-type-title-2-semibold);
+  --_title-md-tracking: var(--az-type-title-2-semibold-tracking);
+  --_title-lg: var(--az-type-heading-2-medium);
+  --_title-lg-tracking: var(--az-type-heading-2-medium-tracking);
+  --_title-icon: var(--az-space-5xl);
+}
+.large,
+.spacingLarge {
+  --_title-sm: var(--az-type-title-2-medium);
+  --_title-sm-tracking: var(--az-type-title-2-medium-tracking);
+  --_title-md: var(--az-type-heading-1-medium);
+  --_title-md-tracking: var(--az-type-heading-1-medium-tracking);
+  --_title-lg: var(--az-type-heading-3-medium);
+  --_title-lg-tracking: var(--az-type-heading-3-medium-tracking);
+  --_title-icon: var(--az-space-7xl);
+}
+
+/*
+ * The three controls Figma places absolutely in the header. Two classes, so
+ * the placement wins over the components' own `position` and `display`.
+ */
+.header > .dragger {
+  position: absolute;
+  inset-block-start: var(--_dragger-offset);
+  inset-inline: 0;
+  display: var(--_dragger, none);
+  margin-inline: auto;
+}
+/* Figma repaints the dragger of the large header. A forced palette keeps the component's own colour. */
+@media (forced-colors: none) {
+  .spacingLarge > .dragger {
+    background-color: var(--az-surface-s4);
+  }
+}
+.header > .back {
+  position: absolute;
+  inset-block-start: var(--az-space-xl);
+  inset-inline-start: var(--az-space-xl);
+}
+.header > .close {
+  position: absolute;
+  inset-block-start: var(--az-space-xl);
+  inset-inline-end: var(--az-space-xl);
+}
+
+.headerIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding-block: var(--_header-icon-padding);
+}
+.headerText {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: center;
+  min-width: 0;
+  gap: var(--az-space-xs);
+}
+
+/* ── Title and description ─────────────────────────────────────────── */
+.title {
+  margin: 0;
+  color: var(--az-text-high-em);
+  text-align: center;
+}
+.titleSm {
+  font: var(--_title-sm);
+  letter-spacing: var(--_title-sm-tracking);
+}
+.titleMd {
+  font: var(--_title-md);
+  letter-spacing: var(--_title-md-tracking);
+}
+.titleLg {
+  font: var(--_title-lg);
+  letter-spacing: var(--_title-lg-tracking);
+}
+/* Figma "Heading_wrap": the icon and the text of the medium title, centred together. */
+.titleWithIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--az-space-md);
+}
+.titleIcon {
+  --az-icon-size: var(--_title-icon);
+
+  display: inline-flex;
+  flex: none;
+  color: var(--az-surface-primary-med-em);
+}
+.titleText {
+  min-width: 0;
+}
+.description {
+  margin: 0;
+  color: var(--az-text-low-em);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+  text-align: center;
+}
+/* The link that follows the text of a description or of the note under the actions. */
+.link {
+  display: inline-block;
+}
+.linkAfterText {
+  margin-inline-start: var(--az-space-md);
+}
+.visuallyHidden {
+  composes: srOnly from '../../styles/shared.module.css';
+}
+
+/* ── Body ──────────────────────────────────────────────────────────── */
+/* The one part that gives way when the viewport is short: it scrolls inside the modal. */
+.body {
+  flex: 0 1 auto;
+  min-height: 0;
+  color: var(--az-text-low-em);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+  text-align: center;
+}
+.bodyContent {
+  box-sizing: border-box;
+  padding-block: var(--_body-padding-block, var(--az-space-5xl));
+  padding-inline: var(--az-space-5xl);
+}
+
+/* ── Actions (Figma "Modal_actions") ───────────────────────────────── */
+.actions {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  /* Figma strokes the top edge inside the frame: the border takes its pixel from the padding. */
+  padding-block: calc(var(--az-space-7xl) - 1px) var(--az-space-7xl);
+  padding-inline: var(--az-space-5xl);
+  gap: var(--az-space-3xl);
+  border-block-start: 1px solid var(--az-outline-base-em);
+}
+.ctas {
+  display: flex;
+  min-width: 0;
+  gap: var(--az-space-xl);
+}
+/* Figma "Horizontal_CTAs": the buttons stacked, each as wide as the modal. */
+.horizontalCtas > .ctas {
+  flex-direction: column;
+  align-items: stretch;
+}
+/* Figma "Vertical_CTAs": the buttons side by side, sharing the width equally. */
+.verticalCtas > .ctas {
+  align-items: center;
+  justify-content: flex-end;
+}
+.verticalCtas > .ctas > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* Figma "CTA_group": one row, a group at the start and one at the end, each button at its own width. */
+.ctaGroup {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+}
+.left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--az-space-xl);
+}
+.ctaGroup > .ctas {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+.note {
+  margin: 0;
+  color: var(--az-text-low-em);
+  font: var(--az-type-caption-2-normal);
+  letter-spacing: var(--az-type-caption-2-normal-tracking);
+  text-align: center;
+}
