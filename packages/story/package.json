@@ -1,0 +1,21 @@
+{
+  "name": "@atomize/story",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Story format shared by the component library and the internal explorer.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "atomize-react-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @atomize/explorer dev",
+    "build": "pnpm --filter @youngcreatorsystem/atomize-react build",
+    "build:explorer": "pnpm --filter @atomize/explorer build",
+    "test": "pnpm --filter @youngcreatorsystem/atomize-react test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "figma:decode": "node tools/figma/decode-fig.mjs .figma/extracted/canvas.fig .figma/decoded",
+    "figma:inventory": "node tools/figma/extract-inventory.mjs .figma/decoded/nodes.ndjson .figma/inventory && cp .figma/inventory/variables.json .figma/inventory/styles.json tokens/figma/ && node tools/figma/build-inventory-doc.mjs",
+    "figma:spec": "node tools/figma/spec.mjs",
+    "tokens:build": "node tools/figma/build-tokens.mjs",
+    "icons:build": "node tools/figma/build-icons.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

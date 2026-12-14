@@ -1,0 +1,32 @@
+{
+  "name": "@atomize/explorer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Internal component explorer (our own Storybook): stories, controls, themes, viewports, a11y, docs, feedback.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@atomize/story": "workspace:*",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/open-sauce-two": "^5.3.1",
+    "@fontsource/radio-canada-big": "^5.3.1",
+    "@youngcreatorsystem/atomize-react": "workspace:*",
+    "axe-core": "^4.14.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react-docgen-typescript": "^2.4.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.3"
+  }
+}

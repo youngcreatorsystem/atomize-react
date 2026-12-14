@@ -1,0 +1,10 @@
+dist
+coverage
+pnpm-lock.yaml
+tokens/figma
+packages/ui/src/tokens/generated
+packages/ui/src/icons/generated
+packages/ui/src/assets/generated
+docs/01-inventory.md
+.figma
+.changeset/*.md

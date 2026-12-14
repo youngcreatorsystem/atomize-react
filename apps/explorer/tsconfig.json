@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@ui": ["../../packages/ui/src/index.ts"],
+      "@ui/*": ["../../packages/ui/src/*"]
+    },
+    "resolveJsonModule": true
+  },
+  "include": ["src", "plugins", "vite.config.ts", "../../packages/ui/src/env.d.ts"]
+}

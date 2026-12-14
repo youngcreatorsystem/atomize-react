@@ -1,0 +1,2691 @@
+{
+ "text": [
+  {
+   "id": "2011:213",
+   "name": "Display 3/normal",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Regular",
+   "fontWeight": 400,
+   "fontSize": 104,
+   "lineHeight": {
+    "value": 112,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/normal",
+    "FONT_SIZE": "Typography/Typeface/size/display_3",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_3"
+   }
+  },
+  {
+   "id": "2011:214",
+   "name": "Display 2/normal",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Regular",
+   "fontWeight": 400,
+   "fontSize": 88,
+   "lineHeight": {
+    "value": 96,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/normal",
+    "FONT_SIZE": "Typography/Typeface/size/display_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_2"
+   }
+  },
+  {
+   "id": "2011:215",
+   "name": "Display 1/normal",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Regular",
+   "fontWeight": 400,
+   "fontSize": 76,
+   "lineHeight": {
+    "value": 80,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/normal",
+    "FONT_SIZE": "Typography/Typeface/size/display_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_1"
+   }
+  },
+  {
+   "id": "2011:216",
+   "name": "Display 3/medium",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 104,
+   "lineHeight": {
+    "value": 112,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/medium",
+    "FONT_SIZE": "Typography/Typeface/size/display_3",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_3"
+   }
+  },
+  {
+   "id": "2011:217",
+   "name": "Display 2/medium",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 88,
+   "lineHeight": {
+    "value": 96,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/medium",
+    "FONT_SIZE": "Typography/Typeface/size/display_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_2"
+   }
+  },
+  {
+   "id": "2011:218",
+   "name": "Display 1/medium",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 76,
+   "lineHeight": {
+    "value": 80,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/medium",
+    "FONT_SIZE": "Typography/Typeface/size/display_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_1"
+   }
+  },
+  {
+   "id": "2011:219",
+   "name": "Display 3/semibold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 104,
+   "lineHeight": {
+    "value": 112,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/display_3",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_3"
+   }
+  },
+  {
+   "id": "2011:220",
+   "name": "Display 2/semibold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 88,
+   "lineHeight": {
+    "value": 96,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/display_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_2"
+   }
+  },
+  {
+   "id": "2011:221",
+   "name": "Display 1/semibold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 76,
+   "lineHeight": {
+    "value": 80,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/display_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_1"
+   }
+  },
+  {
+   "id": "2011:222",
+   "name": "Display 3/bold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 104,
+   "lineHeight": {
+    "value": 112,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/bold",
+    "FONT_SIZE": "Typography/Typeface/size/display_3",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_3"
+   }
+  },
+  {
+   "id": "2011:223",
+   "name": "Display 2/bold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 88,
+   "lineHeight": {
+    "value": 96,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/bold",
+    "FONT_SIZE": "Typography/Typeface/size/display_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_2"
+   }
+  },
+  {
+   "id": "2011:224",
+   "name": "Display 1/bold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 76,
+   "lineHeight": {
+    "value": 80,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.4,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/bold",
+    "FONT_SIZE": "Typography/Typeface/size/display_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/sm",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/display_1"
+   }
+  },
+  {
+   "id": "2011:225",
+   "name": "Heading 6/normal",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Regular",
+   "fontWeight": 400,
+   "fontSize": 62,
+   "lineHeight": {
+    "value": 68,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/normal",
+    "FONT_SIZE": "Typography/Typeface/size/heading_6",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_6"
+   }
+  },
+  {
+   "id": "2011:226",
+   "name": "Heading 5/normal",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Regular",
+   "fontWeight": 400,
+   "fontSize": 50,
+   "lineHeight": {
+    "value": 56,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/normal",
+    "FONT_SIZE": "Typography/Typeface/size/heading_5",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_5"
+   }
+  },
+  {
+   "id": "2011:227",
+   "name": "Heading 4/normal",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Regular",
+   "fontWeight": 400,
+   "fontSize": 42,
+   "lineHeight": {
+    "value": 48,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/normal",
+    "FONT_SIZE": "Typography/Typeface/size/heading_4",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_4"
+   }
+  },
+  {
+   "id": "2011:228",
+   "name": "Heading 6/medium",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 62,
+   "lineHeight": {
+    "value": 68,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/medium",
+    "FONT_SIZE": "Typography/Typeface/size/heading_6",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_6"
+   }
+  },
+  {
+   "id": "2011:229",
+   "name": "Heading 5/medium",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 50,
+   "lineHeight": {
+    "value": 56,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/medium",
+    "FONT_SIZE": "Typography/Typeface/size/heading_5",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_5"
+   }
+  },
+  {
+   "id": "2011:230",
+   "name": "Heading 4/medium",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 42,
+   "lineHeight": {
+    "value": 48,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/medium",
+    "FONT_SIZE": "Typography/Typeface/size/heading_4",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_4"
+   }
+  },
+  {
+   "id": "2011:231",
+   "name": "Heading 6/semibold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 62,
+   "lineHeight": {
+    "value": 68,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_6",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_6"
+   }
+  },
+  {
+   "id": "2011:232",
+   "name": "Heading 5/semibold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 50,
+   "lineHeight": {
+    "value": 56,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_5",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_5"
+   }
+  },
+  {
+   "id": "2011:233",
+   "name": "Heading 4/semibold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 42,
+   "lineHeight": {
+    "value": 48,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_4",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_4"
+   }
+  },
+  {
+   "id": "2011:234",
+   "name": "Heading 6/bold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 62,
+   "lineHeight": {
+    "value": 68,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/bold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_6",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_6"
+   }
+  },
+  {
+   "id": "2011:235",
+   "name": "Heading 5/bold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 50,
+   "lineHeight": {
+    "value": 56,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/bold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_5",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_5"
+   }
+  },
+  {
+   "id": "2011:236",
+   "name": "Heading 4/bold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 42,
+   "lineHeight": {
+    "value": 48,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/bold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_4",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_4"
+   }
+  },
+  {
+   "id": "2011:237",
+   "name": "Heading 3/normal",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Regular",
+   "fontWeight": 400,
+   "fontSize": 32,
+   "lineHeight": {
+    "value": 40,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/normal",
+    "FONT_SIZE": "Typography/Typeface/size/heading_3",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_3"
+   }
+  },
+  {
+   "id": "2011:238",
+   "name": "Heading 2/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 25,
+   "lineHeight": {
+    "value": 36,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/heading_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_2"
+   }
+  },
+  {
+   "id": "2011:239",
+   "name": "Heading 1/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 22,
+   "lineHeight": {
+    "value": 28,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/heading_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_1"
+   }
+  },
+  {
+   "id": "2011:240",
+   "name": "Heading 3/medium",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 32,
+   "lineHeight": {
+    "value": 40,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/medium",
+    "FONT_SIZE": "Typography/Typeface/size/heading_3",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_3"
+   }
+  },
+  {
+   "id": "2011:241",
+   "name": "Heading 2/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 25,
+   "lineHeight": {
+    "value": 36,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/heading_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_2"
+   }
+  },
+  {
+   "id": "2011:242",
+   "name": "Heading 1/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 22,
+   "lineHeight": {
+    "value": 28,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/heading_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_1"
+   }
+  },
+  {
+   "id": "2011:243",
+   "name": "Heading 3/semibold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 32,
+   "lineHeight": {
+    "value": 40,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_3",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_3"
+   }
+  },
+  {
+   "id": "2011:244",
+   "name": "Heading 2/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 25,
+   "lineHeight": {
+    "value": 36,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_2"
+   }
+  },
+  {
+   "id": "2011:245",
+   "name": "Heading 1/semibold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 22,
+   "lineHeight": {
+    "value": 28,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Font/Font/display_weight/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_1"
+   }
+  },
+  {
+   "id": "2011:249",
+   "name": "Heading 1/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 22,
+   "lineHeight": {
+    "value": 28,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_1"
+   }
+  },
+  {
+   "id": "2011:250",
+   "name": "Heading 3/bold",
+   "fontFamily": "Radio Canada Big",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 32,
+   "lineHeight": {
+    "value": 40,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🔵 display",
+    "FONT_STYLE": "Typography/Typeface/weight/display/bold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_3",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_3"
+   }
+  },
+  {
+   "id": "2011:251",
+   "name": "Heading 2/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 25,
+   "lineHeight": {
+    "value": 36,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_2"
+   }
+  },
+  {
+   "id": "2011:252",
+   "name": "Heading 1/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 22,
+   "lineHeight": {
+    "value": 28,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": -0.2,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/heading_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/xs",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/heading_1"
+   }
+  },
+  {
+   "id": "2011:253",
+   "name": "Title 2/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 18,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/title_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/title_2"
+   }
+  },
+  {
+   "id": "2011:254",
+   "name": "Title 1/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 15,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/title_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/title_1"
+   }
+  },
+  {
+   "id": "2011:255",
+   "name": "Title 2/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 18,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/title_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/title_2"
+   }
+  },
+  {
+   "id": "2011:256",
+   "name": "Title 1/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 15,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/title_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/title_1"
+   }
+  },
+  {
+   "id": "2011:257",
+   "name": "Title 2/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 18,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/title_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/title_2"
+   }
+  },
+  {
+   "id": "2011:258",
+   "name": "Title 1/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 15,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/title_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/title_1"
+   }
+  },
+  {
+   "id": "2011:259",
+   "name": "Title 2/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 18,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/title_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/title_2"
+   }
+  },
+  {
+   "id": "2011:260",
+   "name": "Title 1/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 15,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/title_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/title_1"
+   }
+  },
+  {
+   "id": "2011:261",
+   "name": "Body 2/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 15,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/body_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/body_2"
+   }
+  },
+  {
+   "id": "2011:262",
+   "name": "Body 1/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 13,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/body_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/body_1"
+   }
+  },
+  {
+   "id": "2011:263",
+   "name": "Body 2/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 15,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/body_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/body_2"
+   }
+  },
+  {
+   "id": "2011:264",
+   "name": "Body 1/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 13,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/body_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/body_1"
+   }
+  },
+  {
+   "id": "2011:265",
+   "name": "Body 2/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 15,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/body_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/body_2"
+   }
+  },
+  {
+   "id": "2011:266",
+   "name": "Body 1/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 13,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/body_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/body_1"
+   }
+  },
+  {
+   "id": "2011:267",
+   "name": "Body 2/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 15,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/body_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/body_2"
+   }
+  },
+  {
+   "id": "2011:268",
+   "name": "Body 1/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 13,
+   "lineHeight": {
+    "value": 24,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/body_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/body_1"
+   }
+  },
+  {
+   "id": "2011:269",
+   "name": "Para/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 13,
+   "lineHeight": {
+    "value": 20,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/body_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/para"
+   }
+  },
+  {
+   "id": "2011:270",
+   "name": "Para/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 13,
+   "lineHeight": {
+    "value": 20,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/body_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/para"
+   }
+  },
+  {
+   "id": "2011:271",
+   "name": "Para/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 13,
+   "lineHeight": {
+    "value": 20,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/body_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/para"
+   }
+  },
+  {
+   "id": "2011:272",
+   "name": "Para/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 13,
+   "lineHeight": {
+    "value": 20,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/body_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/para"
+   }
+  },
+  {
+   "id": "2011:273",
+   "name": "Caption 2/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 12,
+   "lineHeight": {
+    "value": 16,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/caption_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/caption_2"
+   }
+  },
+  {
+   "id": "2011:274",
+   "name": "Caption 1/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 10,
+   "lineHeight": {
+    "value": 16,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/caption_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/caption_1"
+   }
+  },
+  {
+   "id": "2011:275",
+   "name": "Caption 2/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 12,
+   "lineHeight": {
+    "value": 16,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/caption_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/caption_2"
+   }
+  },
+  {
+   "id": "2011:276",
+   "name": "Caption 1/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 10,
+   "lineHeight": {
+    "value": 16,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/caption_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/caption_1"
+   }
+  },
+  {
+   "id": "2011:277",
+   "name": "Caption 2/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 12,
+   "lineHeight": {
+    "value": 16,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/caption_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/caption_2"
+   }
+  },
+  {
+   "id": "2011:278",
+   "name": "Caption 1/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 10,
+   "lineHeight": {
+    "value": 16,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/caption_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/caption_1"
+   }
+  },
+  {
+   "id": "2011:279",
+   "name": "Caption 2/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 12,
+   "lineHeight": {
+    "value": 16,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/caption_2",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/caption_2"
+   }
+  },
+  {
+   "id": "2011:280",
+   "name": "Caption 1/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 10,
+   "lineHeight": {
+    "value": 16,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 0,
+    "units": "PIXELS"
+   },
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/caption_1",
+    "LETTER_SPACING": "Typography/Typeface/letter_spacing/none",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/caption_1"
+   }
+  },
+  {
+   "id": "2011:281",
+   "name": "Overline/normal",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Medium",
+   "fontWeight": 500,
+   "fontSize": 11,
+   "lineHeight": {
+    "value": 12,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 1,
+    "units": "PIXELS"
+   },
+   "textCase": "UPPER",
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/normal",
+    "FONT_SIZE": "Typography/Typeface/size/overline",
+    "LETTER_SPACING": "Font/Font/letter_spacing/spaced_out",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/overline"
+   }
+  },
+  {
+   "id": "2011:282",
+   "name": "Overline/medium",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "SemiBold",
+   "fontWeight": 600,
+   "fontSize": 11,
+   "lineHeight": {
+    "value": 12,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 1,
+    "units": "PIXELS"
+   },
+   "textCase": "UPPER",
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/medium",
+    "FONT_SIZE": "Typography/Typeface/size/overline",
+    "LETTER_SPACING": "Font/Font/letter_spacing/spaced_out",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/overline"
+   }
+  },
+  {
+   "id": "2011:283",
+   "name": "Overline/semibold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "Bold",
+   "fontWeight": 700,
+   "fontSize": 11,
+   "lineHeight": {
+    "value": 12,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 1,
+    "units": "PIXELS"
+   },
+   "textCase": "UPPER",
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/semibold",
+    "FONT_SIZE": "Typography/Typeface/size/overline",
+    "LETTER_SPACING": "Font/Font/letter_spacing/spaced_out",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/overline"
+   }
+  },
+  {
+   "id": "2011:284",
+   "name": "Overline/bold",
+   "fontFamily": "Open Sauce Two",
+   "fontStyle": "ExtraBold",
+   "fontWeight": 800,
+   "fontSize": 11,
+   "lineHeight": {
+    "value": 12,
+    "units": "PIXELS"
+   },
+   "letterSpacing": {
+    "value": 1,
+    "units": "PIXELS"
+   },
+   "textCase": "UPPER",
+   "vars": {
+    "FONT_FAMILY": "Typography/Typeface/family/🟢 body",
+    "FONT_STYLE": "Typography/Typeface/weight/body/bold",
+    "FONT_SIZE": "Typography/Typeface/size/overline",
+    "LETTER_SPACING": "Font/Font/letter_spacing/spaced_out",
+    "LINE_HEIGHT": "Typography/Typeface/line_height/overline"
+   }
+  }
+ ],
+ "effect": [
+  {
+   "id": "22025:23684",
+   "name": "Blur/8",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 8,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    }
+   ]
+  },
+  {
+   "id": "4016:45",
+   "name": "Blur/16",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 16,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    }
+   ]
+  },
+  {
+   "id": "4016:47",
+   "name": "Blur/24",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 24,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    }
+   ]
+  },
+  {
+   "id": "4016:48",
+   "name": "Blur/48",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 48,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    }
+   ]
+  },
+  {
+   "id": "4016:49",
+   "name": "Blur/96",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 96,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    }
+   ]
+  },
+  {
+   "id": "12175:2987",
+   "name": "Blur/40 Bot 16 Top",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 40,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    }
+   ]
+  },
+  {
+   "id": "12175:3450",
+   "name": "Blur/40 Top 16 Bot",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 16,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    }
+   ]
+  },
+  {
+   "id": "4016:56",
+   "name": "Elevation/e6",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 56,
+     "blur": 56,
+     "spread": -28,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 32,
+     "blur": 32,
+     "spread": -16,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 20,
+     "blur": 20,
+     "spread": -12,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 3,
+     "blur": 3,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 72,
+     "blur": 72,
+     "spread": -36,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    }
+   ]
+  },
+  {
+   "id": "4018:5",
+   "name": "Elevation/e5",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 56,
+     "blur": 56,
+     "spread": -28,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 32,
+     "blur": 32,
+     "spread": -16,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 20,
+     "blur": 20,
+     "spread": -12,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 3,
+     "blur": 3,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    }
+   ]
+  },
+  {
+   "id": "4016:52",
+   "name": "Elevation/e4",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 32,
+     "blur": 32,
+     "spread": -16,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 20,
+     "blur": 20,
+     "spread": -12,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 3,
+     "blur": 3,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    }
+   ]
+  },
+  {
+   "id": "4016:55",
+   "name": "Elevation/e3",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 20,
+     "blur": 20,
+     "spread": -12,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 3,
+     "blur": 3,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    }
+   ]
+  },
+  {
+   "id": "4016:54",
+   "name": "Elevation/e2",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 3,
+     "blur": 3,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    }
+   ]
+  },
+  {
+   "id": "4016:53",
+   "name": "Elevation/e1",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    }
+   ]
+  },
+  {
+   "id": "14087:7750",
+   "name": "Special_sm",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 2,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.06)",
+     "var": "Theme/Inverse_white/alpha_6"
+    },
+    {
+     "type": "NOISE",
+     "x": 0,
+     "y": 4,
+     "blur": 4,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.12)"
+    },
+    {
+     "type": "INNER_SHADOW",
+     "x": 0,
+     "y": -4,
+     "blur": 6,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.09)",
+     "var": "Primitives/Color/Black/9"
+    }
+   ]
+  },
+  {
+   "id": "6001:124",
+   "name": "Component_effect/primary_default",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 24,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "INNER_SHADOW",
+     "x": 0,
+     "y": 3,
+     "blur": 3,
+     "spread": 0,
+     "color": "rgba(255, 255, 255, 0.12)",
+     "var": "Primitives/Color/White/12"
+    }
+   ]
+  },
+  {
+   "id": "10069:2167",
+   "name": "Component_effect/secondary_default",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 24,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 2,
+     "blur": 1.5,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "INNER_SHADOW",
+     "x": 0,
+     "y": 2,
+     "blur": 3,
+     "spread": 0,
+     "color": "rgba(255, 255, 255, 0.03)",
+     "var": "Primitives/Color/White/3"
+    }
+   ]
+  },
+  {
+   "id": "6003:1726",
+   "name": "Component_effect/primary_hover",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 24,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 20,
+     "blur": 20,
+     "spread": -12,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 3,
+     "blur": 3,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "INNER_SHADOW",
+     "x": 0,
+     "y": 3,
+     "blur": 3,
+     "spread": 0,
+     "color": "rgba(255, 255, 255, 0.18)",
+     "var": "Primitives/Color/White/18"
+    }
+   ]
+  },
+  {
+   "id": "10071:4003",
+   "name": "Component_effect/secondary_hover",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 24,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 20,
+     "blur": 20,
+     "spread": -12,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "INNER_SHADOW",
+     "x": 0,
+     "y": 2,
+     "blur": 3,
+     "spread": 0,
+     "color": "rgba(255, 255, 255, 0.09)",
+     "var": "Primitives/Color/White/9"
+    }
+   ]
+  },
+  {
+   "id": "10005:4668",
+   "name": "Component_effect/primary_drag",
+   "effects": [
+    {
+     "type": "BACKGROUND_BLUR",
+     "x": 0,
+     "y": 4,
+     "blur": 24,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 20,
+     "blur": 20,
+     "spread": -12,
+     "color": "rgba(0, 0, 0, 0.12)",
+     "var": "Primitives/Color/Black/12"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 3,
+     "blur": 3,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.12)",
+     "var": "Primitives/Color/Black/12"
+    },
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": -0.5,
+     "color": "rgba(0, 0, 0, 0.18)",
+     "var": "Primitives/Color/Black/18"
+    }
+   ]
+  },
+  {
+   "id": "6003:1651",
+   "name": "Focus/primary",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 0,
+     "blur": 0,
+     "spread": 3,
+     "color": "rgba(111, 97, 255, 0.2)",
+     "var": "Theme/Outline/primary_base_em_alpha"
+    }
+   ]
+  },
+  {
+   "id": "6003:1655",
+   "name": "Focus/info",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 0,
+     "blur": 0,
+     "spread": 3,
+     "color": "rgba(6, 177, 241, 0.2)",
+     "var": "Theme/Outline/info_base_em_alpha"
+    }
+   ]
+  },
+  {
+   "id": "6003:1656",
+   "name": "Focus/success",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 0,
+     "blur": 0,
+     "spread": 3,
+     "color": "rgba(64, 155, 63, 0.2)",
+     "var": "Theme/Outline/success_base_em_alpha"
+    }
+   ]
+  },
+  {
+   "id": "6003:1654",
+   "name": "Focus/warning",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 0,
+     "blur": 0,
+     "spread": 3,
+     "color": "rgba(255, 195, 10, 0.2)",
+     "var": "Theme/Outline/warning_base_em_alpha"
+    }
+   ]
+  },
+  {
+   "id": "6003:1653",
+   "name": "Focus/danger",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 0,
+     "blur": 0,
+     "spread": 3,
+     "color": "rgba(237, 64, 48, 0.2)",
+     "var": "Theme/Outline/danger_base_em_alpha"
+    }
+   ]
+  },
+  {
+   "id": "10005:4801",
+   "name": "Focus/gray",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 0,
+     "blur": 0,
+     "spread": 3,
+     "color": "rgba(0, 0, 0, 0.09)",
+     "var": "Theme/Outline/med_em"
+    }
+   ]
+  },
+  {
+   "id": "4024:2",
+   "name": "Special",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 2,
+     "blur": 2,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.03)",
+     "var": "Theme/Elevation/shadow"
+    },
+    {
+     "type": "NOISE",
+     "x": 0,
+     "y": 4,
+     "blur": 4,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.12)"
+    },
+    {
+     "type": "INNER_SHADOW",
+     "x": 0,
+     "y": -8,
+     "blur": 8,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.09)",
+     "var": "Primitives/Color/Black/9"
+    },
+    {
+     "type": "INNER_SHADOW",
+     "x": 0,
+     "y": 1,
+     "blur": 1,
+     "spread": 0,
+     "color": "rgba(255, 255, 255, 0.12)",
+     "var": "Primitives/Color/White/12"
+    }
+   ]
+  },
+  {
+   "id": "10038:1000",
+   "name": "Small_dark_shadow",
+   "effects": [
+    {
+     "type": "DROP_SHADOW",
+     "x": 0,
+     "y": 2,
+     "blur": 3,
+     "spread": -1.5,
+     "color": "rgba(0, 0, 0, 0.32)",
+     "var": "Theme/Elevation/shadow_dark"
+    }
+   ]
+  },
+  {
+   "id": "16385:8705",
+   "name": "Liquid_glass",
+   "effects": []
+  },
+  {
+   "id": "20295:278539",
+   "name": "Liquid_glass",
+   "effects": [
+    {
+     "type": "GLASS",
+     "x": 0,
+     "y": 4,
+     "blur": 8,
+     "spread": 0,
+     "color": "rgba(0, 0, 0, 0.25)"
+    }
+   ]
+  }
+ ],
+ "fill": [
+  {
+   "id": "4023:39",
+   "name": "Fill_special_sheet",
+   "paints": [
+    {
+     "type": "gradient_linear",
+     "opacity": 1,
+     "transform": {
+      "m00": 0,
+      "m01": 1,
+      "m02": 0,
+      "m10": -1,
+      "m11": 0,
+      "m12": 1
+     },
+     "stops": [
+      {
+       "position": 0,
+       "color": "#f9f9fa",
+       "var": "Theme/Surface/s1"
+      },
+      {
+       "position": 1,
+       "color": "#ffffff",
+       "var": "Theme/Surface/Special/light-s0_dark-s3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4023:41",
+   "name": "Outline_special",
+   "paints": [
+    {
+     "type": "gradient_linear",
+     "opacity": 1,
+     "transform": {
+      "m00": 0,
+      "m01": 1,
+      "m02": 0,
+      "m10": -1,
+      "m11": 0,
+      "m12": 1
+     },
+     "stops": [
+      {
+       "position": 0.48,
+       "color": "rgba(0, 0, 0, 0.09)",
+       "var": "Theme/Outline/med_em"
+      },
+      {
+       "position": 1,
+       "color": "rgba(255, 255, 255, 0.4)",
+       "var": "Theme/Inverse_black/alpha_40"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4025:23",
+   "name": "Outline/Sheet_special",
+   "paints": [
+    {
+     "type": "gradient_linear",
+     "opacity": 1,
+     "transform": {
+      "m00": 0,
+      "m01": 1,
+      "m02": 0,
+      "m10": -1,
+      "m11": 0,
+      "m12": 1
+     },
+     "stops": [
+      {
+       "position": 0.48,
+       "color": "rgba(0, 0, 0, 0.06)",
+       "var": "Theme/Outline/low_em"
+      },
+      {
+       "position": 1,
+       "color": "rgba(0, 0, 0, 0.12)",
+       "var": "Theme/Inverse_white/alpha_12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6003:1657",
+   "name": "Outline/primary",
+   "paints": [
+    {
+     "type": "gradient_linear",
+     "opacity": 1,
+     "transform": {
+      "m00": 0,
+      "m01": 1,
+      "m02": 0,
+      "m10": -1,
+      "m11": 0,
+      "m12": 1
+     },
+     "stops": [
+      {
+       "position": 0.48,
+       "color": "rgba(0, 0, 0, 0.09)",
+       "var": "Theme/Outline/primary_button_top"
+      },
+      {
+       "position": 1,
+       "color": "rgba(0, 0, 0, 0.18)",
+       "var": "Theme/Outline/primary_button_bottom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10069:2170",
+   "name": "Outline/secondary",
+   "paints": [
+    {
+     "type": "gradient_linear",
+     "opacity": 1,
+     "transform": {
+      "m00": 0,
+      "m01": 1,
+      "m02": 0,
+      "m10": -1,
+      "m11": 0,
+      "m12": 1
+     },
+     "stops": [
+      {
+       "position": 0.48,
+       "color": "rgba(0, 0, 0, 0.06)",
+       "var": "Theme/Outline/secondary_button_top"
+      },
+      {
+       "position": 1,
+       "color": "rgba(0, 0, 0, 0.12)",
+       "var": "Theme/Outline/secondary_button_bottom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20305:28691",
+   "name": "Modal_bg_alpha_light",
+   "paints": [
+    {
+     "type": "gradient_linear",
+     "opacity": 1,
+     "transform": {
+      "m00": 0,
+      "m01": 1,
+      "m02": 0,
+      "m10": -1,
+      "m11": 0,
+      "m12": 1
+     },
+     "stops": [
+      {
+       "position": 0,
+       "color": "rgba(255, 255, 255, 0.8)",
+       "var": "Theme/Surface/Special/blur_base_light"
+      },
+      {
+       "position": 1,
+       "color": "#ffffff",
+       "var": "Theme/Surface/Special/light-s0_dark-s2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20305:28692",
+   "name": "Modal_bg_alpha_dark",
+   "paints": [
+    {
+     "type": "gradient_linear",
+     "opacity": 1,
+     "transform": {
+      "m00": 0,
+      "m01": 1,
+      "m02": 0,
+      "m10": -1,
+      "m11": 0,
+      "m12": 1
+     },
+     "stops": [
+      {
+       "position": 0,
+       "color": "rgba(255, 255, 255, 0.96)",
+       "var": "Theme/Surface/Special/blur_base_dark"
+      },
+      {
+       "position": 1,
+       "color": "#ffffff",
+       "var": "Theme/Surface/Special/light-s0_dark-s2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "20305:28693",
+   "name": "Modal_bg_alpha_dark",
+   "paints": [
+    {
+     "type": "solid",
+     "color": "#ffffff",
+     "var": "Theme/Surface/Special/light-s0_dark-s2"
+    }
+   ]
+  },
+  {
+   "id": "22122:36516",
+   "name": "Keyboard_background",
+   "paints": [
+    {
+     "type": "solid",
+     "color": "rgba(221, 223, 228, 0.64)",
+     "var": "Theme/Keyboard/Keyboard_background"
+    },
+    {
+     "type": "solid",
+     "color": "rgba(255, 255, 255, 0.03)"
+    }
+   ]
+  }
+ ],
+ "grid": [
+  {
+   "id": "4049:161",
+   "name": "2pt",
+   "grids": [
+    {
+     "pattern": "GRID",
+     "type": "STRETCH",
+     "axis": "X",
+     "count": 5,
+     "sectionSize": 2,
+     "gutter": 20,
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "id": "16161:66385",
+   "name": "4pt",
+   "grids": [
+    {
+     "pattern": "GRID",
+     "type": "STRETCH",
+     "axis": "X",
+     "count": 5,
+     "sectionSize": 4,
+     "gutter": 20,
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "id": "4049:182",
+   "name": "8pt",
+   "grids": [
+    {
+     "pattern": "GRID",
+     "type": "STRETCH",
+     "axis": "X",
+     "count": 5,
+     "sectionSize": 8,
+     "gutter": 20,
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "id": "4049:178",
+   "name": "sheet",
+   "grids": [
+    {
+     "pattern": "STRIPES",
+     "type": "MIN",
+     "axis": "Y",
+     "count": 2147483647,
+     "sectionSize": 8,
+     "gutter": 8,
+     "offset": 0
+    },
+    {
+     "pattern": "STRIPES",
+     "type": "MIN",
+     "axis": "X",
+     "count": 2147483647,
+     "sectionSize": 8,
+     "gutter": 0,
+     "offset": 0
+    },
+    {
+     "pattern": "STRIPES",
+     "type": "MAX",
+     "axis": "Y",
+     "count": 1,
+     "sectionSize": 200,
+     "gutter": 16,
+     "offset": 0
+    },
+    {
+     "pattern": "STRIPES",
+     "type": "MIN",
+     "axis": "Y",
+     "count": 2,
+     "sectionSize": 128,
+     "gutter": 24,
+     "offset": 0
+    },
+    {
+     "pattern": "STRIPES",
+     "type": "MAX",
+     "axis": "X",
+     "count": 1,
+     "sectionSize": 192,
+     "gutter": 0,
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "id": "12174:1447",
+   "name": "mobile",
+   "grids": [
+    {
+     "pattern": "STRIPES",
+     "type": "MIN",
+     "axis": "Y",
+     "count": 2147483647,
+     "sectionSize": 8,
+     "gutter": 8,
+     "offset": 56
+    },
+    {
+     "pattern": "STRIPES",
+     "type": "MIN",
+     "axis": "X",
+     "count": 1,
+     "sectionSize": 24,
+     "gutter": 0,
+     "offset": 0
+    },
+    {
+     "pattern": "STRIPES",
+     "type": "MIN",
+     "axis": "X",
+     "count": 1,
+     "sectionSize": 16,
+     "gutter": 16,
+     "offset": 0
+    },
+    {
+     "pattern": "STRIPES",
+     "type": "MAX",
+     "axis": "X",
+     "count": 1,
+     "sectionSize": 24,
+     "gutter": 0,
+     "offset": 0
+    },
+    {
+     "pattern": "STRIPES",
+     "type": "MAX",
+     "axis": "X",
+     "count": 1,
+     "sectionSize": 16,
+     "gutter": 16,
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}

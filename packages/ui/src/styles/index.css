@@ -1,0 +1,24 @@
+/*
+ * Library stylesheet entry. Tokens first, then the tiny themed-root baseline;
+ * component styles are appended by the bundler from their CSS Modules.
+ * No global reset: the library never styles elements it does not render.
+ */
+@import '../tokens/generated/tokens.css';
+
+[data-az-theme] {
+  color: var(--az-text-high-em);
+  font: var(--az-type-body-1-normal);
+  letter-spacing: var(--az-type-body-1-normal-tracking);
+}
+
+/*
+ * Theming <html> itself (the SSR pattern) must not move the rem base: every
+ * size token is in rem, so a 13px root would shrink the whole system. The root
+ * keeps the user's font size and the body text style moves one level down.
+ */
+:root[data-az-theme] {
+  font-size: 100%;
+}
+:root[data-az-theme] > body {
+  font-size: var(--az-typeface-size-body-1);
+}

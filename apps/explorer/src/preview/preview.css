@@ -1,0 +1,86 @@
+/* Canvas chrome. Everything here reads library tokens, so it follows the theme under test. */
+html {
+  background: var(--az-surface-s0);
+  color-scheme: light;
+}
+html[data-az-theme='dark'] {
+  color-scheme: dark;
+}
+/* Glass surfaces are translucent: give them something to blur. Explorer-only backdrop. */
+html[data-az-theme='glass'] {
+  background:
+    radial-gradient(60% 80% at 15% 10%, #8f7bff 0%, transparent 60%),
+    radial-gradient(50% 70% at 90% 20%, #ff8fd0 0%, transparent 60%),
+    radial-gradient(70% 90% at 60% 100%, #ffc27a 0%, transparent 60%), #dfe3f5;
+  background-attachment: fixed;
+}
+body {
+  margin: 0;
+}
+.ex-root {
+  min-height: 100vh;
+}
+
+.ex-story[data-mode='canvas'] {
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+.ex-story[data-layout='centered'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--az-space-3xl);
+  padding: var(--az-space-7xl);
+}
+.ex-story[data-layout='padded'] {
+  padding: var(--az-space-7xl);
+}
+.ex-story[data-mode='docs'] {
+  border: 1px solid var(--az-outline-base-em);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ex-story[data-mode='docs'][data-layout='centered'] {
+  justify-content: flex-start;
+}
+
+.ex-root:has(.ex-docs) {
+  min-height: 0;
+}
+.ex-docs {
+  display: grid;
+  gap: var(--az-space-10xl);
+  padding: 1px;
+}
+.ex-docs-story h2 {
+  margin: 0 0 var(--az-space-xs);
+  font: var(--az-type-title-1-semibold);
+  letter-spacing: var(--az-type-title-1-semibold-tracking);
+}
+.ex-docs-story p {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--az-text-med-em);
+}
+.ex-docs-story .ex-story {
+  margin-top: var(--az-space-xl);
+}
+
+.ex-empty,
+.ex-error {
+  margin: 0;
+  padding: var(--az-space-7xl);
+  color: var(--az-text-med-em);
+}
+.ex-error {
+  color: var(--az-text-danger-high-em);
+  font: var(--az-type-caption-2-normal);
+  font-family: var(--az-font-body-2);
+  white-space: pre-wrap;
+}
+
+[data-ex-highlight] {
+  outline: 2px dashed #e5484d !important;
+  outline-offset: 2px !important;
+}

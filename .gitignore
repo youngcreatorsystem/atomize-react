@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+.DS_Store
+.vercel
+.env*
+# Local copy of the Figma source file and its decoded dumps (licensed asset, never committed)
+.figma

@@ -1,0 +1,52 @@
+/**
+ * Forces :hover / :focus-visible / :active on a story without a pointer.
+ *
+ * Every rule that uses one of those pseudo-classes is copied into a dedicated
+ * sheet with the pseudo-class swapped for `:is([data-pseudo="…"] *)`, so the
+ * copy applies to anything inside a container flagged with that state. The
+ * component's own CSS is untouched, which keeps what you see honest.
+ */
+const PSEUDO = /:(hover|focus-visible|active)(?![\w-])/g;
+const SHEET_ID = 'az-explorer-pseudo';
+
+function collect(rules: CSSRuleList, out: string[]) {
+  for (const rule of rules) {
+    if (rule instanceof CSSStyleRule) {
+      if (!rule.selectorText.match(PSEUDO)) continue;
+      const selector = rule.selectorText
+        .split(',')
+        .filter((part) => part.match(PSEUDO))
+        .map((part) => part.replace(PSEUDO, (_, state: string) => `:is([data-pseudo="${state}"] *)`))
+        .join(',');
+      out.push(`${selector}{${rule.style.cssText}}`);
+    } else if (rule instanceof CSSMediaRule || rule instanceof CSSSupportsRule) {
+      const inner: string[] = [];
+      collect(rule.cssRules, inner);
+      // `(hover: hover)` guards exist to skip touch devices; a forced state must ignore them.
+      const condition = rule.conditionText.replace(/\(\s*hover\s*:\s*hover\s*\)/g, 'all');
+      const at = rule instanceof CSSMediaRule ? '@media' : '@supports';
+      if (inner.length) out.push(`${at} ${condition}{${inner.join('')}}`);
+    }
+  }
+}
+
+export function syncForcedPseudoRules() {
+  let style = document.getElementById(SHEET_ID) as HTMLStyleElement | null;
+  if (!style) {
+    style = document.createElement('style');
+    style.id = SHEET_ID;
+    document.head.append(style);
+  }
+  const out: string[] = [];
+  for (const sheet of document.styleSheets) {
+    if (sheet.ownerNode === style) continue;
+    try {
+      collect(sheet.cssRules, out);
+    } catch {
+      // Cross-origin sheet: nothing of ours in there.
+    }
+  }
+  style.textContent = out.join('\n');
+  // Keep the forced copies last so they win over rules of equal specificity.
+  document.head.append(style);
+}
