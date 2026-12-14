@@ -1,0 +1,294 @@
+/*
+ * ListItem — Figma: List / List (Size md | lg | xl, State default | hover | active).
+ * Private custom properties (--_*) are the "slots"; every value is a token.
+ *
+ * The anatomy classes (.leadAction … .right) are shared with TableCell, which
+ * draws the same content and sets the same properties for its own sizes.
+ */
+.root {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  --_fill: transparent;
+  /* Primary text and the icons at the two ends: the part hover and active make stronger. */
+  --_strong: var(--az-text-med-em);
+  /* Trailing primary text and the description icons: unchanged by the states. */
+  --_text: var(--az-text-med-em);
+  /* Secondary texts and descriptions. */
+  --_quiet: var(--az-text-low-em);
+  /* Figma draws no focus state for a row: the kit's neutral ring. */
+  --_focus: var(--az-effect-focus-gray);
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--_pad-block) var(--_pad-inline);
+  gap: var(--_gap);
+  border: 0;
+  border-radius: 0;
+  background-color: var(--_fill);
+  color: var(--_text);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  text-align: start;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.interactive {
+  cursor: pointer;
+}
+
+/* ── Anatomy (shared with TableCell) ───────────────────────────────── */
+.leadAction {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.left {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--_left-gap);
+}
+.leadSm {
+  --_lead: var(--_lead-sm);
+}
+.leadMd {
+  --_lead: var(--_lead-md);
+}
+.leadLg {
+  --_lead: var(--_lead-lg);
+}
+.icon,
+.rightIcon,
+.descriptionIcon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color 150ms ease;
+}
+.icon {
+  --az-icon-size: var(--_icon);
+
+  color: var(--_strong);
+}
+.lead {
+  --az-mark-size: var(--_lead);
+
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.image {
+  inline-size: var(--_lead);
+  block-size: var(--_lead);
+  flex-shrink: 0;
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+  object-fit: cover;
+}
+.text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+}
+.heading,
+.trailHeading {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--_heading-gap);
+}
+.primary,
+.trailPrimary,
+.secondary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+.primary {
+  /* TableCell paints the primary text of a header on its own, apart from the icons. */
+  color: var(--_primary, var(--_strong));
+}
+.trailPrimary {
+  color: var(--_text);
+}
+.secondary {
+  color: var(--_quiet);
+  font: var(--_font-secondary);
+}
+.bottom,
+.trailBottom {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--az-space-xs);
+}
+.descriptionIcon {
+  --az-icon-size: var(--_description-icon);
+
+  color: var(--_text);
+}
+.description,
+.trailDescription {
+  min-inline-size: 0;
+  color: var(--_quiet);
+  font: var(--_font-description);
+  letter-spacing: var(--_tracking-description);
+  transition: color 150ms ease;
+}
+.description {
+  flex: 1 1 0;
+}
+.trail {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: center;
+  min-inline-size: 0;
+  text-align: end;
+}
+.trailHeading,
+.trailBottom {
+  justify-content: flex-end;
+}
+.trailDescription {
+  white-space: nowrap;
+}
+.right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--_right-gap);
+}
+.rightIcon {
+  --az-icon-size: var(--_right-icon);
+
+  gap: var(--_right-gap);
+  color: var(--_strong);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.md {
+  --_pad-block: var(--az-space-lg);
+  --_pad-inline: var(--az-space-md);
+  --_gap: var(--az-space-xl);
+  --_left-gap: var(--az-space-sm);
+  --_right-gap: var(--az-space-sm);
+  --_heading-gap: var(--az-space-xs);
+  --_icon: var(--az-space-4xl);
+  --_right-icon: var(--az-space-4xl);
+  --_description-icon: var(--az-space-2xl);
+  --_lead-sm: var(--az-space-5xl);
+  --_lead-md: var(--az-space-9xl);
+  --_lead-lg: var(--az-space-11xl);
+  --_font: var(--az-type-para-medium);
+  --_font-secondary: var(--az-type-para-normal);
+  --_tracking: var(--az-type-para-medium-tracking);
+  --_font-description: var(--az-type-caption-2-normal);
+  --_tracking-description: var(--az-type-caption-2-normal-tracking);
+}
+.lg {
+  --_pad-block: var(--az-space-xl);
+  --_pad-inline: var(--az-space-md);
+  --_gap: var(--az-space-xl);
+  --_left-gap: var(--az-space-md);
+  --_right-gap: var(--az-space-md);
+  --_heading-gap: var(--az-space-xs);
+  --_icon: var(--az-space-5xl);
+  --_right-icon: var(--az-space-5xl);
+  --_description-icon: var(--az-space-2xl);
+  --_lead-sm: var(--az-space-7xl);
+  --_lead-md: var(--az-space-10xl);
+  --_lead-lg: var(--az-space-12xl);
+  --_font: var(--az-type-body-2-medium);
+  --_font-secondary: var(--az-type-body-2-normal);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+  --_font-description: var(--az-type-caption-2-normal);
+  --_tracking-description: var(--az-type-caption-2-normal-tracking);
+}
+.xl {
+  --_pad-block: var(--az-space-2xl);
+  --_pad-inline: var(--az-space-xl);
+  --_gap: var(--az-space-3xl);
+  --_left-gap: var(--az-space-md);
+  --_right-gap: var(--az-space-lg);
+  --_heading-gap: var(--az-space-sm);
+  --_icon: var(--az-space-7xl);
+  --_right-icon: var(--az-space-7xl);
+  --_description-icon: var(--az-space-4xl);
+  --_lead-sm: var(--az-space-9xl);
+  --_lead-md: var(--az-space-11xl);
+  --_lead-lg: var(--az-space-13xl);
+  --_font: var(--az-type-title-2-medium);
+  --_font-secondary: var(--az-type-title-2-normal);
+  --_tracking: var(--az-type-title-2-medium-tracking);
+  --_font-description: var(--az-type-para-normal);
+  --_tracking-description: var(--az-type-para-normal-tracking);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+@media (hover: hover) {
+  .interactive:hover:not(:disabled, [aria-disabled='true'], [data-disabled]) {
+    --_fill: var(--az-inverse-white-alpha-3);
+    --_strong: var(--az-text-high-em);
+  }
+}
+/* Radix menus and selects move focus with the pointer and the arrow keys and mark the row. */
+.root[data-highlighted] {
+  --_fill: var(--az-inverse-white-alpha-3);
+  --_strong: var(--az-text-high-em);
+}
+/*
+ * Figma "active": the row being pressed, and the current one — `active`, or the
+ * chosen option of a select, which Radix marks as checked.
+ */
+.interactive:active:not(:disabled, [aria-disabled='true'], [data-disabled]),
+.active,
+.root[data-state='checked'] {
+  --_fill: var(--az-inverse-white-alpha-6);
+  --_strong: var(--az-text-high-em);
+}
+/* Figma draws no disabled row: the kit's disabled text colour, and no hover. */
+.root:disabled,
+.root[aria-disabled='true'],
+.root[data-disabled] {
+  --_strong: var(--az-text-base-em);
+  --_text: var(--az-text-base-em);
+  --_quiet: var(--az-text-base-em);
+  cursor: not-allowed;
+}
+
+/* Fills are dropped in forced-colors mode: outline the current row so it stays visible. */
+@media (forced-colors: active) {
+  .active,
+  .root[data-state='checked'] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .icon,
+  .rightIcon,
+  .descriptionIcon,
+  .primary,
+  .trailPrimary,
+  .secondary,
+  .description,
+  .trailDescription {
+    transition: none;
+  }
+}

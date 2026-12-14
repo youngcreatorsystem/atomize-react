@@ -1,0 +1,138 @@
+/*
+ * Select — Figma: Input fields / Dropdown (State default | default_dark | hover |
+ * focus | primary_light | active | danger | disabled).
+ *
+ * Dropdown is a column of Input_label, Input_cell and Hint_label. The cell is
+ * the trigger: its box, sizes and slots come from the Input stylesheets and
+ * this file only sets what Dropdown draws differently on it (paints, gradient
+ * stroke, states). The two-class selectors make those overrides win whatever
+ * the order the stylesheets are bundled in. The list of options is the Menu
+ * surface with ListItem rows.
+ */
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: var(--az-space-xs);
+  vertical-align: middle;
+}
+/* Figma "Auto_layout": the select hugs its content, or fills the width it is given. */
+.fullWidth {
+  display: flex;
+  inline-size: 100%;
+}
+
+.trigger {
+  composes: gradientOutline from '../../styles/shared.module.css';
+}
+.root .trigger {
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
+  --_stroke: transparent;
+  --_outline: var(--az-fill-outline-primary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-secondary-default);
+  --_backdrop: var(--az-effect-component-effect-secondary-default-backdrop);
+  /* What is painted around the box: the resting effect, which the states swap for a focus ring. */
+  --_ring: var(--_shadow);
+  --_value: var(--az-text-high-em);
+  --_secondary: var(--az-text-low-em);
+  --_icon-left: var(--az-text-high-em);
+  --_icon-right: var(--az-text-high-em);
+
+  border: 0;
+  backdrop-filter: var(--_backdrop);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+/* The text takes the room it needs, so a select that hugs its content is as wide as its value. */
+.root .text {
+  flex: 1 1 auto;
+}
+.value {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Variants (the looks Figma draws at rest) ──────────────────────── */
+/* Figma "default_dark": a select on a darker surface. */
+.root .dark {
+  --_fill: var(--az-surface-special-light-s3-dark-s4);
+  --_stroke: var(--az-outline-base-em);
+  --_outline: none;
+  --_shadow: 0 0 0 0 transparent;
+  --_backdrop: none;
+}
+/* Figma "focus": the quieter look Pagination and the browser window use at rest. */
+.root .focus {
+  --_fill: var(--az-surface-special-light-s0-dark-s4);
+  --_outline: var(--az-fill-outline-secondary);
+  --_value: var(--az-text-med-em);
+  --_icon-left: var(--az-text-med-em);
+  --_icon-right: var(--az-text-med-em);
+}
+.root .primaryLight {
+  --_fill: var(--az-surface-primary-base-em-alpha);
+  --_stroke: var(--az-outline-base-em);
+  --_outline: none;
+  --_value: var(--az-text-primary-high-em);
+  --_secondary: var(--az-text-primary-med-em);
+  --_icon-left: var(--az-text-primary-high-em);
+  --_icon-right: var(--az-text-primary-med-em);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+/* Figma "hover": the box already lays Surface/hover_overlay_inverse over the fill; pressing reuses it. */
+/* Figma "active": the select has keyboard focus. Drawn on the default look only. */
+.root .trigger:focus-visible {
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
+  --_overlay: transparent;
+  --_stroke: transparent;
+  --_outline: var(--az-fill-outline-primary);
+  --_ring: var(--az-effect-focus-primary);
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+}
+/* Figma "danger": drawn the same with and without focus. */
+.root .trigger[aria-invalid='true'] {
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
+  --_overlay: transparent;
+  --_stroke: transparent;
+  --_outline: var(--az-fill-outline-primary);
+  --_ring: var(--az-effect-focus-danger);
+  --_value: var(--az-text-high-em);
+  --_secondary: var(--az-text-low-em);
+  --_icon-left: var(--az-text-danger-med-em);
+  --_icon-right: var(--az-text-danger-med-em);
+}
+.root .trigger:disabled {
+  --_fill: var(--az-surface-disabled-base-em);
+  --_overlay: transparent;
+  --_stroke: var(--az-outline-base-em);
+  --_outline: none;
+  --_ring: var(--az-effect-component-effect-secondary-default);
+  --_backdrop: var(--az-effect-component-effect-secondary-default-backdrop);
+  --_value: var(--az-text-base-em);
+  --_secondary: var(--az-text-base-em);
+  --_icon-left: var(--az-text-base-em);
+  --_icon-right: var(--az-text-base-em);
+  --_image-opacity: 0.16; /* raw: Figma dims the image of a disabled select to 16%, there is no opacity token */
+  cursor: not-allowed;
+}
+
+/* ── List of options ───────────────────────────────────────────────── */
+/* At least as wide as the trigger, wider when an option needs it, within the room Radix finds. */
+.content {
+  min-inline-size: var(--radix-select-trigger-width);
+  max-inline-size: var(--radix-select-content-available-width);
+  max-block-size: var(--radix-select-content-available-height);
+}

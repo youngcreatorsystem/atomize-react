@@ -1,0 +1,163 @@
+/*
+ * TableCell — Figma: Tables / Table_cell (Type default | header, State default |
+ * loading, Size md | lg; the header exists in one size).
+ * Private custom properties (--_*) are the "slots"; every value is a token.
+ *
+ * The content is the anatomy of ListItem (ListItem.module.css): this file sets
+ * the properties that size and colour it for a cell.
+ */
+.root {
+  /* Primary text and icons. Figma draws no hover or active state for a cell. */
+  --_strong: var(--az-text-med-em);
+  --_text: var(--az-text-med-em);
+  --_quiet: var(--az-text-low-em);
+  --_heading-gap: var(--az-space-xs);
+  --_description-icon: var(--az-space-3xl);
+  --_font-description: var(--az-type-caption-2-normal);
+  --_tracking-description: var(--az-type-caption-2-normal-tracking);
+
+  box-sizing: border-box;
+  /* Figma draws the line inside the cell: the bottom padding makes room for it. */
+  padding: var(--_pad-top) var(--az-space-3xl) calc(var(--_pad-bottom) - 1px);
+  border: 0;
+  border-block-end: 1px solid var(--az-outline-base-em);
+  color: var(--_text);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  text-align: start;
+  vertical-align: middle;
+}
+
+/* A cell cannot be a flex container and stay a cell: the row of content lives inside it. */
+.inner {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--az-space-xl);
+}
+
+/* ── Sizes of a body cell ──────────────────────────────────────────── */
+.md {
+  --_pad-top: var(--az-space-lg);
+  --_pad-bottom: var(--az-space-lg);
+  --_left-gap: var(--az-space-md);
+  --_right-gap: var(--az-space-sm);
+  --_icon: var(--az-space-4xl);
+  --_right-icon: var(--az-space-4xl);
+  --_lead-sm: var(--az-space-5xl);
+  --_lead-md: var(--az-space-9xl);
+  --_lead-lg: var(--az-space-11xl);
+  --_font: var(--az-type-para-medium);
+  --_font-secondary: var(--az-type-para-normal);
+  --_tracking: var(--az-type-para-medium-tracking);
+}
+.lg {
+  --_pad-top: var(--az-space-xl);
+  --_pad-bottom: var(--az-space-xl);
+  --_left-gap: var(--az-space-xl);
+  --_right-gap: var(--az-space-md);
+  --_icon: var(--az-space-5xl);
+  --_right-icon: var(--az-space-5xl);
+  --_lead-sm: var(--az-space-7xl);
+  --_lead-md: var(--az-space-10xl);
+  --_lead-lg: var(--az-space-12xl);
+  --_font: var(--az-type-body-2-medium);
+  --_font-secondary: var(--az-type-body-2-normal);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+}
+
+/* ── Header ────────────────────────────────────────────────────────── */
+/* One size: quieter text, smaller icons at the end, and only the small lead image. */
+.header {
+  --_primary: var(--az-text-low-em);
+  --_pad-top: var(--az-space-xs);
+  --_pad-bottom: var(--az-space-xl);
+  --_left-gap: var(--az-space-sm);
+  --_right-gap: var(--az-space-sm);
+  --_icon: var(--az-space-4xl);
+  --_right-icon: var(--az-space-2xl);
+  --_lead-sm: var(--az-space-5xl);
+  --_font: var(--az-type-para-medium);
+  --_font-secondary: var(--az-type-para-normal);
+  --_tracking: var(--az-type-para-medium-tracking);
+}
+
+/* ── Loading ───────────────────────────────────────────────────────── */
+/* Figma "State=loading": two round placeholders and a bar, in the place of the content. */
+.loading.md {
+  --_pad-top: var(--az-space-3xl);
+  --_pad-bottom: var(--az-space-3xl);
+  --_dot: var(--az-space-7xl);
+  --_dot-small: var(--az-space-3xl);
+  --_dot-gap: var(--az-space-sm);
+  --_bar: var(--az-space-xl);
+}
+.loading.lg {
+  --_pad-top: var(--az-space-4xl);
+  --_pad-bottom: var(--az-space-4xl);
+  --_dot: var(--az-space-9xl);
+  --_dot-small: var(--az-space-5xl);
+  --_dot-gap: var(--az-space-md);
+  --_bar: var(--az-space-2xl);
+}
+.loading.header {
+  --_pad-top: var(--az-space-md);
+  --_pad-bottom: var(--az-space-xl);
+  --_dot: var(--az-space-5xl);
+  --_dot-small: var(--az-space-3xl);
+  --_dot-gap: var(--az-space-sm);
+  --_bar: var(--az-space-lg);
+}
+.dots {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--_dot-gap);
+}
+.dot,
+.dotSmall,
+.bar {
+  border-radius: var(--az-radius-round);
+}
+.dot,
+.dotSmall {
+  flex-shrink: 0;
+  background-image: linear-gradient(
+    to left,
+    var(--az-surface-disabled-low-em),
+    var(--az-surface-disabled-med-em)
+  );
+}
+.dot {
+  inline-size: var(--_dot);
+  block-size: var(--_dot);
+}
+.dotSmall {
+  inline-size: var(--_dot-small);
+  block-size: var(--_dot-small);
+}
+.bar {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  block-size: var(--_bar);
+  background-image: linear-gradient(
+    to left,
+    var(--az-surface-disabled-base-em),
+    var(--az-surface-disabled-low-em)
+  );
+}
+
+/* The primary text of a loading cell: not drawn, still read. */
+.srOnly {
+  composes: srOnly from '../../styles/shared.module.css';
+}
+
+/* Backgrounds are dropped in forced-colors mode: outline the placeholders so they stay visible. */
+@media (forced-colors: active) {
+  .dot,
+  .dotSmall,
+  .bar {
+    outline: 1px solid GrayText;
+    outline-offset: -1px;
+  }
+}
