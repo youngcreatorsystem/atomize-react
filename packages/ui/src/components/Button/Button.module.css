@@ -284,8 +284,8 @@
 }
 .root:focus-visible {
   --_shadow: var(--_focus);
-  outline: 2px solid transparent; /* keeps a ring in forced-colors mode */
-  outline-offset: 2px;
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
 }
 /* Quaternary is the only variant whose fill changes on focus. */
 .quaternary:focus-visible {

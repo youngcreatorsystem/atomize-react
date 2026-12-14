@@ -23,6 +23,17 @@
   pointer-events: none;
 }
 
+/*
+ * Keyboard focus ring: the Figma "Focus/…" effect, which replaces the resting
+ * shadow. Pick the colour with `--_focus` (defaults to gray). The transparent
+ * outline turns into a real ring in forced-colors mode, where shadows vanish.
+ */
+.focusRing:focus-visible {
+  outline: var(--az-space-xxs) solid transparent;
+  outline-offset: var(--az-space-xxs);
+  box-shadow: var(--_focus, var(--az-effect-focus-gray));
+}
+
 /* Visually hidden but available to assistive technology. */
 .srOnly {
   position: absolute;

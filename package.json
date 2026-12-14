@@ -12,7 +12,7 @@
     "build:explorer": "pnpm --filter @atomize/explorer build",
     "test": "pnpm --filter @youngcreatorsystem/atomize-react test",
     "typecheck": "pnpm -r typecheck",
-    "lint": "eslint .",
+    "lint": "eslint . && node tools/check-styles.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "figma:decode": "node tools/figma/decode-fig.mjs .figma/extracted/canvas.fig .figma/decoded",
@@ -22,7 +22,8 @@
     "icons:build": "node tools/figma/build-icons.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish"
+    "release": "pnpm build && changeset publish",
+    "figma:token": "node tools/figma/token.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
