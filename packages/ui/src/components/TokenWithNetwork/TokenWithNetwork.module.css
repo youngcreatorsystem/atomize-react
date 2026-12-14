@@ -1,0 +1,58 @@
+/*
+ * TokenWithNetwork — Figma: Web3 / Token_with_network, Token_with_icon
+ * Both sets are a Token with the same badge (the "Chain" frame) over its bottom
+ * end corner; only what the badge holds differs. The token and the content of
+ * the badge are sized through the runtime variables they already read.
+ */
+.root {
+  --az-mark-size: var(--_token);
+
+  display: inline-flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Figma "Chain": overlaps the token through a negative auto-layout gap and sticks out past its edge. */
+.badge {
+  --az-mark-size: var(--_badge-content);
+  --az-icon-size: var(--_badge-content);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-inline-start: calc(var(--_overlap) * -1);
+  padding: var(--az-space-xxs);
+  overflow: hidden;
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-surface-special-blur-base-dark);
+  box-shadow: var(--az-effect-small-dark-shadow);
+  /* The colour Figma gives an icon in the badge (Token_with_icon). */
+  color: var(--az-text-high-em);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_token: var(--az-space-9xl);
+  --_badge-content: var(--az-space-lg);
+  --_overlap: var(--az-space-lg);
+}
+.sm {
+  --_token: var(--az-space-10xl);
+  --_badge-content: var(--az-space-lg);
+  --_overlap: var(--az-space-lg);
+}
+.md {
+  --_token: var(--az-space-11xl);
+  --_badge-content: var(--az-space-xl);
+  --_overlap: var(--az-space-2xl);
+}
+.lg {
+  --_token: var(--az-space-12xl);
+  --_badge-content: var(--az-space-xl);
+  --_overlap: var(--az-space-2xl);
+}
+.xl {
+  --_token: var(--az-space-13xl);
+  --_badge-content: var(--az-space-3xl);
+  --_overlap: var(--az-space-3xl);
+}

@@ -1,0 +1,40 @@
+/*
+ * TokenPair — Figma: Web3 / Token_pair
+ * Two Token instances overlapping through a negative auto-layout gap, the
+ * second over the first. The tokens are sized through --az-mark-size.
+ */
+.root {
+  --az-mark-size: var(--_token);
+
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+/* Figma "Token_2": Elevation/e2, cast by the artwork and not by its square box. */
+.root > :not(:first-child) {
+  margin-inline-start: calc(var(--_overlap) * -1);
+  filter: drop-shadow(0 3px 3px var(--az-elevation-shadow)) drop-shadow(0 1px 1px var(--az-elevation-shadow)); /* raw: Elevation/e2 cast by the artwork; `filter` cannot take the box-shadow token and has no spread */
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_token: var(--az-space-3xl);
+  --_overlap: var(--az-space-md);
+}
+.sm {
+  --_token: var(--az-space-5xl);
+  --_overlap: var(--az-space-md);
+}
+.md {
+  --_token: var(--az-space-7xl);
+  --_overlap: var(--az-space-md);
+}
+.lg {
+  --_token: var(--az-space-10xl);
+  --_overlap: var(--az-space-xl);
+}
+.xl {
+  --_token: var(--az-space-12xl);
+  --_overlap: var(--az-space-xl);
+}

@@ -1,0 +1,36 @@
+/*
+ * WalletGroup — Figma: Web3 / Wallet_group
+ * Wallet instances side by side; unlike networks they do not overlap. The
+ * wallets are sized through --az-mark-size.
+ */
+.root {
+  --az-mark-size: var(--_mark);
+
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--_gap);
+  vertical-align: middle;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xxs {
+  --_mark: var(--az-space-3xl);
+  --_gap: var(--az-space-xxs);
+}
+.xs {
+  --_mark: var(--az-space-5xl);
+  --_gap: var(--az-space-xxs);
+}
+/* Four 12px wallets in a two by two grid that fills, and is clipped to, a 24px square. */
+.icon {
+  --_mark: var(--az-space-xl);
+  --_gap: var(--az-space-zero);
+
+  display: inline-grid;
+  grid-template-columns: repeat(2, var(--_mark));
+  grid-auto-rows: var(--_mark);
+  inline-size: var(--az-space-7xl);
+  block-size: var(--az-space-7xl);
+  overflow: hidden;
+}

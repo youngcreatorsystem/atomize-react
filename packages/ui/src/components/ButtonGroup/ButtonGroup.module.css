@@ -1,0 +1,54 @@
+/*
+ * ButtonGroup — Figma: Button Group / Button_group, Icon_button_group
+ * The buttons are Button and IconButton instances; this sheet only lays them
+ * out and applies the overrides Figma sets on them in the "Combined" type.
+ */
+.root {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+/* ── Type "Spaced_out" ─────────────────────────────────────────────── */
+.spacedOut {
+  flex-wrap: wrap;
+  gap: var(--_gap);
+}
+
+/* ── Type "Combined" ───────────────────────────────────────────────── */
+/* Figma squares the corners where two buttons meet (Radius/radius_0)… */
+.combined > :not(:first-child) {
+  border-start-start-radius: var(--az-radius-0);
+  border-end-start-radius: var(--az-radius-0);
+}
+.combined > :not(:last-child) {
+  border-start-end-radius: var(--az-radius-0);
+  border-end-end-radius: var(--az-radius-0);
+}
+/*
+ * …and drops the end stroke of every button but the last (stroke weights
+ * 1/0/1/1), so neighbours share one hairline: the start stroke of the next
+ * button. The outline is the masked pseudo-element of the shared gradientOutline.
+ */
+.combined > :not(:last-child)::before {
+  padding-inline-end: 0;
+}
+/* The focus ring of a button must not slide under the next one. */
+.combined > :focus-visible {
+  z-index: 1;
+}
+
+/* ── Sizes: the gap of "Spaced_out" ────────────────────────────────── */
+.xs,
+.sm {
+  --_gap: var(--az-space-xs);
+}
+.md {
+  --_gap: var(--az-space-sm);
+}
+.lg {
+  --_gap: var(--az-space-md);
+}
+.xl {
+  --_gap: var(--az-space-lg);
+}

@@ -1,0 +1,46 @@
+/*
+ * OtpField — Figma: Input fields / Input_field, State=digit and digit_lg.
+ * The column (label, code, hint) comes from the shared field frame and the
+ * cells are DigitInput atoms; this file only lays the code out.
+ * Private custom properties (--_*) are the "slots"; every value is a token.
+ */
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.md {
+  --_code-gap: var(--az-space-md);
+  --_separator-font: var(--az-type-heading-2-normal);
+  --_separator-tracking: var(--az-type-heading-2-normal-tracking);
+}
+.lg {
+  /* Read by the field frame: the large code sits 8px from its label and hint. */
+  --_field-gap: var(--az-space-md);
+  --_code-gap: var(--az-space-lg);
+  --_separator-font: var(--az-type-heading-4-medium);
+  --_separator-tracking: var(--az-type-heading-4-medium-tracking);
+}
+
+/* Figma "code": the row of cells. */
+.code {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  gap: var(--_code-gap);
+}
+
+/* Figma: every cell takes an equal share of the row, instead of the width it has on its own. */
+.code .cell {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+/* Figma "-": the dash that splits the code in two. */
+.separator {
+  flex-shrink: 0;
+  color: var(--az-text-low-em);
+  font: var(--_separator-font);
+  letter-spacing: var(--_separator-tracking);
+  text-align: center;
+  user-select: none;
+}

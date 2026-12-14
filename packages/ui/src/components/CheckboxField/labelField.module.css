@@ -1,0 +1,82 @@
+/*
+ * Label field — Figma: Checkboxes / Checkbox_label, Radio buttons / Radio_label,
+ * Toggle / Toggle_label. The three sets share one layout: a control next to a
+ * label and an optional description. Shared by CheckboxField, RadioField and
+ * ToggleField; the control itself is the atom, untouched.
+ * Private custom properties (--_*) are the "slots"; every value is a token.
+ */
+.root {
+  --_label: var(--az-text-high-em);
+  --_description: var(--az-text-low-em);
+
+  display: inline-flex;
+  /* Figma aligns the control with the top of the text, so it stays on the first line. */
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  gap: var(--_gap);
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Figma "Direction=right": the text first, the control at the end of the row. */
+.right {
+  flex-direction: row-reverse;
+}
+
+/* Figma "Text_wrap": takes the room the control leaves. */
+.text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: var(--_text-gap);
+}
+.label,
+.description {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.label {
+  color: var(--_label);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+}
+.description {
+  color: var(--_description);
+  font: var(--_font-description);
+  letter-spacing: var(--_tracking-description);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.sm {
+  --_gap: var(--az-space-md);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-para-medium);
+  --_tracking: var(--az-type-para-medium-tracking);
+  --_font-description: var(--az-type-caption-2-normal);
+  --_tracking-description: var(--az-type-caption-2-normal-tracking);
+}
+.md {
+  --_gap: var(--az-space-xl);
+  --_text-gap: var(--az-space-zero);
+  --_font: var(--az-type-body-2-normal);
+  --_tracking: var(--az-type-body-2-normal-tracking);
+  --_font-description: var(--az-type-para-normal);
+  --_tracking-description: var(--az-type-para-normal-tracking);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+/*
+ * Figma draws no disabled label for these sets: the text takes the colour
+ * Input_field gives the label and hint of a disabled field.
+ */
+.root[data-disabled] {
+  --_label: var(--az-text-base-em);
+  --_description: var(--az-text-base-em);
+  cursor: not-allowed;
+}

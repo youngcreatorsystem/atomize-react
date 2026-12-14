@@ -1,0 +1,31 @@
+/*
+ * AvatarGroup — Figma: Avatars / Avatar_group
+ * The avatars overlap through a negative auto-layout gap, each one over the one
+ * before it; Figma draws no outline between them. The "+N" item is a secondary
+ * Button of the same size, overlapping like an avatar.
+ */
+.root {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.root > :not(:first-child) {
+  margin-inline-start: calc(var(--_overlap) * -1);
+}
+
+/* Figma switches this Button instance to the "Round" radius mode, whatever the theme's radius is. */
+.root > .more {
+  flex-shrink: 0;
+  border-radius: var(--az-radius-round);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs,
+.sm {
+  --_overlap: var(--az-space-md);
+}
+.md,
+.lg,
+.xl {
+  --_overlap: var(--az-space-xl);
+}

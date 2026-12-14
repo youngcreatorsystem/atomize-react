@@ -1,0 +1,321 @@
+/*
+ * TopNav — Figma: Top Navigation / Top_nav, Top_nav_item
+ * The size class sits on the navigation (gap, radius) and on every link
+ * (height, paddings, type scale). Variant classes fill the link's "slots"
+ * (--_fill, --_text, --_shadow… and their -hover twins); the link paints from
+ * --_background, --_overlay, --_color, --_effect and --_filter, which the
+ * states repoint.
+ * Every value is a token.
+ */
+.root {
+  display: flex;
+  inline-size: fit-content;
+  border-radius: var(--_radius);
+  background-color: var(--az-transparent-inverse);
+}
+
+/* Figma draws a single hugging row: no wrapping, no scrolling. */
+.list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: var(--_nav-gap);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex: none;
+}
+
+.link {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  /* Figma "inactive": the look of an item that is not the current page. */
+  --_fill: var(--az-transparent-inverse);
+  --_fill-hover: var(--_fill);
+  --_overlay-hover: var(--az-surface-hover-overlay-inverse);
+  --_text: var(--az-text-med-em);
+  --_text-hover: var(--_text);
+  --_text-secondary: var(--az-text-base-em);
+  --_shadow: none;
+  --_shadow-hover: var(--_shadow);
+  --_backdrop: none;
+  --_backdrop-hover: var(--_backdrop);
+  --_focus: var(--az-effect-focus-gray);
+  /* Reset here: custom properties inherit, and a parent may draw its own outline. */
+  --_outline: none;
+  --_outline-width: 0;
+  /*
+   * What is painted. States swap these instead of redefining --_fill, --_text
+   * and --_shadow, which would make "hover falls back to rest" a reference cycle.
+   */
+  --_background: var(--_fill);
+  --_overlay: transparent;
+  --_color: var(--_text);
+  --_effect: var(--_shadow);
+  --_filter: var(--_backdrop);
+  --az-icon-size: var(--_icon);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  block-size: var(--_height);
+  padding: var(--az-space-xs) var(--_padding-inline);
+  gap: var(--_gap);
+  border-radius: var(--_radius);
+  background-color: var(--_background);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+  box-shadow: var(--_effect);
+  backdrop-filter: var(--_filter);
+  color: var(--_color);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.left,
+.right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.left {
+  gap: var(--_left-gap);
+}
+.right {
+  gap: var(--az-space-sm);
+}
+.image {
+  inline-size: var(--_image);
+  block-size: var(--_image);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+  object-fit: cover;
+}
+.text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  padding-inline: var(--_text-padding);
+  gap: var(--_text-gap);
+}
+.primaryText,
+.secondaryText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.secondaryText {
+  color: var(--_text-secondary);
+  font: var(--_font-secondary);
+  letter-spacing: var(--_tracking-secondary);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_nav-gap: var(--az-space-xxs);
+  --_height: var(--az-space-7xl);
+  --_padding-inline: var(--az-space-sm);
+  --_gap: var(--az-space-zero);
+  --_radius: var(--az-radius-component-xs);
+  --_icon: var(--az-space-2xl);
+  --_image: var(--az-space-xl);
+  --_left-gap: var(--az-space-xs);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-caption-1-medium);
+  --_tracking: var(--az-type-caption-1-medium-tracking);
+  --_font-secondary: var(--az-type-caption-1-normal);
+  --_tracking-secondary: var(--az-type-caption-1-normal-tracking);
+}
+.sm {
+  --_nav-gap: var(--az-space-xs);
+  --_height: var(--az-space-10xl);
+  --_padding-inline: var(--az-space-md);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-sm);
+  --_icon: var(--az-space-3xl);
+  --_image: var(--az-space-3xl);
+  --_left-gap: var(--az-space-sm);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-caption-2-medium);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+  --_font-secondary: var(--az-type-caption-2-normal);
+  --_tracking-secondary: var(--az-type-caption-2-normal-tracking);
+}
+.md {
+  --_nav-gap: var(--az-space-sm);
+  --_height: var(--az-space-12xl);
+  --_padding-inline: var(--az-space-lg);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-md);
+  --_icon: var(--az-space-4xl);
+  --_image: var(--az-space-5xl);
+  --_left-gap: var(--az-space-sm);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-body-1-medium);
+  --_tracking: var(--az-type-body-1-medium-tracking);
+  --_font-secondary: var(--az-type-body-1-normal);
+  --_tracking-secondary: var(--az-type-body-1-normal-tracking);
+}
+.lg {
+  --_nav-gap: var(--az-space-sm);
+  --_height: var(--az-space-14xl);
+  --_padding-inline: var(--az-space-xl);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-lg);
+  --_icon: var(--az-space-5xl);
+  --_image: var(--az-space-7xl);
+  --_left-gap: var(--az-space-md);
+  --_text-padding: var(--az-space-xs);
+  --_text-gap: var(--az-space-xs);
+  --_font: var(--az-type-body-2-medium);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+  --_font-secondary: var(--az-type-body-2-normal);
+  --_tracking-secondary: var(--az-type-body-2-normal-tracking);
+}
+.xl {
+  --_nav-gap: var(--az-space-sm);
+  --_height: var(--az-space-16xl);
+  --_padding-inline: var(--az-space-2xl);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-xl);
+  --_icon: var(--az-space-7xl);
+  --_image: var(--az-space-9xl);
+  --_left-gap: var(--az-space-md);
+  --_text-padding: var(--az-space-sm);
+  --_text-gap: var(--az-space-sm);
+  --_font: var(--az-type-title-2-medium);
+  --_tracking: var(--az-type-title-2-medium-tracking);
+  --_font-secondary: var(--az-type-title-2-normal);
+  --_tracking-secondary: var(--az-type-title-2-normal-tracking);
+}
+
+/* ── Current item (Figma "Type" active_*) ──────────────────────────── */
+.primary {
+  --_fill: var(--az-surface-primary-med-em);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-primary-on-primary);
+  --_text-secondary: var(--az-text-secondary-on-primary);
+  --_outline: var(--az-fill-outline-primary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-primary-default);
+  --_shadow-hover: var(--az-effect-component-effect-primary-hover);
+  --_backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+  --_backdrop-hover: var(--az-effect-component-effect-primary-hover-backdrop);
+  --_focus: var(--az-effect-focus-primary);
+}
+.primaryLight {
+  --_fill: var(--az-surface-primary-base-em-alpha);
+  --_text: var(--az-text-primary-high-em);
+  --_text-secondary: var(--az-text-primary-med-em);
+  --_shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_backdrop-hover: var(--az-effect-component-effect-secondary-hover-backdrop);
+  --_focus: var(--az-effect-focus-primary);
+}
+.secondary {
+  --_fill: var(--az-surface-special-secondary-alpha-base);
+  --_text: var(--az-text-high-em);
+  --_text-secondary: var(--az-text-low-em);
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-secondary-default);
+  --_shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_backdrop: var(--az-effect-component-effect-secondary-default-backdrop);
+  --_backdrop-hover: var(--az-effect-component-effect-secondary-hover-backdrop);
+}
+/* Figma "active", exposed as activeVariant="default". */
+.active {
+  --_fill: var(--az-surface-special-light-s0-dark-s3);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-high-em);
+  --_text-secondary: var(--az-text-low-em);
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-elevation-e2);
+  --_shadow-hover: var(--az-effect-elevation-e3);
+}
+/* No surface at rest; hovering raises one. */
+.naked {
+  --_fill: transparent;
+  --_fill-hover: var(--az-surface-special-light-s0-dark-s1);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-high-em);
+  --_text-secondary: var(--az-text-low-em);
+  --_shadow-hover: var(--az-effect-elevation-e4);
+}
+.neutral {
+  --_fill: var(--az-inverse-white-alpha-88);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-text-on-neutral);
+  --_text-secondary: var(--az-inverse-black-alpha-72);
+  --_outline: var(--az-fill-outline-primary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-primary-default);
+  --_shadow-hover: var(--az-effect-component-effect-primary-hover);
+  --_backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+  --_backdrop-hover: var(--az-effect-component-effect-primary-hover-backdrop);
+}
+
+/* ── Other items (Figma "Type" inactive_outlined; inactive is the base) ── */
+.outlined {
+  --_text: var(--az-text-low-em);
+  --_text-hover: var(--az-text-med-em);
+  --_outline: linear-gradient(var(--az-outline-low-em), var(--az-outline-low-em));
+  --_outline-width: 1px;
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+@media (hover: hover) {
+  .link:hover {
+    --_background: var(--_fill-hover);
+    --_overlay: var(--_overlay-hover);
+    --_color: var(--_text-hover);
+    --_effect: var(--_shadow-hover);
+    --_filter: var(--_backdrop-hover);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover. */
+.link:active {
+  --_background: var(--_fill-hover);
+  --_overlay: var(--_overlay-hover);
+  --_color: var(--_text-hover);
+  --_effect: var(--_shadow-hover);
+  --_filter: var(--_backdrop-hover);
+}
+/* Fills vanish in forced-colors mode: keep the current page told apart. */
+@media (forced-colors: active) {
+  .link[aria-current='page'] {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+}
+/* Figma draws no focus state for the items: the Focus effect of the matching Button variant. */
+.link:focus-visible {
+  --_effect: var(--_focus);
+  /* Above the neighbouring items, which would otherwise cover part of the ring. */
+  z-index: 1;
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

@@ -1,0 +1,281 @@
+/*
+ * MobileNav — Figma: Mobile Navigation / Mobile_nav, Mobile_nav_item
+ * Figma draws the bar 402px wide, the mobile artboard: here it fills its
+ * container and the items share the width equally. The navigation size maps
+ * to the item size one step up (md → Mobile_nav_item lg, lg → xl); the size
+ * class sits on the navigation and on every link. Variant classes fill the
+ * link's "slots" (--_fill, --_text, --_shadow… and their -hover twins); the
+ * link paints from --_overlay, --_color, --_effect and --_filter, which the
+ * states repoint.
+ */
+.root {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  /* Figma: a solid 1px inside stroke, Outline/base_em. */
+  --_outline: linear-gradient(var(--az-outline-base-em), var(--az-outline-base-em));
+  --_outline-width: 1px;
+
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  /* Figma fixes the height of the items: an item without a label stays as tall as the others. */
+  align-items: stretch;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+/* ── Bar (Figma "Type") ────────────────────────────────────────────── */
+/*
+ * Docked to the bottom of the screen. The bottom corners follow the screen of
+ * the device: Figma hard-codes them at 56px, bound to no Radius variable, so
+ * the Space token of the same value is used. The bottom padding leaves room
+ * for the home indicator.
+ */
+.default {
+  padding: var(--az-space-md) var(--az-space-xs) var(--az-space-12xl);
+  border-radius: var(--az-radius-3xl) var(--az-radius-3xl) var(--az-space-16xl) var(--az-space-16xl);
+  background-color: var(--az-inverse-black-alpha-6);
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+}
+/*
+ * A detached pill. Its effects are not a Figma style: a drop shadow, an inner
+ * shadow and a 24 background blur, which is what the Blur/24 token holds.
+ */
+.floating {
+  --_drop: 0 1px 2px -1.5px var(--az-inverse-white-alpha-6); /* raw: Figma drop shadow 0 1 2 -1.5, not an effect style */
+  --_inner: inset 0 -1px 3px 0 var(--az-color-black-6); /* raw: Figma inner shadow 0 -1 3 0, not an effect style */
+
+  padding: var(--az-space-xs);
+  border-radius: var(--_nav-radius);
+  background-color: var(--az-inverse-black-alpha-40);
+  box-shadow: var(--_drop), var(--_inner);
+  backdrop-filter: var(--az-effect-blur-24-backdrop);
+}
+
+/*
+ * Figma "Home_indicator": a picture of the system bar, centred 8px above the
+ * bottom edge. Decorative, hidden from assistive technology.
+ */
+.homeIndicator {
+  position: absolute;
+  inset-block-end: var(--az-space-md);
+  inset-inline: 0;
+  inline-size: 9rem; /* raw: Figma hard-codes the home indicator at 144px wide, no token */
+  block-size: 0.3125rem; /* raw: Figma hard-codes the home indicator at 5px tall, no token */
+  margin-inline: auto;
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-inverse-white-alpha-80);
+  backdrop-filter: var(--az-effect-blur-24-backdrop);
+  pointer-events: none;
+}
+
+/* ── Item ──────────────────────────────────────────────────────────── */
+.link {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_fill: var(--az-transparent-inverse);
+  --_overlay-hover: transparent;
+  --_text: var(--az-text-low-em);
+  --_text-hover: var(--_text);
+  --_shadow: none;
+  --_shadow-hover: var(--_shadow);
+  --_backdrop: none;
+  --_backdrop-hover: var(--_backdrop);
+  --_focus: var(--az-effect-focus-gray);
+  /* Reset here: custom properties inherit, and the bar draws its own outline. */
+  --_outline: none;
+  --_outline-width: 0;
+  /*
+   * What is painted. States swap these instead of redefining --_text and
+   * --_shadow, which would make "hover falls back to rest" a reference cycle.
+   */
+  --_overlay: transparent;
+  --_color: var(--_text);
+  --_effect: var(--_shadow);
+  --_filter: var(--_backdrop);
+  --az-icon-size: var(--_icon);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-sm);
+  gap: var(--_gap);
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay));
+  box-shadow: var(--_effect);
+  backdrop-filter: var(--_filter);
+  color: var(--_color);
+  font: var(--az-type-caption-1-normal);
+  letter-spacing: var(--az-type-caption-1-normal-tracking);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--az-space-md);
+}
+/* 20px at both sizes in Figma: the image does not follow the icon. */
+.image {
+  inline-size: var(--az-space-5xl);
+  block-size: var(--az-space-5xl);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+  object-fit: cover;
+}
+/* A label wider than its share of the bar is cut with an ellipsis. */
+.text {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding-inline: var(--_text-padding);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+/* Navigation md: Mobile_nav_item lg, 50px tall. */
+.md {
+  --_nav-radius: var(--az-radius-component-2xl);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-lg);
+  --_icon: var(--az-space-5xl);
+  --_text-padding: var(--az-space-xs);
+}
+/* Navigation lg: Mobile_nav_item xl, 56px tall. */
+.lg {
+  --_nav-radius: var(--az-radius-component-3xl);
+  --_gap: var(--az-space-xs);
+  --_radius: var(--az-radius-component-xl);
+  --_icon: var(--az-space-7xl);
+  --_text-padding: var(--az-space-sm);
+}
+
+/* ── Other items (Figma "Type" inactive) ───────────────────────────── */
+/* Hovering only strengthens the text: the fill stays transparent. */
+.inactive {
+  --_text-hover: var(--az-text-med-em);
+}
+
+/* ── Current item (Figma "Type" active_*) ──────────────────────────── */
+.primary {
+  --_fill: var(--az-surface-primary-med-em);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-primary-on-primary);
+  --_outline: var(--az-fill-outline-primary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-primary-default);
+  --_shadow-hover: var(--az-effect-component-effect-primary-hover);
+  --_backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+  --_backdrop-hover: var(--az-effect-component-effect-primary-hover-backdrop);
+  --_focus: var(--az-effect-focus-primary);
+}
+.primaryLight {
+  --_fill: var(--az-surface-special-light-s0-dark-s4);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-primary-med-em);
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-elevation-e3);
+  --_shadow-hover: var(--az-effect-elevation-e4);
+  --_focus: var(--az-effect-focus-primary);
+}
+/* No surface at rest; hovering adds the overlay only. */
+.primaryNaked {
+  --_fill: transparent;
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-primary-med-em);
+  --_focus: var(--az-effect-focus-primary);
+}
+.neutral {
+  --_fill: var(--az-inverse-white-alpha-88);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-inverse-black);
+  --_outline: var(--az-fill-outline-primary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-primary-default);
+  --_shadow-hover: var(--az-effect-component-effect-primary-hover);
+  --_backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+  --_backdrop-hover: var(--az-effect-component-effect-primary-hover-backdrop);
+}
+/* Figma "active", exposed as activeVariant="default". */
+.active {
+  --_fill: var(--az-surface-special-light-s0-dark-s4);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-high-em);
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-elevation-e3);
+  --_shadow-hover: var(--az-effect-elevation-e4);
+}
+.naked {
+  --_fill: transparent;
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-high-em);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+@media (hover: hover) {
+  .link:hover {
+    --_overlay: var(--_overlay-hover);
+    --_color: var(--_text-hover);
+    --_effect: var(--_shadow-hover);
+    --_filter: var(--_backdrop-hover);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover. */
+.link:active {
+  --_overlay: var(--_overlay-hover);
+  --_color: var(--_text-hover);
+  --_effect: var(--_shadow-hover);
+  --_filter: var(--_backdrop-hover);
+}
+/* Fills vanish in forced-colors mode: keep the current page told apart. */
+@media (forced-colors: active) {
+  .link[aria-current='page'] {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+}
+/* Figma draws no focus state for the items: the Focus effect of the matching Button variant. */
+.link:focus-visible {
+  --_effect: var(--_focus);
+  /* Above the neighbouring items, which would otherwise cover part of the ring. */
+  z-index: 1;
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

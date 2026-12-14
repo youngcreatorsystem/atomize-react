@@ -1,0 +1,64 @@
+/*
+ * NetworkGroup — Figma: Web3 / Network_group
+ * Network instances overlapping through a negative auto-layout gap, each one
+ * over the one before it, closed by a secondary Button that counts the rest.
+ * The networks are sized through --az-mark-size.
+ */
+.root {
+  --az-mark-size: var(--_mark);
+
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.xxs > :not(:first-child),
+.xs > :not(:first-child) {
+  margin-inline-start: calc(var(--_overlap) * -1);
+}
+
+/* ── The "+N" button ───────────────────────────────────────────────── */
+/* Figma switches this Button to the "Round" radius mode, whatever the theme's radius is. */
+.root > .more {
+  flex-shrink: 0;
+  border-radius: var(--az-radius-round);
+}
+/*
+ * Figma "Button_detached": at xxs the xs secondary Button is detached and
+ * shrunk to the 16px row. These are the slots of Button that Figma changes:
+ * its height and its paddings.
+ */
+.xxs > .more {
+  --_height: var(--az-space-3xl);
+  --_padding-inline: var(--az-space-xxs);
+  --_text-padding: var(--az-space-xxs);
+
+  padding-block: var(--az-space-zero);
+}
+/* A 16px control: the hit area reaches the 24px minimum. */
+.xxs > .more::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--az-space-xs) * -1);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xxs {
+  --_mark: var(--az-space-3xl);
+  --_overlap: var(--az-space-sm);
+}
+.xs {
+  --_mark: var(--az-space-7xl);
+  --_overlap: var(--az-space-md);
+}
+/* Four 12px networks in a two by two grid that fills, and is clipped to, a 24px square. */
+.icon {
+  --_mark: var(--az-space-xl);
+
+  display: inline-grid;
+  grid-template-columns: repeat(2, var(--_mark));
+  grid-auto-rows: var(--_mark);
+  inline-size: var(--az-space-7xl);
+  block-size: var(--az-space-7xl);
+  overflow: hidden;
+}

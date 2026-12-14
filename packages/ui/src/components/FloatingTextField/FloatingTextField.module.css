@@ -1,0 +1,10 @@
+/*
+ * FloatingTextField — Figma: Input fields / Input_field_special.
+ * The column comes from the shared field frame; the only thing this set
+ * changes is where the hint starts.
+ */
+
+/* Figma overrides the hint's padding (12px instead of 2px), so its text clears the round end of the box. */
+.root .hint {
+  padding-inline: var(--az-space-xl);
+}

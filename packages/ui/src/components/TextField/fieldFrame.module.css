@@ -1,0 +1,16 @@
+/*
+ * Field frame — Figma: Input fields / Input_field and Input_field_special.
+ * The column that stacks a label, a control and a hint. Shared by TextField,
+ * TextareaField, OtpField and FloatingTextField; the three parts are the atoms,
+ * untouched. Every value is a token.
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  /* Figma fixes the width of the frame and stretches the parts to it: the field fills its container. */
+  align-items: stretch;
+  /* 4px everywhere but in the large code field, which sets --_field-gap. */
+  gap: var(--_field-gap, var(--az-space-xs));
+}
