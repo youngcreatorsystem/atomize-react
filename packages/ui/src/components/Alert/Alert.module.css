@@ -1,0 +1,127 @@
+/*
+ * Alert — Figma: Alerts / Alert
+ * A translucent frame around a raised card. Every value is a token.
+ * Figma draws no states of its own: the interactive parts are Button, Link and
+ * IconButton, which bring theirs.
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--az-space-xl);
+  border-radius: var(--az-radius-big-component-lg);
+  background-color: var(--az-inverse-white-alpha-3);
+  backdrop-filter: var(--az-effect-blur-24-backdrop);
+  text-align: start;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-xl);
+  gap: var(--az-space-xl);
+  border-radius: var(--az-radius-big-component-xs);
+  background-color: var(--az-surface-special-light-s0-dark-s2);
+  box-shadow: var(--az-effect-elevation-e5);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  min-inline-size: 0;
+  padding-block-end: var(--az-space-xs);
+  gap: var(--az-space-xs);
+}
+/*
+ * Figma always draws the icon, which shares the first row with the close
+ * button. Without an icon the title moves up to that row: it keeps clear of
+ * the button (24px) and of the gap Figma leaves around it.
+ */
+.besideClose {
+  padding-inline-end: calc(var(--az-space-7xl) + var(--az-space-xl));
+}
+.title,
+.description {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.title {
+  color: var(--az-text-high-em);
+  font: var(--az-type-body-2-medium);
+  letter-spacing: var(--az-type-body-2-medium-tracking);
+}
+.description {
+  color: var(--az-text-low-em);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: stretch;
+  min-inline-size: 0;
+  gap: var(--az-space-xl);
+}
+.left,
+.right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-inline-size: 0;
+}
+.left {
+  gap: var(--az-space-xl);
+}
+.right {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  gap: var(--az-space-md);
+}
+
+.close {
+  position: absolute;
+  inset-block-start: var(--az-space-xl);
+  inset-inline-end: var(--az-space-xl);
+  display: inline-flex;
+}
+
+/*
+ * ── Tones (Figma "State") ───────────────────────────────────────────
+ * Paints of the icon badge. The default tone keeps FeatureIcon's own
+ * primary-light paints, which are the ones Figma draws.
+ */
+.info {
+  --_tone-fill: var(--az-surface-info-base-em-alpha);
+  --_tone-text: var(--az-text-info-high-em);
+}
+.success {
+  --_tone-fill: var(--az-surface-success-base-em-alpha);
+  --_tone-text: var(--az-text-success-high-em);
+}
+.warning {
+  --_tone-fill: var(--az-surface-warning-base-em-alpha);
+  --_tone-text: var(--az-text-warning-high-em);
+}
+.danger {
+  --_tone-fill: var(--az-surface-danger-base-em-alpha);
+  --_tone-text: var(--az-text-danger-high-em);
+}
+/*
+ * Figma overrides the fill and the icon colour of the Feature_icon instance in
+ * the toned alerts. The two classes outweigh FeatureIcon's own variant class.
+ */
+.toned .icon {
+  background-color: var(--_tone-fill);
+  color: var(--_tone-text);
+}

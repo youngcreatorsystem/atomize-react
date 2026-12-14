@@ -1,0 +1,84 @@
+/*
+ * InfoNote — Figma: Info Notes / Info_note
+ * Private custom properties (--_*) are the variant "slots"; every value is a token.
+ * Figma draws no states: the note is not interactive.
+ */
+.root {
+  /* Figma State=default: the brand tint. */
+  --_fill: var(--az-surface-primary-base-em-alpha);
+  --_text: var(--az-text-primary-high-em);
+  --az-icon-size: var(--_icon);
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--_padding-block) var(--_padding-inline);
+  gap: var(--_gap);
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  box-shadow: var(--az-effect-elevation-e1);
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+  color: var(--_text);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.text {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.sm {
+  --_padding-block: var(--az-space-md);
+  --_padding-inline: var(--az-space-md);
+  --_gap: var(--az-space-md);
+  --_radius: var(--az-radius-component-md);
+  --_icon: var(--az-space-3xl);
+  --_font: var(--az-type-caption-2-normal);
+  --_tracking: var(--az-type-caption-2-normal-tracking);
+}
+.md {
+  --_padding-block: var(--az-space-xl);
+  --_padding-inline: var(--az-space-xl);
+  --_gap: var(--az-space-xl);
+  --_radius: var(--az-radius-component-lg);
+  --_icon: var(--az-space-5xl);
+  --_font: var(--az-type-para-medium);
+  --_tracking: var(--az-type-para-medium-tracking);
+}
+.lg {
+  --_padding-block: var(--az-space-xl);
+  --_padding-inline: var(--az-space-3xl);
+  --_gap: var(--az-space-3xl);
+  --_radius: var(--az-radius-component-2xl);
+  --_icon: var(--az-space-7xl);
+  --_font: var(--az-type-body-2-medium);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+}
+
+/* ── Tones (Figma "State") ─────────────────────────────────────────── */
+.info {
+  --_fill: var(--az-surface-info-base-em-alpha);
+  --_text: var(--az-text-info-high-em);
+}
+.success {
+  --_fill: var(--az-surface-success-base-em-alpha);
+  --_text: var(--az-text-success-high-em);
+}
+.warning {
+  --_fill: var(--az-surface-warning-base-em-alpha);
+  --_text: var(--az-text-warning-high-em);
+}
+.danger {
+  --_fill: var(--az-surface-danger-base-em-alpha);
+  --_text: var(--az-text-danger-high-em);
+}

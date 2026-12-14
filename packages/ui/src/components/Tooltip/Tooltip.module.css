@@ -1,0 +1,94 @@
+/*
+ * Tooltip — Figma: Tooltip / Tooltip
+ * One surface with a pointer. Every value is a token, except the width.
+ * Figma draws no states and specifies no motion: the tooltip appears and
+ * disappears without a transition.
+ */
+.root {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  /* The pointer takes the colour of the edge it sits on: the gradient ends there. */
+  --_pointer: var(--az-surface-special-light-s0-dark-s2);
+  --_width: 17.5rem; /* raw: 280px, the width Figma draws; no token */
+
+  z-index: var(--az-layer-tooltip);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(var(--_width), var(--radix-tooltip-content-available-width, 100vw));
+  padding: var(--az-space-xl);
+  gap: var(--az-space-xl);
+  border-radius: var(--az-radius-big-component-xs);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-blur-base-light),
+    var(--az-surface-special-light-s0-dark-s2)
+  );
+  box-shadow: var(--az-effect-elevation-e4);
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+  color: var(--az-text-high-em);
+  text-align: start;
+}
+
+/*
+ * Figma leaves the stroke out on the edge that holds the pointer. Radix
+ * reports the side the tooltip was placed on, which is physical: so are these.
+ */
+.root[data-side='top']::before {
+  padding-bottom: 0;
+}
+.root[data-side='bottom']::before {
+  padding-top: 0;
+}
+.root[data-side='left']::before {
+  padding-right: 0;
+}
+.root[data-side='right']::before {
+  padding-left: 0;
+}
+/* Under the trigger the pointer is on the top edge, where the gradient starts. */
+.root[data-side='bottom'] {
+  --_pointer: var(--az-surface-special-blur-base-light);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  min-inline-size: 0;
+  padding-block-end: var(--az-space-xs);
+  gap: var(--az-space-xs);
+}
+.title,
+.description {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.title {
+  color: var(--az-text-high-em);
+  font: var(--az-type-para-medium);
+  letter-spacing: var(--az-type-para-medium-tracking);
+}
+.description {
+  color: var(--az-text-low-em);
+  font: var(--az-type-caption-2-normal);
+  letter-spacing: var(--az-type-caption-2-normal-tracking);
+}
+.media {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-inline-size: 0;
+}
+
+.pointer {
+  inline-size: var(--az-space-3xl);
+  block-size: var(--az-space-md);
+  fill: var(--_pointer);
+}

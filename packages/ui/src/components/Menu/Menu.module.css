@@ -5,6 +5,8 @@
  */
 .surface {
   display: flex;
+  /* Radix copies it to the positioned wrapper. */
+  z-index: var(--az-layer-popover);
   flex-direction: column;
   box-sizing: border-box;
   min-inline-size: 0;

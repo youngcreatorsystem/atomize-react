@@ -5,6 +5,19 @@
  */
 @import '../tokens/generated/tokens.css';
 
+/*
+ * Stacking order of what the library lays over the page. Not Figma tokens: the
+ * kit has none. A layer opened from another must sit above it (a select in a
+ * modal, a tooltip on a toast), hence the order. Override them on :root to fit
+ * the z-index scale of the host application.
+ */
+:root {
+  --az-layer-modal: 1000;
+  --az-layer-popover: 1100;
+  --az-layer-toast: 1200;
+  --az-layer-tooltip: 1300;
+}
+
 [data-az-theme] {
   color: var(--az-text-high-em);
   font: var(--az-type-body-1-normal);

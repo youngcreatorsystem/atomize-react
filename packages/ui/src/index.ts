@@ -93,3 +93,7 @@ export * from './components/WalletSelection';
 export * from './components/Switcher';
 export * from './components/Tabs';
 export * from './components/Pagination';
+export * from './components/Tooltip';
+export * from './components/Alert';
+export * from './components/Toast';
+export * from './components/InfoNote';

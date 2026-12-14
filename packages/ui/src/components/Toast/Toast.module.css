@@ -1,0 +1,204 @@
+/*
+ * Toast — Figma: Toasts / Toast
+ * A translucent frame around a raised card, stacked by the Toaster in a corner
+ * of the viewport. Every value is a token, except the width of the stack.
+ * Figma draws no states of its own and specifies no motion: a toast appears
+ * and disappears without a transition, and follows the finger while swiped.
+ */
+
+/* ── Toaster ───────────────────────────────────────────────────────── */
+.viewport {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  /* Distance from the edges of the viewport; Figma does not place the toast. */
+  --_inset: var(--az-space-7xl);
+  --_width: 37rem; /* raw: 592px, the width Figma draws a toast at; no token */
+
+  position: fixed;
+  z-index: var(--az-layer-toast);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--_width) + 2 * var(--_inset));
+  margin: 0;
+  padding: var(--_inset);
+  gap: var(--az-space-xl);
+  border-radius: var(--az-radius-big-component-md);
+  list-style: none;
+  /* Only the toasts take the pointer: the page under the gaps stays usable. */
+  pointer-events: none;
+}
+.topLeft,
+.topCenter,
+.topRight {
+  inset-block-start: 0;
+  /* The newest toast is the last in the list and the closest to the edge. */
+  flex-direction: column-reverse;
+}
+.bottomLeft,
+.bottomCenter,
+.bottomRight {
+  inset-block-end: 0;
+}
+.topLeft,
+.bottomLeft {
+  inset-inline-start: 0;
+}
+.topRight,
+.bottomRight {
+  inset-inline-end: 0;
+}
+.topCenter,
+.bottomCenter {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+/* ── Toast ─────────────────────────────────────────────────────────── */
+.root {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  --_frame: var(--az-inverse-white-alpha-3);
+  --_card: var(--az-surface-special-light-s0-dark-s2);
+  --_focus: var(--az-effect-focus-gray);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--az-space-xl);
+  gap: var(--az-space-xl);
+  border-radius: var(--az-radius-big-component-md);
+  background-color: var(--_frame);
+  backdrop-filter: var(--az-effect-blur-24-backdrop);
+  list-style: none;
+  text-align: start;
+  pointer-events: auto;
+}
+/* Radix reports the distance of a swipe in progress; the toast follows it. */
+.root[data-swipe='move'] {
+  transform: translate(var(--radix-toast-swipe-move-x, 0), var(--radix-toast-swipe-move-y, 0));
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  align-self: stretch;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-xl);
+  gap: var(--az-space-md);
+  border-radius: var(--az-radius-big-component-xs);
+  background-color: var(--_card);
+  box-shadow: var(--az-effect-elevation-e5);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+/*
+ * Text and actions share a row at the width Figma draws. In a narrower toast
+ * the actions wrap under the text, which keeps at least 15rem; icon and close
+ * button stay in the corners.
+ */
+.body {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  min-inline-size: 0;
+  gap: var(--az-space-md);
+}
+.text {
+  display: flex;
+  flex: 1 1 calc(2 * var(--az-space-23xl));
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  /* A title alone is centred on the icon and the buttons (32px). */
+  min-block-size: var(--az-space-10xl);
+  padding-inline: var(--az-space-xs);
+}
+.heading {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: var(--az-space-xs);
+}
+.title,
+.secondaryText,
+.description,
+.supportText {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.title {
+  flex: 1 1 auto;
+  color: var(--az-text-high-em);
+  font: var(--az-type-body-2-medium);
+  letter-spacing: var(--az-type-body-2-medium-tracking);
+}
+.secondaryText {
+  flex: 0 1 auto;
+  color: var(--az-text-low-em);
+  font: var(--az-type-body-2-normal);
+  letter-spacing: var(--az-type-body-2-normal-tracking);
+}
+.description {
+  color: var(--az-text-low-em);
+  font: var(--az-type-para-normal);
+  letter-spacing: var(--az-type-para-normal-tracking);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  gap: var(--az-space-md);
+}
+.supportText {
+  color: var(--az-text-low-em);
+  font: var(--az-type-caption-2-normal);
+  letter-spacing: var(--az-type-caption-2-normal-tracking);
+  text-align: center;
+}
+
+/*
+ * ── Tones (Figma "State") ───────────────────────────────────────────
+ * Paints of the icon badge and, from success on, of the frame and the card.
+ * The default tone keeps FeatureIcon's own primary-light paints, which are
+ * the ones Figma draws.
+ */
+.info {
+  --_tone-fill: var(--az-surface-info-base-em-alpha);
+  --_tone-text: var(--az-text-info-high-em);
+}
+.success {
+  --_tone-fill: var(--az-surface-success-base-em-alpha);
+  --_tone-text: var(--az-text-success-high-em);
+  --_frame: var(--az-surface-success-base-em-alpha);
+  --_card: var(--az-surface-special-light-s0-dark-s1);
+}
+.warning {
+  --_tone-fill: var(--az-surface-warning-base-em-alpha);
+  --_tone-text: var(--az-text-warning-high-em);
+  --_frame: var(--az-surface-warning-base-em-alpha);
+  --_card: var(--az-surface-special-light-s0-dark-s1);
+}
+.danger {
+  --_tone-fill: var(--az-surface-danger-base-em-alpha);
+  --_tone-text: var(--az-text-danger-high-em);
+  --_frame: var(--az-surface-danger-base-em-alpha);
+  --_card: var(--az-surface-special-light-s0-dark-s1);
+}
+/*
+ * Figma overrides the fill and the icon colour of the Feature_icon instance in
+ * the toned toasts. The two classes outweigh FeatureIcon's own variant class.
+ */
+.toned .icon {
+  background-color: var(--_tone-fill);
+  color: var(--_tone-text);
+}
