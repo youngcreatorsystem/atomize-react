@@ -26,7 +26,8 @@ const styles = new Map(doc.nodes.filter((n) => n.styleType).map((s) => [gid(s.gu
 
 /**
  * What to generate. `set` is a Figma component set (each variant becomes one
- * component, named `prefix` + the variant value); `component` is a single one.
+ * component, named `prefix` + the variant value); `component` is a single one;
+ * `node` is any layer, by id.
  * `rename` maps Figma variant values to export suffixes.
  */
 const FILES = {
@@ -50,6 +51,16 @@ const FILES = {
   payment: [
     // The card around the mark is drawn in CSS (its radius follows the theme): keep the mark only.
     { set: 'Payment_method', prefix: 'Payment', registry: 'paymentArt', content: true },
+  ],
+  // Glyphs that exist only as layers inside the mobile chrome components, addressed by node id.
+  mobile: [
+    { node: '22133:50909', name: 'KeyboardPlus' },
+    { node: '22133:50749', name: 'KeyboardAsterisk' },
+    { node: '22133:50917', name: 'KeyboardHash' },
+    { node: '22132:50672', name: 'KeyboardEmoji' },
+    { node: '22132:50673', name: 'KeyboardEmojiSolid' },
+    { node: '12050:290', name: 'StatusWifi' },
+    { node: '12051:6', name: 'StatusLens' },
   ],
 };
 
@@ -120,10 +131,13 @@ function build(node, name, { literals = {}, inset = 0 } = {}) {
       layers.push(current);
     }
     const paint = shape.rawPaint;
+    // A token already carries its alpha (and changes it with the theme).
+    const bound = paint.type === 'SOLID' && colorOf(paint.color, paint.colorVar).startsWith('var(');
+    const opacity = bound ? shape.layerOpacity : shape.opacity;
     const base = {
       d: shape.d,
       ...(shape.fillRule ? { r: 1 } : {}),
-      ...(shape.opacity < 1 ? { o: round2(shape.opacity) } : {}),
+      ...(opacity < 1 ? { o: round2(opacity) } : {}),
     };
     if (paint.type === 'SOLID') {
       current.s.push({ ...base, f: literal(colorOf(paint.color, paint.colorVar)) });
@@ -184,6 +198,12 @@ for (const [file, entries] of Object.entries(FILES)) {
       }
       members.sort((a, b) => a[0].localeCompare(b[0]));
       if (entry.registry) registries.push({ name: entry.registry, set: entry.set, members });
+    } else if (entry.node) {
+      const node = doc.nodes.find((n) => n.guid && gid(n.guid) === entry.node);
+      if (!node) throw new Error(`Node ${entry.node} not found`);
+      const art = build(node, entry.name, entry);
+      art.figma = `${art.figma} (${entry.node})`;
+      arts.push(art);
     } else {
       const node = doc.nodes.find((n) => n.type === 'SYMBOL' && n.name === entry.component);
       if (!node) throw new Error(`Component "${entry.component}" not found`);

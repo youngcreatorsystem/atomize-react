@@ -1,0 +1,23 @@
+/*
+ * ModalDragger — Figma: Miscellaneous / Modal_dragger
+ * One 48×6 pill, no variants and no states.
+ */
+.root {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  /* Figma hard-codes 48×6, the values of Space/14xl and Space/sm. */
+  inline-size: var(--az-space-14xl);
+  block-size: var(--az-space-sm);
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-inverse-white-alpha-9);
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+  vertical-align: middle;
+}
+
+/* A translucent fill vanishes when the system forces a palette: use its text colour. */
+@media (forced-colors: active) {
+  .root {
+    background-color: CanvasText;
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * ModalOverlay — Figma: Miscellaneous / Modal_overlay
+ * One layer, no variants and no states. Figma draws it as wide as the artboard
+ * (Width/artboard) and as tall as the frame: here it covers the viewport.
+ */
+.root {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  background-color: var(--az-overlay-med-em);
+  backdrop-filter: var(--az-effect-blur-16-backdrop);
+}

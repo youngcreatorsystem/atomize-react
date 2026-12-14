@@ -1,0 +1,149 @@
+/*
+ * KeyboardKey — Figma: Mobile Keyboard / Keyboard_key
+ * Private custom properties (--_*) are the variant "slots". Colours are the
+ * Keyboard/… tokens. The geometry is the one of the iOS keyboard: Figma
+ * hard-codes it (sizes, 8 and 12px corners, SF Compact metrics) instead of
+ * binding it to Space, Radius or Type variables, so it does not follow the
+ * radius or typeface themes. Where a hard-coded value equals a Space token the
+ * token is used; the rest is written in rem and marked `raw`.
+ * Figma draws no states: the key is not interactive.
+ */
+.root {
+  --_width: 2.0625rem; /* raw: Figma hard-codes the letter key at 33px wide, no token */
+  --_height: var(--az-space-13xl);
+  --_radius: var(--az-space-md);
+  --_direction: column;
+  --_pad-start: 0;
+  --_fill: transparent;
+  --_text: var(--az-keyboard-text-high-em);
+  --_shadow: none;
+  --_glyph-shadow: none;
+  --_font-size: var(--az-space-7xl);
+  --_line-height: var(--az-space-9xl);
+  --_trim: normal;
+  --_content: block;
+
+  display: inline-flex;
+  flex: none;
+  flex-direction: var(--_direction);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--_width);
+  block-size: var(--_height);
+  padding-block-start: var(--_pad-start);
+  gap: var(--az-space-sm);
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  box-shadow: var(--_shadow);
+  filter: var(--_glyph-shadow);
+  color: var(--_text);
+  /* SF Compact is Apple's and is not distributed: the system typeface stands in where it is missing. */
+  font-family:
+    'SF Compact',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-weight: 400;
+  font-size: var(--_font-size);
+  line-height: var(--_line-height);
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* ── Parts ─────────────────────────────────────────────────────────── */
+.primary {
+  display: var(--_content);
+  flex: none;
+  /* Figma "leading trim: cap height" on the letter and the digit: the box hugs the capitals. */
+  text-box: var(--_trim);
+}
+/* Figma "Secondary_text": SF Compact 11/12, letters 2px apart. */
+.secondary {
+  flex: none;
+  font-size: 0.6875rem; /* raw: Figma hard-codes SF Compact 11/12, no text style */
+  line-height: var(--az-space-xl);
+  letter-spacing: var(--az-space-xxs);
+}
+
+/* ── Variants (Figma "Type") ───────────────────────────────────────── */
+/* A letter key, 33×44, SF Compact 24/28 trimmed to its capitals. */
+.default {
+  --_width: 2.0625rem; /* raw: Figma hard-codes the letter key at 33px wide, no token */
+  --_height: var(--az-space-13xl);
+  --_fill: var(--az-keyboard-key);
+  --_shadow: 0 1px 1px -0.5px var(--az-keyboard-key-shadow); /* raw: the Figma drop shadow has a -0.5px spread */
+  --_trim: trim-both cap alphabetic;
+}
+/* A wide key with a short label, 91×44, SF Compact 18/20. */
+.small,
+.smallBlue {
+  --_width: 5.6875rem; /* raw: Figma hard-codes the wide key at 91px, no token */
+  --_height: var(--az-space-13xl);
+  --_fill: var(--az-keyboard-key);
+  --_shadow: 0 1px 1px -0.5px var(--az-keyboard-key-shadow); /* raw: the Figma drop shadow has a -0.5px spread */
+  --_font-size: var(--az-space-4xl);
+  --_line-height: var(--az-space-5xl);
+}
+/*
+ * Figma paints this key with two literals, #0091ff and #ffffff, the iOS action
+ * blue. White has a token; the blue has none, so the nearest surface that is
+ * the same in every theme stands in for it.
+ */
+.smallBlue {
+  --_fill: var(--az-surface-info-med-em);
+  --_text: var(--az-text-white);
+}
+/*
+ * A key of the number pad, 91×50: a digit (SF Compact 22/20, trimmed to its
+ * capitals) 6px above its letters. Figma pads the top only, by 4px, so the
+ * pair sits 2px below the centre.
+ */
+.numericAbc {
+  --_width: 5.6875rem; /* raw: Figma hard-codes the wide key at 91px, no token */
+  --_height: 3.125rem; /* raw: Figma hard-codes the number pad key at 50px tall, no token */
+  --_radius: var(--az-space-xl);
+  --_pad-start: var(--az-space-xs);
+  --_fill: var(--az-keyboard-key);
+  --_shadow: 0 1px 1px -0.5px var(--az-keyboard-key-shadow); /* raw: the Figma drop shadow has a -0.5px spread */
+  --_font-size: var(--az-space-6xl);
+  --_line-height: var(--az-space-5xl);
+  --_trim: trim-both cap alphabetic;
+}
+/*
+ * The flat key of the number pad, 91×50: no fill, a row of glyphs 6px apart.
+ * A Figma frame without a fill casts its shadow from what it contains, hence
+ * the filter (which has no spread: the -0.5px of the other keys is lost here).
+ */
+.symbols {
+  --_width: 5.6875rem; /* raw: Figma hard-codes the wide key at 91px, no token */
+  --_height: 3.125rem; /* raw: Figma hard-codes the number pad key at 50px tall, no token */
+  --_radius: var(--az-space-xl);
+  --_direction: row;
+  --_glyph-shadow: drop-shadow(0 1px 1px var(--az-keyboard-key-shadow));
+  --_content: contents;
+}
+/* A cell of the emoji grid, 44×50: no fill, no shadow, the emoji at 36/40. */
+.emoji {
+  --_width: var(--az-space-13xl);
+  --_height: 3.125rem; /* raw: Figma hard-codes the emoji cell at 50px tall, no token */
+  --_font-size: var(--az-space-11xl);
+  --_line-height: var(--az-space-12xl);
+}
+/* The 28px glyph that switches to the emoji keyboard: no box, only the glyph. */
+.keyEmoji,
+.keyEmojiSolid {
+  --_width: var(--az-space-9xl);
+  --_height: var(--az-space-9xl);
+  --_radius: 0;
+  --_text: var(--az-keyboard-text-med-em);
+  --_content: contents;
+  /* The glyph fills the box, whether it comes as an icon or as generated artwork. */
+  --az-icon-size: var(--_width);
+  --az-mark-size: var(--_width);
+}

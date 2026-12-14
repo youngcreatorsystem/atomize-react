@@ -24,7 +24,8 @@
     "version-packages": "changeset version",
     "release": "pnpm build && changeset publish",
     "figma:token": "node tools/figma/token.mjs",
-    "assets:build": "node tools/figma/build-assets.mjs && node tools/figma/build-rasters.mjs"
+    "assets:build": "node tools/figma/build-assets.mjs && node tools/figma/build-rasters.mjs",
+    "deploy:explorer": "node tools/deploy/explorer.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

@@ -1,0 +1,167 @@
+/*
+ * StatusBar — Figma: Miscellaneous / Status_bar
+ * One component, no variants and no states. Figma draws it 402px wide, the
+ * mobile artboard: here it fills its container and keeps the 56px height.
+ * The glyphs are hard-coded shapes in Figma, bound to no Space or Radius
+ * variable. Where a hard-coded value equals a Space token the token is used;
+ * the rest is written in rem and marked `raw`.
+ */
+.root {
+  --_glyph: var(--az-inverse-white-alpha-88);
+  --_glyph-faint: var(--az-inverse-white-alpha-48);
+
+  /*
+   * Figma spaces the clock and the glyphs apart and pins the island to the
+   * centre, out of the flow. Three columns give the same picture at any width.
+   */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--az-space-16xl);
+  padding-inline: var(--az-space-10xl);
+  background-color: var(--az-color-transparent-white);
+}
+
+/* ── Parts ─────────────────────────────────────────────────────────── */
+.time {
+  justify-self: start;
+  color: var(--_glyph);
+  font: var(--az-type-body-2-medium);
+  letter-spacing: var(--az-type-body-2-medium-tracking);
+  white-space: nowrap;
+}
+
+/*
+ * Figma "Island": a 120×40 pill centred in the bar, with a 1px inside stroke
+ * (Outline/Sheet_special) and the lens on its right. Its fill is a vertical
+ * gradient between two literals, #0c0c0c and #1a1a1a: the second is Dark/800,
+ * the first has no token and Dark/950 is the nearest. It is a picture of
+ * hardware, so it keeps its drawing direction in right-to-left layouts.
+ */
+.island {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-fill-outline-sheet-special);
+  --_outline-width: 1px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--az-space-23xl);
+  block-size: var(--az-space-12xl);
+  padding: var(--az-space-md);
+  direction: ltr;
+  overflow: hidden;
+  border-radius: var(--az-radius-round);
+  background-image: linear-gradient(to bottom, var(--az-color-dark-950), var(--az-color-dark-800));
+}
+/*
+ * Figma "Lense": a 24×24 photograph of the camera lens, darkened in Figma with
+ * image adjustments (exposure -35, shadows -49, highlights -45, vibrance -31)
+ * that have no CSS equivalent: brightness and saturation come closest.
+ */
+.lens {
+  flex: none;
+  inline-size: var(--az-space-7xl);
+  block-size: var(--az-space-7xl);
+  filter: brightness(0.6) saturate(0.7); /* raw: approximates Figma's image adjustments */
+}
+
+/*
+ * Figma "Right": signal, Wi-Fi and battery, each 12px tall and 8px apart in a
+ * 24px row. They are pictures too, and keep their drawing direction.
+ */
+.indicators {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: var(--az-space-md);
+  block-size: var(--az-space-7xl);
+  direction: ltr;
+}
+
+/* Figma "connection": four 3px bars, 2px apart, growing to 12px, in an 18×12 box that clips them. */
+.connection {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: var(--az-space-xxs);
+  inline-size: var(--az-space-4xl);
+  block-size: var(--az-space-xl);
+  overflow: hidden;
+  border-radius: var(--az-space-xs);
+}
+.bar {
+  flex: none;
+  inline-size: 0.1875rem; /* raw: Figma hard-codes the signal bars at 3px wide, no token */
+  block-size: var(--az-space-xs);
+  border-radius: var(--az-space-xs);
+  background-color: var(--_glyph);
+}
+.bar:nth-child(2) {
+  block-size: var(--az-space-sm);
+}
+.bar:nth-child(3) {
+  block-size: 0.5625rem; /* raw: Figma hard-codes the third signal bar at 9px tall, no token */
+}
+.bar:nth-child(4) {
+  block-size: var(--az-space-xl);
+}
+
+/* Figma "wifi": 17×12, painted with its own token (Inverse_white/alpha_88). */
+.wifi {
+  flex: none;
+  inline-size: 1.0625rem; /* raw: Figma hard-codes the Wi-Fi glyph at 17px wide, no token */
+  block-size: var(--az-space-xl);
+  color: var(--_glyph);
+}
+
+/*
+ * Figma "battery": 26×12. A 24px body, 14px of it filled, then 1px of air and
+ * a 1×4 cap whose outer side is half an ellipse.
+ */
+.battery {
+  display: flex;
+  flex: none;
+  align-items: center;
+  inline-size: var(--az-space-8xl);
+  block-size: var(--az-space-xl);
+  overflow: hidden;
+}
+.batteryFilled {
+  flex: none;
+  inline-size: var(--az-space-2xl);
+  block-size: 100%;
+  border-start-start-radius: var(--az-space-xs);
+  border-end-start-radius: var(--az-space-xs);
+  background-color: var(--_glyph);
+}
+.batteryEmpty {
+  flex: none;
+  inline-size: var(--az-space-lg);
+  block-size: 100%;
+  border-start-end-radius: var(--az-space-xs);
+  border-end-end-radius: var(--az-space-xs);
+  background-color: var(--_glyph-faint);
+}
+.batteryCap {
+  flex: none;
+  inline-size: 1px;
+  block-size: var(--az-space-xs);
+  margin-inline-start: 1px;
+  border-start-end-radius: 1px var(--az-space-xxs);
+  border-end-end-radius: 1px var(--az-space-xxs);
+  background-color: var(--_glyph-faint);
+}
+
+/* Translucent fills vanish when the system forces a palette: use its text colours. */
+@media (forced-colors: active) {
+  .root {
+    --_glyph: CanvasText;
+    --_glyph-faint: GrayText;
+  }
+}

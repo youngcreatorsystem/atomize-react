@@ -109,6 +109,9 @@ export function collectShapes(
             d,
             fillRule: g.windingRule === 'ODD' ? 'evenodd' : undefined,
             opacity: alpha * (paint.opacity ?? 1),
+            // Opacity of the layers alone. A paint bound to a colour variable repeats the
+            // variable's alpha in `paint.opacity`: serialising both would apply it twice.
+            layerOpacity: alpha,
             paint: paintOf(paint, node),
             rawPaint: paint,
             transform: t,
@@ -133,6 +136,8 @@ export function collectShapes(
       for (const k of doc.kids(master)) visit(k, t, alpha, false, inner);
       return;
     }
+    // A boolean operation carries the resulting outline itself: its operands are not painted.
+    if (node.type === 'BOOLEAN_OPERATION') return;
     for (const k of doc.kids(node)) visit(k, t, alpha, false, scopes);
   };
   visit(rootNode, IDENTITY, 1, true);

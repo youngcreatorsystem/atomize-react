@@ -1,0 +1,12 @@
+/*
+ * NavIndicator — Figma: Miscellaneous / Nav_indicator
+ * A row of Indicator instances; the dots themselves are styled by Indicator.
+ */
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: var(--az-space-sm);
+  vertical-align: middle;
+}
