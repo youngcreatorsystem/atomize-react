@@ -7,7 +7,9 @@
  * tokens, gradients and shadows are reproduced as SVG. Requires the local decode
  * (.figma/decoded) and `pnpm tokens:build`. The generated files are committed.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { gid, loadDocument } from './lib.mjs';
@@ -32,14 +34,49 @@ const FILES = {
     {
       set: 'Logomark',
       prefix: 'Logomark',
+      registry: 'logomarkArt',
       rename: { atomize_mark_plus: 'Plus', atomize_mark_custom: 'Custom' },
+      keys: { atomize_mark_plus: 'plus', atomize_mark_custom: 'custom' },
       // The base colour of the "custom" mark is a literal in Figma, meant to be replaced.
       literals: { '#d7ff37': 'var(--az-logomark-color, #d7ff37)' },
     },
     { component: 'Logotype', name: 'Logotype' },
   ],
+  web3: [
+    { set: 'Token', prefix: 'Token', registry: 'tokenArt', rename: { '1inch': 'OneInch' } },
+    { set: 'Network', prefix: 'Network', registry: 'networkArt' },
+    { set: 'Wallet', prefix: 'Wallet', registry: 'walletArt' },
+  ],
+  payment: [
+    // The card around the mark is drawn in CSS (its radius follows the theme): keep the mark only.
+    { set: 'Payment_method', prefix: 'Payment', registry: 'paymentArt', inset: 8 },
+  ],
+  qr: [{ set: 'QR_code', prefix: 'QrCode', registry: 'qrCodeArt' }],
 };
 
+/** Raster fills are embedded at this multiple of the size they are drawn at. */
+const RASTER_SCALE = 4;
+const imagesDir = join(root, '.figma/extracted/images');
+const scratch = mkdtempSync(join(tmpdir(), 'atomize-assets-'));
+
+/** Downscales an image fill with `sips` (macOS) and returns it as a data URI. */
+function raster(hash, width, height) {
+  const source = join(imagesDir, hash);
+  if (!existsSync(source))
+    throw new Error(`Image ${hash} not found: unzip the .fig images into .figma/extracted/images`);
+  const side = Math.ceil(Math.max(width, height) * RASTER_SCALE);
+  const out = join(scratch, `${hash}-${side}.png`);
+  execFileSync('sips', ['-s', 'format', 'png', '-Z', String(side), source, '--out', out], {
+    stdio: 'ignore',
+  });
+  return `data:image/png;base64,${readFileSync(out).toString('base64')}`;
+}
+
+const kebab = (s) =>
+  s
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/[\s_.]+/g, '-')
+    .toLowerCase();
 const pascal = (s) =>
   s
     .split(/[\s_\-/.]+/)
@@ -68,12 +105,16 @@ function effectsOf(node, literal) {
     });
 }
 
-function build(node, name, literals = {}) {
+function build(node, name, { literals = {}, inset = 0 } = {}) {
   const literal = (color) => literals[color] ?? color;
   const gradients = [];
+  const images = [];
   const layers = [];
   let current = null;
-  for (const shape of collectShapes(doc, blobs, node, () => null)) {
+  const options = inset
+    ? { rootTransform: { m00: 1, m01: 0, m02: -inset, m10: 0, m11: 1, m12: -inset }, skipRoot: true }
+    : {};
+  for (const shape of collectShapes(doc, blobs, node, () => null, options)) {
     if (current?.node !== shape.node) {
       const fx = effectsOf(shape.node, literal);
       current = { node: shape.node, s: [], ...(fx.length ? { fx } : {}) };
@@ -97,6 +138,16 @@ function build(node, name, literals = {}) {
       let index = gradients.findIndex((g) => JSON.stringify(g) === key);
       if (index < 0) index = gradients.push(gradient) - 1;
       current.s.push({ ...base, g: index });
+    } else if (paint.type === 'IMAGE') {
+      const t = shape.transform;
+      if (t.m01 || t.m10) throw new Error(`${name}: rotated image fill on "${shape.node.name}"`);
+      const { x: w, y: h } = shape.node.size;
+      images.push({
+        h: raster(paint.image.hash.hex, w * t.m00, h * t.m11),
+        b: [t.m02, t.m12, w * t.m00, h * t.m11].map(round2),
+        ...(paint.imageScaleMode === 'STRETCH' ? { st: 1 } : {}),
+      });
+      current.s.push({ ...base, i: images.length - 1 });
     } else {
       throw new Error(`${name}: unsupported paint ${paint.type} on "${shape.node.name}"`);
     }
@@ -105,41 +156,54 @@ function build(node, name, literals = {}) {
   return {
     name,
     figma: node.name,
-    box: [round2(node.size.x), round2(node.size.y)],
+    box: [round2(node.size.x - inset * 2), round2(node.size.y - inset * 2)],
     layers: layers.map(({ s, fx }) => ({ s, ...(fx ? { fx } : {}) })),
     gradients,
+    images,
   };
 }
 
 mkdirSync(outDir, { recursive: true });
 for (const [file, entries] of Object.entries(FILES)) {
   const arts = [];
+  const registries = [];
   for (const entry of entries) {
     if (entry.set) {
+      const members = [];
       const set = doc.nodes.find(
         (n) => n.name === entry.set && doc.kids(n).some((k) => k.type === 'SYMBOL' && k.name.includes('=')),
       );
       if (!set) throw new Error(`Component set "${entry.set}" not found`);
       for (const variant of doc.kids(set).filter((k) => k.type === 'SYMBOL')) {
         const value = variant.name.split('=').pop().trim();
-        arts.push(build(variant, `${entry.prefix}${entry.rename?.[value] ?? pascal(value)}`, entry.literals));
+        const art = build(variant, `${entry.prefix}${entry.rename?.[value] ?? pascal(value)}`, entry);
+        arts.push(art);
+        members.push([entry.keys?.[value] ?? kebab(value), art.name]);
       }
+      members.sort((a, b) => a[0].localeCompare(b[0]));
+      if (entry.registry) registries.push({ name: entry.registry, set: entry.set, members });
     } else {
       const node = doc.nodes.find((n) => n.type === 'SYMBOL' && n.name === entry.component);
       if (!node) throw new Error(`Component "${entry.component}" not found`);
-      arts.push(build(node, entry.name, entry.literals));
+      arts.push(build(node, entry.name, entry));
     }
   }
   arts.sort((a, b) => a.name.localeCompare(b.name));
   const body = arts
     .map(
       (a) =>
-        `/** Figma: ${a.figma} */\nexport const ${a.name}Art = /*#__PURE__*/ createArt('${a.name}Art', ${JSON.stringify(a.box)}, ${JSON.stringify(a.layers)}${a.gradients.length ? `, ${JSON.stringify(a.gradients)}` : ''});`,
+        `/** Figma: ${a.figma} */\nexport const ${a.name}Art = /*#__PURE__*/ createArt('${a.name}Art', ${JSON.stringify(a.box)}, ${JSON.stringify(a.layers)}${a.gradients.length || a.images.length ? `, ${JSON.stringify(a.gradients)}` : ''}${a.images.length ? `, ${JSON.stringify(a.images)}` : ''});`,
     )
     .join('\n\n');
+  const registry = registries
+    .map(
+      (r) =>
+        `\n/** Figma: ${r.set}, by variant. Importing it pulls in every member. */\nexport const ${r.name} = {\n${r.members.map(([key, name]) => `  ${/^[a-z][a-z0-9]*$/i.test(key) ? key : `'${key}'`}: ${name}Art,`).join('\n')}\n} as const;\n`,
+    )
+    .join('');
   writeFileSync(
     join(outDir, `${file}.tsx`),
-    `// GENERATED by tools/figma/build-assets.mjs — do not edit.\nimport { createArt } from '../createArt';\n\n${body}\n`,
+    `// GENERATED by tools/figma/build-assets.mjs — do not edit.\nimport { createArt } from '../createArt';\n\n${body}\n${registry}`,
   );
   console.log(`assets: ${file} — ${arts.map((a) => a.name).join(', ')}`);
 }

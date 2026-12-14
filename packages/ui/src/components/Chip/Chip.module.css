@@ -1,0 +1,273 @@
+/*
+ * Chip — Figma: Chips / Chip, Chip_special
+ * The selected state fills the "slots" (--_fill, --_text and their -hover
+ * twins); the root paints from --_bg, --_layer and --_fx, which the states
+ * repoint. Every value is a token.
+ *
+ * The root is the toggle <button> itself, or, when the chip can be removed, a
+ * <span> holding the toggle and the remove button as siblings.
+ */
+.root {
+  --_fill: var(--az-surface-special-secondary-alpha-base);
+  --_fill-hover: var(--_fill);
+  --_overlay-hover: var(--az-surface-hover-overlay-inverse);
+  --_text: var(--az-text-high-em);
+  --_text-secondary: var(--az-text-low-em);
+  --_focus: var(--az-effect-focus-gray);
+  --_padding-start: var(--_padding-inline);
+
+  --_bg: var(--_fill);
+  --_layer: transparent;
+  --_fx: none;
+  --_backdrop: none;
+  --az-icon-size: var(--_icon);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--_height);
+  margin: 0;
+  padding-block: var(--az-space-xs);
+  padding-inline: var(--_padding-start) var(--_padding-inline);
+  gap: var(--_gap);
+  border: 0;
+  border-radius: var(--_radius);
+  background-color: var(--_bg);
+  background-image: linear-gradient(var(--_layer), var(--_layer));
+  box-shadow: var(--_fx);
+  backdrop-filter: var(--_backdrop);
+  color: var(--_text);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+/* ── Parts ─────────────────────────────────────────────────────────── */
+/* The toggle of a removable chip: bare, laid out like the root it sits in. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: var(--_gap);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+/*
+ * Stretched over the whole chip, so the surface toggles and the focus ring
+ * follows the chip's outline. The remove button comes later in the tree and is
+ * positioned, so it stays on top.
+ */
+.toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--_radius);
+  transition: box-shadow 150ms ease;
+}
+.remove {
+  composes: focusRing from '../../styles/shared.module.css';
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--az-radius-component-xs);
+  background: none;
+  color: inherit;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The icon is smaller than a comfortable target: a 24px hit area centred on it. */
+.remove::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--_icon) - var(--az-space-7xl)) / 2);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.left,
+.right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--_slot-gap);
+}
+.right {
+  gap: var(--az-space-sm);
+}
+.image {
+  width: var(--_image);
+  height: var(--_image);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+  object-fit: cover;
+}
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--_avatar);
+  height: var(--_avatar);
+  border-radius: var(--az-radius-round);
+}
+/* The chip owns the size of whatever fills the slot (an Avatar, an <img>). */
+.root .avatar > * {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: var(--az-space-xs);
+  gap: var(--az-space-xs);
+}
+.primaryText,
+.secondaryText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.secondaryText {
+  color: var(--_text-secondary);
+  font: var(--_font-secondary);
+  letter-spacing: var(--_tracking);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_height: var(--az-space-7xl);
+  --_padding-inline: var(--az-space-sm);
+  --_gap: var(--az-space-zero);
+  --_radius: var(--az-radius-component-xs);
+  --_icon: var(--az-space-2xl);
+  --_image: var(--az-space-xl);
+  --_avatar: var(--az-space-5xl);
+  --_avatar-inset: var(--az-space-xxs);
+  --_slot-gap: var(--az-space-xs);
+  --_font: var(--az-type-caption-1-medium);
+  --_font-secondary: var(--az-type-caption-1-normal);
+  --_tracking: var(--az-type-caption-1-medium-tracking);
+}
+.sm {
+  --_height: var(--az-space-10xl);
+  --_padding-inline: var(--az-space-md);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-sm);
+  --_icon: var(--az-space-3xl);
+  --_image: var(--az-space-3xl);
+  --_avatar: var(--az-space-7xl);
+  --_avatar-inset: var(--az-space-xs);
+  --_slot-gap: var(--az-space-sm);
+  --_font: var(--az-type-caption-2-medium);
+  --_font-secondary: var(--az-type-caption-2-normal);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+}
+.md {
+  --_height: var(--az-space-12xl);
+  --_padding-inline: var(--az-space-lg);
+  --_gap: var(--az-space-xxs);
+  --_radius: var(--az-radius-component-md);
+  --_icon: var(--az-space-4xl);
+  --_image: var(--az-space-5xl);
+  --_avatar: var(--az-space-10xl);
+  --_avatar-inset: var(--az-space-xs);
+  --_slot-gap: var(--az-space-sm);
+  --_font: var(--az-type-body-1-medium);
+  --_font-secondary: var(--az-type-body-1-normal);
+  --_tracking: var(--az-type-body-1-medium-tracking);
+}
+/* Figma "Chip_special": a pill hugging the avatar. After the sizes, which it adjusts. */
+.withAvatar {
+  --_radius: var(--az-radius-round);
+  --_padding-start: var(--_avatar-inset);
+}
+
+/* ── Selected (Figma "Type") ───────────────────────────────────────── */
+.root[data-selected] {
+  --_fill: var(--az-surface-primary-base-em-alpha);
+  /* Hover puts the same tint over an opaque surface. */
+  --_fill-hover: var(--az-surface-s1);
+  --_overlay-hover: var(--az-surface-primary-base-em-alpha);
+  --_text: var(--az-text-primary-high-em);
+  --_text-secondary: var(--az-text-primary-med-em);
+  --_focus: var(--az-effect-focus-primary);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+@media (hover: hover) {
+  .root:hover:not([data-disabled]) {
+    --_bg: var(--_fill-hover);
+    --_layer: var(--_overlay-hover);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover (docs/01-inventory.md §6.2). */
+.root:active:not([data-disabled]) {
+  --_bg: var(--_fill-hover);
+  --_layer: var(--_overlay-hover);
+}
+.root:focus-visible {
+  --_fx: var(--_focus);
+  outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
+  outline-offset: var(--az-space-xxs);
+}
+.toggle:focus-visible {
+  outline: none; /* the ring is drawn around the whole chip, below */
+}
+.toggle:focus-visible::after {
+  box-shadow: var(--_focus);
+  outline: var(--az-space-xxs) solid transparent;
+  outline-offset: var(--az-space-xxs);
+}
+/* Figma "drag": the hover fill, lifted. Behaviour is up to the consumer (§6.12). */
+.root[data-dragging]:not([data-disabled]) {
+  --_bg: var(--_fill-hover);
+  --_layer: var(--_overlay-hover);
+  --_fx: var(--az-effect-component-effect-primary-drag);
+  --_backdrop: var(--az-effect-component-effect-primary-drag-backdrop);
+}
+/* Dragged with the keyboard: the ring stays, on top of the lift. */
+.root[data-dragging]:focus-visible:not([data-disabled]) {
+  --_fx: var(--_focus), var(--az-effect-component-effect-primary-drag);
+}
+.root[data-disabled] {
+  --_fill: var(--az-surface-disabled-base-em);
+  --_text: var(--az-text-base-em);
+  --_text-secondary: var(--az-text-base-em);
+  cursor: not-allowed;
+}
+.root[data-disabled] .avatar {
+  opacity: 0.16; /* raw: Figma dims the avatar of a disabled chip to 16%, there is no opacity token */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .toggle::after {
+    transition: none;
+  }
+}

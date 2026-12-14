@@ -1,0 +1,50 @@
+/*
+ * Status — Figma: Miscellaneous / Status
+ * Private custom properties (--_*) are the variant "slots"; every value is a token.
+ */
+.root {
+  --_fill: var(--az-surface-success-med-em);
+  --_ring: 0 0 0 0 transparent;
+
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  /*
+   * Figma draws the dot at 4px and resizes the instance where it is used (8px on
+   * Avatar). A parent sets --az-status-size on itself or on a wrapper to do the same.
+   */
+  inline-size: var(--az-status-size, var(--az-space-xs));
+  block-size: var(--az-status-size, var(--az-space-xs));
+  border-radius: var(--az-radius-round);
+  background-color: var(--_fill);
+  /* The ring is listed first: it is the "outside" stroke, painted over the drop shadow. */
+  box-shadow: var(--_ring), var(--az-effect-component-effect-primary-default);
+  backdrop-filter: var(--az-effect-component-effect-primary-default-backdrop);
+  vertical-align: middle;
+}
+
+/* ── Variants (Figma "Type") ───────────────────────────────────────── */
+.success {
+  --_fill: var(--az-surface-success-med-em);
+}
+.warning {
+  --_fill: var(--az-surface-warning-med-em);
+}
+.danger {
+  --_fill: var(--az-surface-danger-med-em);
+}
+.disabled {
+  --_fill: var(--az-surface-disabled-high-em);
+}
+
+/* ── Outline (Figma "Outline=True": 2px stroke, outside) ───────────── */
+.outline {
+  --_ring: 0 0 0 var(--az-space-xxs) var(--az-outline-inverse-black);
+}
+
+/* The colour is the whole message: keep it when the system forces a palette. */
+@media (forced-colors: active) {
+  .root {
+    forced-color-adjust: none;
+  }
+}

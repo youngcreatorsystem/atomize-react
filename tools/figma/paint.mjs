@@ -34,7 +34,7 @@ export function createPainter(root) {
 
   /** Gradient stops as [offset, colour]. */
   const stopsOf = (paint) =>
-    (paint.stopsVar ?? paint.stops).map((stop) => [
+    (paint.stopsVar?.length ? paint.stopsVar : paint.stops).map((stop) => [
       round2(stop.position),
       colorOf(stop.color, stop.colorVar),
     ]);

@@ -1,0 +1,105 @@
+/*
+ * FeatureIcon — Figma: Feature Icons / Feature_icon
+ * Private custom properties (--_*) are the variant "slots"; every value is a token.
+ * Figma draws no states: the component is not interactive.
+ */
+.root {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_fill: transparent;
+  --_text: var(--az-text-med-em);
+  --_shadow: none;
+  --_backdrop: none;
+  --az-icon-size: var(--_icon);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  box-shadow: var(--_shadow);
+  backdrop-filter: var(--_backdrop);
+  color: var(--_text);
+  vertical-align: middle;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_size: var(--az-space-10xl);
+  --_radius: var(--az-radius-component-xs);
+  --_icon: var(--az-space-5xl);
+}
+.sm {
+  --_size: var(--az-space-12xl);
+  --_radius: var(--az-radius-component-sm);
+  --_icon: var(--az-space-6xl);
+}
+.md {
+  --_size: var(--az-space-14xl);
+  --_radius: var(--az-radius-component-md);
+  --_icon: var(--az-space-9xl);
+}
+.lg {
+  --_size: var(--az-space-16xl);
+  --_radius: var(--az-radius-component-lg);
+  --_icon: var(--az-space-10xl);
+}
+.xl {
+  --_size: var(--az-space-18xl);
+  --_radius: var(--az-radius-component-xl);
+  --_icon: var(--az-space-11xl);
+}
+
+/* ── Variants (Figma "Type") ───────────────────────────────────────── */
+.primary {
+  --_fill: var(--az-surface-primary-med-em);
+  --_text: var(--az-text-primary-on-primary);
+  --_outline: var(--az-fill-outline-primary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-primary-default);
+  --_backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+}
+.primaryLight {
+  --_fill: var(--az-surface-primary-base-em-alpha);
+  --_text: var(--az-text-primary-high-em);
+}
+.primaryFlat {
+  --_fill: var(--az-surface-special-light-s0-dark-s1);
+  --_text: var(--az-text-primary-med-em);
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-secondary-default);
+  --_backdrop: var(--az-effect-component-effect-secondary-default-backdrop);
+}
+.secondary {
+  --_fill: var(--az-surface-special-secondary-alpha-base);
+  --_text: var(--az-text-high-em);
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-secondary-default);
+  --_backdrop: var(--az-effect-component-effect-secondary-default-backdrop);
+}
+.tertiary {
+  --_fill: var(--az-surface-special-light-s0-dark-s1);
+  --_text: var(--az-text-med-em);
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-secondary-default);
+  --_backdrop: var(--az-effect-component-effect-secondary-default-backdrop);
+}
+.quaternary {
+  --_fill: var(--az-transparent-inverse);
+  --_text: var(--az-text-med-em);
+}
+.neutral {
+  --_fill: var(--az-surface-inverse-white);
+  --_text: var(--az-text-text-on-neutral);
+  --_outline: var(--az-fill-outline-primary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-primary-default);
+  --_backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+}

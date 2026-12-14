@@ -1,0 +1,70 @@
+/*
+ * Divider — Figma: Miscellaneous / Divider_horizontal, Divider_vertical
+ * A 1px line inside a box 8px across. Private custom properties (--_*) are the
+ * variant "slots"; every value is a token.
+ */
+.root {
+  --_line: var(--az-outline-base-em);
+  --_align: center;
+  --_cap: 0;
+
+  display: flex;
+  flex: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Undo what browsers give an <hr>. */
+  overflow: visible;
+  color: inherit;
+}
+/* The line is a border, so it survives forced-colors mode. */
+.root::before {
+  content: '';
+  box-sizing: border-box;
+  border-radius: var(--_cap);
+}
+
+/* ── Orientation ───────────────────────────────────────────────────── */
+.horizontal {
+  align-items: var(--_align);
+  inline-size: 100%;
+  block-size: var(--az-space-md); /* Figma hard-codes 8px, the value of Space/md */
+}
+.horizontal::before {
+  flex: 1 1 auto;
+  border-block-start: 1px solid var(--_line);
+}
+.vertical {
+  justify-content: var(--_align);
+  /* Figma sets the length per instance: by default it follows the row it is in. */
+  align-self: stretch;
+  inline-size: var(--az-space-md); /* Figma hard-codes 8px, the value of Space/md */
+}
+.vertical::before {
+  flex: none;
+  border-inline-start: 1px solid var(--_line);
+}
+
+/* ── Align: top, center, bottom (horizontal) · left, center, right (vertical) ── */
+.top,
+.left {
+  --_align: flex-start;
+}
+.center {
+  --_align: center;
+}
+.bottom,
+.right {
+  --_align: flex-end;
+}
+
+/* ── Ends ──────────────────────────────────────────────────────────── */
+/* Figma: square stroke caps. */
+.pointed {
+  --_cap: 0;
+}
+/* Figma: round stroke caps, half the line's thickness. */
+.rounded {
+  --_cap: var(--az-radius-round);
+}

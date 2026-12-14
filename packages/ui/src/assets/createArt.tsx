@@ -14,13 +14,21 @@ export interface ArtProps extends Omit<SVGAttributes<SVGSVGElement>, 'children'>
 
 export type ArtComponent = ForwardRefExoticComponent<ArtProps & RefAttributes<SVGSVGElement>>;
 
-/** d = path, r = evenodd, o = opacity, f = fill colour, g = gradient index. */
+/** d = path, r = evenodd, o = opacity, f = fill colour, g = gradient index, i = image index. */
 export interface ArtShape {
   d: string;
   r?: 1;
   o?: number;
   f?: string;
   g?: number;
+  i?: number;
+}
+
+/** Raster fill: h = data URI, b = x, y, width, height in artwork units, st = stretch instead of cover. */
+export interface ArtImage {
+  h: string;
+  b: readonly number[];
+  st?: 1;
 }
 
 /** A Figma shadow: t = drop or inner, x/y = offset, b = blur, s = spread, c = colour. */
@@ -125,6 +133,7 @@ export function createArt(
   box: readonly [number, number],
   layers: readonly ArtLayer[],
   gradients: readonly ArtGradient[] = [],
+  images: readonly ArtImage[] = [],
 ): ArtComponent {
   const Art = forwardRef<SVGSVGElement, ArtProps>(function Art({ label, style, ...rest }, ref) {
     // Ids must be unique per rendered copy, or two copies would share one definition.
@@ -165,18 +174,41 @@ export function createArt(
         </defs>
         {layers.map((layer, index) => (
           <g key={index} filter={layer.fx ? `url(#${id}f${index})` : undefined}>
-            {layer.s.map((shape, at) => (
-              <path
-                key={at}
-                d={shape.d}
-                fill={shape.g === undefined ? undefined : `url(#${id}g${shape.g})`}
-                fillRule={shape.r ? 'evenodd' : undefined}
-                clipRule={shape.r ? 'evenodd' : undefined}
-                opacity={shape.o}
-                // As a style, so token references (`var(--az-…)`) resolve in every browser.
-                style={shape.f ? { fill: shape.f } : undefined}
-              />
-            ))}
+            {layer.s.map((shape, at) => {
+              const image = shape.i === undefined ? undefined : images[shape.i];
+              if (image) {
+                const clip = `${id}c${index}-${at}`;
+                return (
+                  <Fragment key={at}>
+                    <clipPath id={clip}>
+                      <path d={shape.d} clipRule={shape.r ? 'evenodd' : undefined} />
+                    </clipPath>
+                    <image
+                      href={image.h}
+                      x={image.b[0]}
+                      y={image.b[1]}
+                      width={image.b[2]}
+                      height={image.b[3]}
+                      preserveAspectRatio={image.st ? 'none' : 'xMidYMid slice'}
+                      clipPath={`url(#${clip})`}
+                      opacity={shape.o}
+                    />
+                  </Fragment>
+                );
+              }
+              return (
+                <path
+                  key={at}
+                  d={shape.d}
+                  fill={shape.g === undefined ? undefined : `url(#${id}g${shape.g})`}
+                  fillRule={shape.r ? 'evenodd' : undefined}
+                  clipRule={shape.r ? 'evenodd' : undefined}
+                  opacity={shape.o}
+                  // As a style, so token references (`var(--az-…)`) resolve in every browser.
+                  style={shape.f ? { fill: shape.f } : undefined}
+                />
+              );
+            })}
           </g>
         ))}
       </svg>

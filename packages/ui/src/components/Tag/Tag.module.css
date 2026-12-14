@@ -1,0 +1,262 @@
+/*
+ * Tag — Figma: Tags / Tag, Tag_special
+ * Variant classes fill the "slots" (--_fill, --_text, --_shadow, --_backdrop
+ * and their -hover twins); the root paints from --_bg, --_layer, --_fg, --_fx
+ * and --_bf, which the states repoint. Every value is a token.
+ */
+.root {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_fill: transparent;
+  --_overlay-hover: var(--az-surface-hover-overlay-inverse);
+  --_text: var(--az-text-med-em);
+  --_text-hover: var(--_text);
+  --_text-secondary: var(--az-text-low-em);
+  --_shadow: none;
+  --_shadow-hover: var(--_shadow);
+  --_backdrop: none;
+  --_backdrop-hover: var(--_backdrop);
+  /* Reset here: custom properties inherit, and a parent may draw its own outline. */
+  --_outline: none;
+  --_outline-width: 0;
+  --_padding-start: var(--_padding-inline);
+
+  --_bg: var(--_fill);
+  --_layer: transparent;
+  --_fg: var(--_text);
+  --_fx: var(--_shadow);
+  --_bf: var(--_backdrop);
+  --az-icon-size: var(--_icon);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--_height);
+  padding-block: var(--az-space-xs);
+  padding-inline: var(--_padding-start) var(--_padding-inline);
+  gap: var(--az-space-xxs);
+  border-radius: var(--_radius);
+  background-color: var(--_bg);
+  background-image: linear-gradient(var(--_layer), var(--_layer));
+  box-shadow: var(--_fx);
+  backdrop-filter: var(--_bf);
+  color: var(--_fg);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.left,
+.right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--_slot-gap);
+}
+.right {
+  gap: var(--az-space-sm);
+}
+.image {
+  width: var(--_icon);
+  height: var(--_icon);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+  object-fit: cover;
+}
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--_avatar);
+  height: var(--_avatar);
+  border-radius: var(--az-radius-round);
+}
+/* The tag owns the size of whatever fills the slot (an Avatar, an <img>). */
+.root .avatar > * {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: var(--_text-padding);
+  gap: var(--az-space-xxs);
+}
+.primaryText,
+.secondaryText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.secondaryText {
+  color: var(--_text-secondary);
+  font: var(--_font-secondary);
+  letter-spacing: var(--_tracking);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_height: var(--az-space-5xl);
+  --_padding-inline: var(--az-space-xs);
+  --_radius: var(--az-radius-component-xs);
+  --_icon: var(--az-space-xl);
+  --_slot-gap: var(--az-space-xs);
+  --_text-padding: var(--az-space-xxs);
+  --_font: var(--az-type-caption-1-medium);
+  --_font-secondary: var(--az-type-caption-1-normal);
+  --_tracking: var(--az-type-caption-1-medium-tracking);
+}
+.sm {
+  --_height: var(--az-space-7xl);
+  --_padding-inline: var(--az-space-sm);
+  --_radius: var(--az-radius-component-sm);
+  --_icon: var(--az-space-2xl);
+  --_avatar: var(--az-space-5xl);
+  --_slot-gap: var(--az-space-sm);
+  --_text-padding: var(--az-space-xxs);
+  --_font: var(--az-type-caption-2-medium);
+  --_font-secondary: var(--az-type-caption-2-normal);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+}
+.md {
+  --_height: var(--az-space-9xl);
+  --_padding-inline: var(--az-space-sm);
+  --_radius: var(--az-radius-component-sm);
+  --_icon: var(--az-space-3xl);
+  --_avatar: var(--az-space-7xl);
+  --_slot-gap: var(--az-space-sm);
+  --_text-padding: var(--az-space-xs);
+  --_font: var(--az-type-caption-2-medium);
+  --_font-secondary: var(--az-type-caption-2-normal);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+}
+/* Figma "Tag_special": a pill hugging the avatar. After the sizes, which it adjusts. */
+.withAvatar {
+  --_radius: var(--az-radius-round);
+  --_padding-start: var(--az-space-xxs);
+  --_text-padding: var(--az-space-xxs);
+}
+
+/* ── Variants (Figma "Type") ───────────────────────────────────────── */
+.primary {
+  --_fill: var(--az-surface-primary-med-em);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-primary-on-primary);
+  --_text-secondary: var(--az-text-secondary-on-primary);
+  --_outline: var(--az-fill-outline-primary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-primary-default);
+  --_shadow-hover: var(--az-effect-component-effect-primary-hover);
+  --_backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+  --_backdrop-hover: var(--az-effect-component-effect-primary-hover-backdrop);
+}
+.primaryLight {
+  --_fill: var(--az-surface-primary-base-em-alpha);
+  --_text: var(--az-text-primary-high-em);
+  --_text-secondary: var(--az-text-primary-med-em);
+  --_shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_backdrop-hover: var(--az-effect-component-effect-secondary-hover-backdrop);
+}
+.secondary {
+  --_fill: var(--az-surface-special-secondary-alpha-base);
+  --_text: var(--az-text-high-em);
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-secondary-default);
+  --_shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_backdrop: var(--az-effect-component-effect-secondary-default-backdrop);
+  --_backdrop-hover: var(--az-effect-component-effect-secondary-hover-backdrop);
+}
+.tertiary {
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
+  --_text-hover: var(--az-text-high-em);
+  --_outline: var(--az-fill-outline-secondary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-secondary-default);
+  --_shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_backdrop: var(--az-effect-component-effect-secondary-default-backdrop);
+  --_backdrop-hover: var(--az-effect-component-effect-secondary-hover-backdrop);
+}
+.neutral {
+  --_fill: var(--az-surface-inverse-white);
+  --_overlay-hover: var(--az-surface-hover-overlay);
+  --_text: var(--az-text-inverse-black);
+  --_text-secondary: var(--az-inverse-black-alpha-72);
+  --_outline: var(--az-fill-outline-primary);
+  --_outline-width: 1px;
+  --_shadow: var(--az-effect-component-effect-primary-default);
+  --_shadow-hover: var(--az-effect-component-effect-primary-hover);
+  --_backdrop: var(--az-effect-component-effect-primary-default-backdrop);
+  --_backdrop-hover: var(--az-effect-component-effect-primary-hover-backdrop);
+}
+.info {
+  --_fill: var(--az-surface-info-base-em-alpha);
+  --_text: var(--az-text-info-high-em);
+  --_text-secondary: var(--az-text-info-med-em);
+  --_shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_backdrop-hover: var(--az-effect-component-effect-secondary-hover-backdrop);
+}
+.success {
+  --_fill: var(--az-surface-success-base-em-alpha);
+  --_text: var(--az-text-success-high-em);
+  --_text-secondary: var(--az-text-success-med-em);
+  --_shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_backdrop-hover: var(--az-effect-component-effect-secondary-hover-backdrop);
+}
+.warning {
+  --_fill: var(--az-surface-warning-base-em-alpha);
+  --_text: var(--az-text-warning-high-em);
+  --_text-secondary: var(--az-text-warning-med-em);
+  --_shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_backdrop-hover: var(--az-effect-component-effect-secondary-hover-backdrop);
+}
+.danger {
+  --_fill: var(--az-surface-danger-base-em-alpha);
+  --_text: var(--az-text-danger-high-em);
+  --_text-secondary: var(--az-text-danger-med-em);
+  --_shadow-hover: var(--az-effect-component-effect-secondary-hover);
+  --_backdrop-hover: var(--az-effect-component-effect-secondary-hover-backdrop);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+/*
+ * Figma draws default, hover and disabled only. The tag is a static label, so
+ * there is no pressed or focus state to style.
+ */
+@media (hover: hover) {
+  .root:hover:not([data-disabled]) {
+    --_layer: var(--_overlay-hover);
+    --_fg: var(--_text-hover);
+    --_fx: var(--_shadow-hover);
+    --_bf: var(--_backdrop-hover);
+  }
+}
+.root[data-disabled] {
+  --_fill: var(--az-surface-disabled-base-em);
+  --_text: var(--az-text-base-em);
+  --_text-secondary: var(--az-text-base-em);
+  --_outline: none;
+  --_shadow: none;
+  --_backdrop: none;
+}
+.root[data-disabled] .avatar {
+  opacity: 0.16; /* raw: Figma dims the avatar of a disabled tag to 16%, there is no opacity token */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

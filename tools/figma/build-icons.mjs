@@ -85,7 +85,7 @@ function paintShapes(shapes) {
     if (paint.type === 'SOLID') return { ...base(s), f: colorOf(paint.color, paint.colorVar) };
     if (paint.type !== 'GRADIENT_LINEAR')
       throw new Error(`${s.node.name}: unsupported icon paint ${paint.type}`);
-    const stops = (paint.stopsVar ?? paint.stops).map((stop) => [
+    const stops = (paint.stopsVar?.length ? paint.stopsVar : paint.stops).map((stop) => [
       round2(stop.position),
       colorOf(stop.color, stop.colorVar),
     ]);

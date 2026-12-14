@@ -15,7 +15,10 @@ export function toJsx(file: AnyStoryFile, args: Record<string, ArgValue>): strin
   for (const [key, control] of Object.entries(file.controls ?? {})) {
     const value = args[key];
     if (value === undefined || value === '' || value === false) continue;
-    if (key === 'children') {
+    if (key === 'children' && control.type === 'icon') {
+      imports.add(iconComponentName(String(value)));
+      children = `<${iconComponentName(String(value))} />`;
+    } else if (key === 'children') {
       children = String(value);
     } else if (control.type === 'icon') {
       imports.add(iconComponentName(String(value)));

@@ -55,7 +55,11 @@ mkdirSync(outDir, { recursive: true });
 
 // Binary blobs (vector networks, commands) are kept out of the main JSON.
 const replacer = (_key, value) => {
-  if (value instanceof Uint8Array) return { __bytes: value.length };
+  // Short byte strings are hashes (e.g. of an image fill): keep them, as hex.
+  if (value instanceof Uint8Array)
+    return value.length <= 32
+      ? { __bytes: value.length, hex: Buffer.from(value).toString('hex') }
+      : { __bytes: value.length };
   if (typeof value === 'bigint') return value.toString();
   return value;
 };

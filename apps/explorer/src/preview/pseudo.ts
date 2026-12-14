@@ -9,12 +9,29 @@
 const PSEUDO = /:(hover|focus-visible|active)(?![\w-])/g;
 const SHEET_ID = 'az-explorer-pseudo';
 
+/** Splits a selector list on its top-level commas, leaving `:not(a, b)` and `:is(a, b)` whole. */
+function splitSelectors(list: string) {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < list.length; i++) {
+    const char = list[i];
+    if (char === '(' || char === '[') depth++;
+    else if (char === ')' || char === ']') depth--;
+    else if (char === ',' && depth === 0) {
+      parts.push(list.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(list.slice(start));
+  return parts;
+}
+
 function collect(rules: CSSRuleList, out: string[]) {
   for (const rule of rules) {
     if (rule instanceof CSSStyleRule) {
       if (!rule.selectorText.match(PSEUDO)) continue;
-      const selector = rule.selectorText
-        .split(',')
+      const selector = splitSelectors(rule.selectorText)
         .filter((part) => part.match(PSEUDO))
         .map((part) => part.replace(PSEUDO, (_, state: string) => `:is([data-pseudo="${state}"] *)`))
         .join(',');

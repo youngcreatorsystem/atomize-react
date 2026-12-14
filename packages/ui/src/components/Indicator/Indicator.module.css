@@ -1,0 +1,67 @@
+/*
+ * Indicator — Figma: Miscellaneous / Indicator
+ * Private custom properties (--_*) are the state "slots"; every value is a token.
+ */
+.root {
+  --_width: var(--az-space-md);
+  --_shape-width: var(--az-space-md);
+  --_shape-height: var(--az-space-md);
+  --_shape-radius: var(--az-radius-round);
+  --_shape-fill: var(--az-inverse-white-alpha-12);
+  --_ring-width: 0;
+  --_ring: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--_width);
+  block-size: var(--az-space-3xl);
+  border-radius: var(--az-radius-round);
+  vertical-align: middle;
+}
+.shape {
+  box-sizing: border-box;
+  inline-size: var(--_shape-width);
+  block-size: var(--_shape-height);
+  border: var(--_ring-width) solid var(--_ring);
+  border-radius: var(--_shape-radius);
+  background-color: var(--_shape-fill);
+}
+
+/* ── States (Figma "State") ────────────────────────────────────────── */
+/* An 8px dot. */
+.inactive {
+  --_width: var(--az-space-md);
+  --_shape-width: var(--az-space-md);
+  --_shape-height: var(--az-space-md);
+  --_shape-radius: var(--az-radius-round);
+  --_shape-fill: var(--az-inverse-white-alpha-12);
+}
+/* A 32×16 pill drawn as a band around a 22×6 opening. */
+.active {
+  --_width: var(--az-space-10xl);
+  --_shape-width: 100%;
+  --_shape-height: 100%;
+  --_shape-radius: var(--az-radius-round);
+  --_shape-fill: transparent;
+  --_ring-width: 5px; /* raw: the band of the Figma vector is 5px thick, no token */
+  --_ring: var(--az-inverse-white-alpha-12);
+}
+/* A solid 22×8 pill centred in a 24px box. */
+.active2 {
+  --_width: var(--az-space-7xl);
+  --_shape-width: var(--az-space-6xl); /* Figma hard-codes 22px, the value of Space/6xl */
+  --_shape-height: var(--az-space-md);
+  --_shape-radius: var(--az-radius-component-sm);
+  --_shape-fill: var(--az-inverse-white-alpha-88);
+}
+
+/* Translucent fills vanish when the system forces a palette: use its text colour. */
+@media (forced-colors: active) {
+  .inactive,
+  .active2 {
+    --_shape-fill: CanvasText;
+  }
+}

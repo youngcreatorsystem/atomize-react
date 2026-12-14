@@ -1,0 +1,79 @@
+/*
+ * Scroller — Figma: Miscellaneous / Scroller
+ * Figma draws the scrollbar (a track with no paint and a thumb); the scroll
+ * container around it is Radix ScrollArea, which positions the scrollbars over
+ * the content and sizes the thumb.
+ */
+.root {
+  /* A column, so the viewport fills a fixed height and shrinks under a max-height. */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+}
+
+.viewport {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  border-radius: inherit;
+  /* Keeps the z-index of the content from climbing over the scrollbars. */
+  isolation: isolate;
+}
+
+/* ── Scrollbar (Figma root: 8px thick, 4px padding at the ends, 2px at the sides) ── */
+.scrollbar {
+  --_thickness: var(--az-space-xs);
+
+  display: flex;
+  box-sizing: border-box;
+  /* Dragging the thumb must not select text or pan the page. */
+  touch-action: none;
+  user-select: none;
+}
+.vertical {
+  justify-content: center;
+  padding: var(--az-space-xs) var(--az-space-xxs);
+}
+.horizontal {
+  align-items: center;
+  padding: var(--az-space-xxs) var(--az-space-xs);
+}
+
+/*
+ * Figma "scroll". Its length along the track comes from Radix, in proportion to
+ * the visible part of the content; the minimums give it the 4px thickness.
+ */
+.thumb {
+  position: relative;
+  flex: none;
+  min-width: var(--_thickness);
+  min-height: var(--_thickness);
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-inverse-white-alpha-6);
+  backdrop-filter: var(--az-effect-blur-24-backdrop);
+}
+/* The thumb is 4px thick: a transparent 24px band across it is the pointer target. */
+.thumb::after {
+  content: '';
+  position: absolute;
+}
+.vertical .thumb::after {
+  inset-block: 0;
+  inset-inline: calc((var(--_thickness) - var(--az-space-7xl)) / 2);
+}
+.horizontal .thumb::after {
+  inset-block: calc((var(--_thickness) - var(--az-space-7xl)) / 2);
+  inset-inline: 0;
+}
+
+/* Fills are dropped in forced-colors mode: give the thumb a system colour so it stays visible. */
+@media (forced-colors: active) {
+  .thumb {
+    background-color: CanvasText;
+  }
+}

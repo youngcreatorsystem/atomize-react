@@ -53,12 +53,20 @@ const visiblePaints = (list) => (list ?? []).filter((p) => p.visible !== false &
  * Collects the painted geometry of a node subtree as flat SVG-ready shapes,
  * in paint order, with transforms baked into the path data.
  * `paintOf(paint, node)` decides how a Figma paint is serialised.
+ * `rootTransform` moves the artwork (e.g. to crop padding); `skipRoot` leaves out the root's own paints.
  */
-export function collectShapes(doc, blobs, rootNode, paintOf) {
+export function collectShapes(
+  doc,
+  blobs,
+  rootNode,
+  paintOf,
+  { rootTransform = IDENTITY, skipRoot = false } = {},
+) {
   const shapes = [];
   const visit = (node, transform, opacity, isRoot) => {
-    if (node.visible === false) return;
-    const t = isRoot ? IDENTITY : multiply(transform, node.transform ?? IDENTITY);
+    // A mask layer only shapes what its siblings show; it is never painted itself.
+    if (node.visible === false || node.mask) return;
+    const t = isRoot ? rootTransform : multiply(transform, node.transform ?? IDENTITY);
     const alpha = opacity * (isRoot ? 1 : (node.opacity ?? 1));
     const fills = visiblePaints(node.fillPaints);
     const strokes = visiblePaints(node.strokePaints);
@@ -81,8 +89,10 @@ export function collectShapes(doc, blobs, rootNode, paintOf) {
       }
     };
     // Frames/symbols only paint their own box when they carry a fill; vectors always do.
-    if (fills.length) push(node.fillGeometry, fills);
-    if (strokes.length && (node.strokeWeight ?? 0) > 0) push(node.strokeGeometry, strokes);
+    if (!(isRoot && skipRoot)) {
+      if (fills.length) push(node.fillGeometry, fills);
+      if (strokes.length && (node.strokeWeight ?? 0) > 0) push(node.strokeGeometry, strokes);
+    }
     if (node.type === 'INSTANCE') {
       const master = doc.byId.get(gid(node.symbolData?.symbolID));
       if (master) for (const k of doc.kids(master)) visit(k, t, alpha, false);

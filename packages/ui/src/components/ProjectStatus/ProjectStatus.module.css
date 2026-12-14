@@ -1,0 +1,86 @@
+/*
+ * ProjectStatus — Figma: Project Thumbnail / Project_status
+ * One size. The status class only picks the paint of the indicator.
+ */
+.root {
+  --_indicator: var(--az-surface-warning-med-em);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--az-space-4xl) var(--az-space-7xl);
+  gap: var(--az-space-3xl);
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-surface-special-light-s0-dark-s4);
+  box-shadow: var(--az-effect-special-sm);
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-2-medium);
+  letter-spacing: var(--az-type-heading-2-medium-tracking);
+}
+
+/*
+ * Figma strokes the pill inside, 1px on three sides and 3px at the bottom. An
+ * overlay keeps the stroke out of the layout (72px tall, as drawn) and above
+ * the fill and the inner shadow, like Figma paints it.
+ */
+.root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--az-outline-med-em);
+  border-block-end-width: 3px; /* raw: Figma draws the bottom stroke at 3px, a weight with no token */
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ── Parts ─────────────────────────────────────────────────────────── */
+/*
+ * Figma "Status" inside "wrap": a 36×24 pill with a 2px inside stroke, a white
+ * inner highlight (0 8 8 0) and the Elevation/e3 shadow of its wrapper.
+ */
+.indicator {
+  flex-shrink: 0;
+  width: var(--az-space-11xl);
+  height: var(--az-space-7xl);
+  border-radius: var(--az-radius-round);
+  background: var(--_indicator);
+  box-shadow:
+    inset 0 0 0 var(--az-space-xxs) var(--az-outline-med-em),
+    inset 0 var(--az-space-md) var(--az-space-md) 0 var(--az-color-white-40),
+    var(--az-effect-elevation-e3);
+}
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Statuses (Figma "status") ─────────────────────────────────────── */
+.inProgress {
+  --_indicator: var(--az-surface-warning-med-em);
+}
+.completed {
+  --_indicator: var(--az-surface-success-med-em);
+}
+.deprecated {
+  --_indicator: var(--az-surface-danger-med-em);
+}
+/*
+ * Figma's linear gradient, stops at 20/40/60/80/100% of a 34px ramp tilted 19°
+ * across the 36×24 indicator. CSS measures the ramp corner to corner (41.9px at
+ * 109deg), so the same stops land at these percentages.
+ */
+.experimental {
+  --_indicator: linear-gradient(
+    109deg,
+    var(--az-surface-primary-high-em) 25.7%,
+    var(--az-surface-info-med-em) 41.9%,
+    var(--az-surface-success-med-em) 58.1%,
+    var(--az-surface-warning-med-em) 74.3%,
+    var(--az-surface-primary-med-em) 90.6%
+  );
+}

@@ -17,7 +17,7 @@ const src = join(root, 'packages/ui/src');
 const tokensCss = readFileSync(join(src, 'tokens/generated/tokens.css'), 'utf8');
 const known = new Set(tokensCss.match(/--az-[a-z0-9-]+(?=\s*:)/g));
 // Set by components at runtime rather than by the token sheet.
-for (const runtime of ['--az-icon-size']) known.add(runtime);
+for (const runtime of ['--az-icon-size', '--az-mark-size', '--az-status-size']) known.add(runtime);
 
 const files = [];
 (function walk(dir) {

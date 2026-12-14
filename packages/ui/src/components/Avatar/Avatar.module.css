@@ -1,0 +1,152 @@
+/*
+ * Avatar — Figma: Avatars / avatar
+ * The size classes set the private custom properties (--_*); every value is a token.
+ * The fill belongs to the fallback, not to the root: Type "image" has no fill
+ * of its own, so nothing may show around or through a loaded picture.
+ */
+.root {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border-radius: var(--az-radius-round);
+  backdrop-filter: var(--az-effect-blur-24-backdrop);
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ── Type "image" ──────────────────────────────────────────────────── */
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+/* ── Fallback: Type "text" and Type "icon" ─────────────────────────── */
+.fallback {
+  --az-icon-size: var(--_glyph);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--az-text-primary-on-primary);
+}
+.typeText {
+  padding-inline: var(--az-space-xxs);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-primary-med-em),
+    var(--az-surface-primary-low-em-alpha)
+  );
+  box-shadow: inset 0 0 0 1px var(--az-outline-base-em);
+}
+.typeIcon {
+  background-color: var(--az-surface-primary-med-em);
+}
+.text {
+  min-inline-size: 0;
+  overflow: hidden;
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ── Corner slots ──────────────────────────────────────────────────── */
+/* Figma "Icon": overlaps the top end corner and is not clipped by the circle. */
+.icon {
+  --az-icon-size: var(--_icon);
+
+  position: absolute;
+  inset-block-start: var(--_icon-block);
+  inset-inline-end: var(--_icon-inline);
+  display: inline-flex;
+  filter: drop-shadow(0 3px 3px var(--az-elevation-shadow)) drop-shadow(0 1px 1px var(--az-elevation-shadow)); /* raw: Elevation/e2 cast by the glyph; `filter` cannot take the box-shadow token and has no spread */
+}
+/* Figma "Status": the box of the dot, which the content fills or is centred in. */
+.status {
+  position: absolute;
+  inset-block-end: var(--_status-inset);
+  inset-inline-end: var(--_status-inset);
+  display: grid;
+  place-items: center;
+  inline-size: var(--_status);
+  block-size: var(--_status);
+  /* The Status component reads this to fill the box Figma gives it at each avatar size. */
+  --az-status-size: var(--_status);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+/* Figma draws no corner icon at xxs. */
+.xxs {
+  --_size: var(--az-space-5xl);
+  --_glyph: var(--az-space-2xl);
+  --_font: var(--az-type-caption-1-medium);
+  --_tracking: var(--az-type-caption-1-medium-tracking);
+  --_status: var(--az-space-xs);
+  --_status-inset: var(--az-space-xxs);
+}
+.xs {
+  --_size: var(--az-space-7xl);
+  --_glyph: var(--az-space-2xl);
+  --_font: var(--az-type-caption-1-medium);
+  --_tracking: var(--az-type-caption-1-medium-tracking);
+  --_icon: var(--az-space-xl);
+  --_icon-block: calc(var(--az-space-xxs) * -1);
+  --_icon-inline: -0.1875rem; /* raw: 3px past the edge in Figma, no token */
+  --_status: var(--az-space-xs);
+  --_status-inset: var(--az-space-xxs);
+}
+.sm {
+  --_size: var(--az-space-10xl);
+  --_glyph: var(--az-space-4xl);
+  --_font: var(--az-type-caption-2-medium);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+  --_icon: var(--az-space-3xl);
+  --_icon-block: calc(var(--az-space-xxs) * -1);
+  --_icon-inline: -0.1875rem; /* raw: 3px past the edge in Figma, no token */
+  --_status: var(--az-space-sm);
+  --_status-inset: var(--az-space-xxs);
+}
+.md {
+  --_size: var(--az-space-12xl);
+  --_glyph: var(--az-space-5xl);
+  --_font: var(--az-type-para-medium);
+  --_tracking: var(--az-type-para-medium-tracking);
+  --_icon: var(--az-space-5xl);
+  --_icon-block: calc(var(--az-space-xxs) * -1);
+  --_icon-inline: -0.3125rem; /* raw: 5px past the edge in Figma, no token */
+  --_status: var(--az-space-md);
+  --_status-inset: var(--az-space-xxs);
+}
+.lg {
+  --_size: var(--az-space-14xl);
+  --_glyph: var(--az-space-7xl);
+  --_font: var(--az-type-body-2-medium);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+  --_icon: var(--az-space-7xl);
+  --_icon-block: calc(var(--az-space-xs) * -1);
+  --_icon-inline: -0.3125rem; /* raw: 5px past the edge in Figma, no token */
+  --_status: var(--az-space-md);
+  --_status-inset: 0.1875rem; /* raw: 3px from the edge in Figma, no token */
+}
+.xl {
+  --_size: var(--az-space-16xl);
+  --_glyph: var(--az-space-9xl);
+  --_font: var(--az-type-title-2-medium);
+  --_tracking: var(--az-type-title-2-medium-tracking);
+  --_icon: var(--az-space-9xl);
+  --_icon-block: calc(var(--az-space-xs) * -1);
+  --_icon-inline: -0.4375rem; /* raw: 7px past the edge in Figma, no token */
+  --_status: var(--az-space-md);
+  --_status-inset: var(--az-space-xs);
+}

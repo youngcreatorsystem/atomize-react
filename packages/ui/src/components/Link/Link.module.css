@@ -1,0 +1,168 @@
+/*
+ * Link — Figma: Links / Link
+ * Private custom properties (--_*) are the variant "slots"; every value is a token.
+ */
+.root {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  --_text: var(--az-text-primary-med-em);
+  --_text-hover: var(--az-text-primary-high-em);
+  --_underline: var(--az-outline-primary-med-em);
+  --_underline-hover: var(--az-outline-primary-med-em);
+  --_focus: var(--az-effect-focus-primary);
+  --az-icon-size: var(--_icon);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: var(--_gap);
+  /* Figma draws no focus state: the radius only rounds the focus ring. */
+  border-radius: var(--az-radius-component-xs);
+  color: var(--_text);
+  font: var(--_font);
+  letter-spacing: var(--_tracking);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/*
+ * Zero-width strut. The baseline of an inline-flex box comes from its first
+ * item: without the strut a link that starts with an icon would sit on the
+ * icon's bottom edge instead of on the text baseline of the surrounding copy.
+ * The empty alternative text keeps it out of the accessible name.
+ */
+.root::before {
+  content: '\200b' / '';
+  margin-inline-end: calc(-1 * var(--_gap));
+}
+
+/* Links are 16 to 24px tall: the hit area grows to 24px without moving the layout. */
+.root::after {
+  content: '';
+  position: absolute;
+  inset-block: min(0px, calc((100% - var(--az-space-7xl)) / 2));
+  inset-inline: min(0px, calc((100% - var(--az-space-7xl)) / 2));
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.left,
+.right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.left {
+  padding-inline-end: var(--az-space-xxs);
+  gap: var(--_left-gap);
+}
+.right {
+  padding-inline-start: var(--az-space-xxs);
+  gap: var(--az-space-sm);
+}
+.text {
+  position: relative;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Figma: a bottom stroke inside the text frame, so the line box keeps its height. */
+.text::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-block-end: 1.5px solid var(--_underline); /* raw: Figma hard-codes a 1.5px stroke, no token */
+  transition: border-color 150ms ease;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+.xs {
+  --_gap: 0px; /* Figma sets no gap at this size; a length, so the strut's calc() stays valid */
+  --_icon: var(--az-space-2xl);
+  --_left-gap: var(--az-space-xs);
+  --_font: var(--az-type-caption-1-medium);
+  --_tracking: var(--az-type-caption-1-medium-tracking);
+}
+.sm {
+  --_gap: var(--az-space-xxs);
+  --_icon: var(--az-space-3xl);
+  --_left-gap: var(--az-space-sm);
+  --_font: var(--az-type-caption-2-medium);
+  --_tracking: var(--az-type-caption-2-medium-tracking);
+}
+.md {
+  --_gap: var(--az-space-xxs);
+  --_icon: var(--az-space-3xl);
+  --_left-gap: var(--az-space-sm);
+  --_font: var(--az-type-para-medium);
+  --_tracking: var(--az-type-para-medium-tracking);
+}
+.lg {
+  --_gap: var(--az-space-xxs);
+  --_icon: var(--az-space-4xl);
+  --_left-gap: var(--az-space-md);
+  --_font: var(--az-type-body-2-medium);
+  --_tracking: var(--az-type-body-2-medium-tracking);
+}
+.xl {
+  --_gap: var(--az-space-xxs);
+  --_icon: var(--az-space-5xl);
+  --_left-gap: var(--az-space-md);
+  --_font: var(--az-type-title-2-medium);
+  --_tracking: var(--az-type-title-2-medium-tracking);
+}
+
+/* ── Variants (Figma "Type") ───────────────────────────────────────── */
+.primary {
+  --_text: var(--az-text-primary-med-em);
+  --_text-hover: var(--az-text-primary-high-em);
+  --_underline: var(--az-outline-primary-med-em);
+  --_underline-hover: var(--az-outline-primary-med-em);
+  --_focus: var(--az-effect-focus-primary);
+}
+.secondary {
+  --_text: var(--az-text-med-em);
+  --_text-hover: var(--az-text-high-em);
+  --_underline: var(--az-outline-high-em);
+  --_underline-hover: var(--az-outline-primary-med-em);
+  --_focus: var(--az-effect-focus-gray);
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+@media (hover: hover) {
+  .root:hover:not([aria-disabled='true']) {
+    --_text: var(--_text-hover);
+    --_underline: var(--_underline-hover);
+  }
+}
+/* Figma has no pressed state: pressing reuses hover (docs/01-inventory.md §6.2). */
+.root:active:not([aria-disabled='true']) {
+  --_text: var(--_text-hover);
+  --_underline: var(--_underline-hover);
+}
+/* :focus-visible comes from `focusRing`, coloured by --_focus. */
+.root[aria-disabled='true'] {
+  --_text: var(--az-text-base-em);
+  cursor: not-allowed;
+}
+/* Removed rather than made transparent, so forced-colors mode does not paint it back. */
+.root[aria-disabled='true'] .text::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .text::after {
+    transition: none;
+  }
+}
