@@ -1,0 +1,86 @@
+/*
+ * ProfileDropdown — Figma: Web3 / Profile_dropdown (one variant, no states).
+ * Every value is a token.
+ */
+.root {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  --_focus: var(--az-effect-focus-gray);
+
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--az-space-12xl);
+  margin: 0;
+  padding: var(--az-space-xs) var(--az-space-md) var(--az-space-xs) var(--az-space-sm);
+  gap: var(--az-space-xxs);
+  border: 0;
+  border-radius: var(--az-radius-component-md);
+  background-color: var(--az-inverse-white-alpha-6);
+  color: var(--az-text-high-em);
+  font: var(--az-type-body-1-medium);
+  letter-spacing: var(--az-type-body-1-medium-tracking);
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.root:disabled {
+  cursor: not-allowed;
+}
+
+/* Left_md: the 28px picture. */
+.left {
+  --az-avatar-size: var(--az-space-9xl);
+  --az-mark-size: var(--az-space-9xl);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Text_wrap_md: the name and the secondary text on one line. */
+.text {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+  padding-inline: var(--az-space-sm);
+  gap: var(--az-space-xs);
+}
+.primary,
+.secondary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.primary {
+  flex: 0 1 auto;
+}
+.secondary {
+  flex: 0 2 auto;
+  color: var(--az-text-low-em);
+  font: var(--az-type-body-1-normal);
+  letter-spacing: var(--az-type-body-1-normal-tracking);
+}
+
+/* Right_md: Icon_button Type=flat, Size=xs, drawn as a badge because the trigger is the button. */
+.badge {
+  --az-icon-size: var(--az-space-3xl);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--az-space-7xl);
+  block-size: var(--az-space-7xl);
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-surface-special-light-s0-dark-s3);
+  color: var(--az-text-med-em);
+}
+
+@media (forced-colors: active) {
+  .root {
+    border: 1px solid ButtonText;
+  }
+}

@@ -88,3 +88,5 @@ export * from './components/ListItem';
 export * from './components/Menu';
 export * from './components/Select';
 export * from './components/TableCell';
+export * from './components/ProfileDropdown';
+export * from './components/WalletSelection';

@@ -194,7 +194,7 @@ export default defineStories<ListItemProps>({
               </div>
             </Labeled>
           ))}
-          <Labeled label="Avatar (keeps its own size)">
+          <Labeled label="Avatar (sized by the row)">
             <div style={column}>
               <ListItem lead={<Avatar size="sm">AR</Avatar>} description="ashleyrobinson@gmail.com">
                 Ashley Robinson

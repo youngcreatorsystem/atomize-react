@@ -9,8 +9,9 @@
   display: inline-flex;
   flex-shrink: 0;
   box-sizing: border-box;
-  inline-size: var(--_size);
-  block-size: var(--_size);
+  /* --az-avatar-size: set by a parent that has one slot for an avatar (a list row, a trigger). */
+  inline-size: var(--az-avatar-size, var(--_size));
+  block-size: var(--az-avatar-size, var(--_size));
   border-radius: var(--az-radius-round);
   backdrop-filter: var(--az-effect-blur-24-backdrop);
   vertical-align: middle;

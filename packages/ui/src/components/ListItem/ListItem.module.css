@@ -80,6 +80,7 @@
 }
 .lead {
   --az-mark-size: var(--_lead);
+  --az-avatar-size: var(--_lead);
 
   display: inline-flex;
   align-items: center;

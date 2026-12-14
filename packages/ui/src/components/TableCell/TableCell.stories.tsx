@@ -398,7 +398,7 @@ export default defineStories<TableCellProps>({
             <TableCell lead={<Token name="eth" />} description="ETH">
               Ethereum
             </TableCell>
-            <TableCell lead={<Avatar size="sm">AR</Avatar>} description="An Avatar keeps its own size">
+            <TableCell lead={<Avatar size="sm">AR</Avatar>} description="An Avatar is sized by the cell">
               Ashley Robinson
             </TableCell>
           </tr>
