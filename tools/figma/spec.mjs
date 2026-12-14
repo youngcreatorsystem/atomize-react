@@ -6,6 +6,7 @@
  * tokens only. The first variant is printed in full, the others as diffs.
  *
  * Usage: node spec.mjs "<Set name>" [--filter "Size=md"] [--full] [--depth N]
+ *        node spec.mjs <node id, e.g. 22100:32137> [--depth N]   any frame, such as a template
  */
 import { loadDocument, gid, cssColor, round, cleanName } from './lib.mjs';
 import { fileURLToPath } from 'node:url';
@@ -278,9 +279,11 @@ const fmt = (p) =>
     .map(([k, v]) => (v === true ? k : `${k}=${v}`))
     .join(' · ');
 
-const target =
-  nodes.find((n) => n.isStateGroup && n.name === name) ??
-  nodes.find((n) => n.type === 'SYMBOL' && n.name === name);
+// A name finds a component set or a component; `<session>:<local>` finds any node (e.g. a template frame).
+const target = /^\d+:\d+$/.test(name)
+  ? byId.get(name)
+  : (nodes.find((n) => n.isStateGroup && n.name === name) ??
+    nodes.find((n) => n.type === 'SYMBOL' && n.name === name));
 if (!target) {
   console.error(`No component set or component named "${name}"`);
   process.exit(1);
