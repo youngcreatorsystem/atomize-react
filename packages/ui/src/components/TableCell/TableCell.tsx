@@ -1,4 +1,4 @@
-import { forwardRef, type TdHTMLAttributes } from 'react';
+import { forwardRef, useContext, type TdHTMLAttributes } from 'react';
 import clsx from 'clsx';
 import {
   isFilled,
@@ -7,6 +7,8 @@ import {
   type ListItemContentProps,
 } from '../ListItem/content';
 import styles from './TableCell.module.css';
+
+import { TableCellContext } from './context';
 
 export const tableCellTypes = ['default', 'header'] as const;
 export const tableCellSizes = ['md', 'lg'] as const;
@@ -23,10 +25,15 @@ export interface TableCellProps
    * `<th scope="col">`, with quieter text and smaller icons at the end. Figma
    * draws no description, no trailing text group and only the small lead image
    * in a header: there `description`, `descriptionIcon`, the `trail*` props
-   * and `leadSize` are ignored.
+   * and `leadSize` are ignored. Defaults to `header` inside a `Table.Head`,
+   * to `default` anywhere else.
    */
   type?: TableCellType;
-  /** Paddings, gaps, icon and image sizes and type scale of a body cell. A header has one size. */
+  /**
+   * Paddings, gaps, icon and image sizes and type scale of a body cell. A
+   * header has one size. Defaults to the `size` of the `Table` around the
+   * cell, to `md` on its own.
+   */
   size?: TableCellSize;
   /**
    * Shows the placeholder Figma draws while the data loads, in the place of
@@ -50,9 +57,12 @@ export interface TableCellProps
  * state. Put it in a `<tr>` of a `<table>`.
  */
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
-  { type = 'default', size = 'md', leadSize = 'md', loading = false, scope, className, ...props },
+  { type: typeProp, size: sizeProp, leadSize = 'md', loading = false, scope, className, ...props },
   ref,
 ) {
+  const inherited = useContext(TableCellContext);
+  const type = typeProp ?? inherited.type ?? 'default';
+  const size = sizeProp ?? inherited.size ?? 'md';
   const [content, rest] = splitListItemContent(props);
   const isHeader = type === 'header';
   const Cell = isHeader || scope ? 'th' : 'td';

@@ -37,6 +37,12 @@
 }
 .vertical {
   justify-content: center;
+  /*
+   * Radix pins the scrollbar to the top and the bottom of the area. A parent
+   * whose content keeps a header in place (Table) sets this to start the
+   * scrollbar under it; the thumb is sized from what is left.
+   */
+  margin-block-start: var(--az-scroller-inset-start, 0);
   padding: var(--az-space-xs) var(--az-space-xxs);
 }
 .horizontal {

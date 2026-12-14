@@ -1,0 +1,195 @@
+/*
+ * Sidebar — Figma: Sidebar / Sidebar (State expanded | collapsed; booleans
+ * CTAs, Show_profile).
+ * The layout only: the header row is a ListItem, the navigation a SidebarNav,
+ * the actions Button and IconButton, the theme switch a Switcher, and the area
+ * that scrolls a Scroller. The `.collapsed` class on the root turns the layout
+ * into the 64px rail. Every value is a token, except the width Figma hard-codes.
+ */
+.root {
+  --_width: 19rem; /* raw: Figma draws the expanded sidebar 304px wide; the scale has no such step */
+  /* Figma "Lead_item_lg" of the header row: the 36px box of the brand mark. */
+  --_logo: var(--az-space-11xl);
+
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  inline-size: var(--_width);
+  max-inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  /* Lets the navigation below take exactly the width of the panel (100cqi). */
+  container-type: inline-size;
+  /* Figma gives the panel no fill of its own: it blurs what lies behind it. */
+  backdrop-filter: var(--az-effect-blur-48-backdrop);
+}
+.collapsed {
+  --_width: var(--az-space-18xl);
+  /* Figma "Lead_item_md": 28px on the rail. */
+  --_logo: var(--az-space-9xl);
+}
+
+/* ── Top: header, actions and the navigation, which takes the room left ── */
+.top {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+/* ── Header ────────────────────────────────────────────────────────── */
+.header {
+  flex: none;
+  padding: var(--az-space-md);
+}
+.collapsed .header {
+  padding-block: var(--az-space-xl);
+}
+/*
+ * The surface Figma overrides onto the List instance: fill, 16px radius and a
+ * 1px inside stroke. Drawn around the row, so the row keeps painting its own
+ * hover and focus on top of it.
+ */
+.brand {
+  border-radius: var(--az-radius-3xl);
+  background-color: var(--az-surface-special-light-s0-dark-s2);
+  outline: 1px solid var(--az-outline-base-em);
+  outline-offset: -1px;
+}
+/* Figma overrides the inline padding of the row to 12px. */
+.brand .brandRow {
+  padding-inline: var(--az-space-xl);
+  border-radius: inherit;
+}
+/* On the rail the row is a 48px square around the mark. */
+.collapsed .brand .brandRow {
+  justify-content: center;
+  padding-inline: var(--az-space-lg);
+}
+/* Gives the mark a box with a definite size: a Logomark at 100% fills it. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--_logo);
+  block-size: var(--_logo);
+}
+
+/* ── Actions (Figma "CTAs") ────────────────────────────────────────── */
+.actions {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--az-space-3xl) var(--az-space-xl) var(--az-space-md);
+  gap: var(--az-space-md);
+}
+.collapsed .actions {
+  align-items: center;
+}
+
+/* ── Navigation (Figma "Sections") ─────────────────────────────────── */
+.scroller {
+  flex: 1 1 auto;
+}
+.sections,
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--az-space-md);
+}
+/*
+ * The scrolling area sizes its content like a table cell, which grows with a
+ * long label instead of cutting it: a definite width, the one of the panel,
+ * keeps the ellipsis of the items working.
+ */
+.sections {
+  box-sizing: border-box;
+  inline-size: var(--_width);
+  inline-size: 100cqi;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding-inline: var(--az-space-xl);
+  gap: var(--az-space-md);
+}
+/*
+ * Figma "Section_heading": 44px with its paddings. On the rail Figma replaces
+ * it with 52px of padding (44px and the 8px gap): the box stays and only the
+ * text is hidden, so the items sit at the same height in the two states.
+ */
+.heading {
+  position: relative;
+  box-sizing: border-box;
+  min-block-size: var(--az-space-13xl);
+  padding: var(--az-space-7xl) var(--az-space-md) var(--az-space-md);
+}
+.headingText {
+  display: block;
+  overflow: hidden;
+  color: var(--az-text-low-em);
+  font: var(--az-type-overline-normal);
+  letter-spacing: var(--az-type-overline-normal-tracking);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Bottom: footer sections, theme switch and profile ─────────────── */
+.bottom {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding-block: var(--az-space-3xl) var(--az-space-7xl);
+  gap: var(--az-space-3xl);
+}
+
+/* Figma "Theme": a pill holding a label and the switcher. */
+.theme {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin-inline: var(--az-space-xl);
+  padding: var(--az-space-xs);
+  gap: var(--az-space-sm);
+  border-radius: var(--az-radius-component-2xl);
+  background-color: var(--az-surface-special-light-s0-dark-s4);
+}
+/* On the rail: a 48px pill around the one option that is drawn. */
+.collapsed .theme {
+  justify-content: center;
+  margin-inline: var(--az-space-md);
+}
+.themeLabel {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  padding-inline: var(--az-space-xl);
+  overflow: hidden;
+  color: var(--az-text-med-em);
+  font: var(--az-type-body-1-medium);
+  letter-spacing: var(--az-type-body-1-medium-tracking);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.switcher {
+  flex: none;
+}
+
+/* Figma "avatar" (Show_profile): centred under the footer. */
+.profile {
+  display: flex;
+  justify-content: center;
+  min-inline-size: 0;
+  padding-inline: var(--az-space-xl);
+}
+
+/* Not drawn, still read: the headings, the theme label and the item labels of the rail. */
+.srOnly {
+  composes: srOnly from '../../styles/shared.module.css';
+}

@@ -1,0 +1,80 @@
+/*
+ * Table — Figma: Tables / Table (one component; booleans Pagination, Scroller).
+ * The surface, the scrolling area (Scroller) and the table. The cells are
+ * TableCell instances: this sheet only applies what Figma overrides on them
+ * inside a table — the paddings that give every row one height, and the line
+ * that the last row does not draw. Every value is a token.
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-block: var(--az-space-md) var(--az-space-xl);
+  gap: var(--az-space-md);
+  border-radius: var(--az-radius-big-component-sm);
+  background-color: var(--az-surface-special-light-s0-dark-s2);
+  box-shadow: var(--az-effect-elevation-e3);
+}
+
+/*
+ * Figma "Sheet". It takes the room the surface leaves and scrolls on both axes:
+ * sideways when the columns do not fit, downwards when the surface is given a
+ * height. The top corners follow the surface, so the header, which is painted
+ * to cover the rows scrolling under it, does not show outside the rounding.
+ */
+.scroller {
+  flex: 1 1 auto;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+/* Separate borders: with collapsed ones the line of a sticky header scrolls away. */
+.table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Figma draws no caption: it names the table for assistive technology only. */
+.caption {
+  composes: srOnly from '../../styles/shared.module.css';
+}
+
+/* Figma "Pagination": under the sheet, outside the scrolling area. */
+.footer {
+  flex: none;
+  min-inline-size: 0;
+}
+
+/*
+ * ── Header row ────────────────────────────────────────────────────────
+ * Figma overrides the top padding of the header cells (6px, for a 38px row)
+ * and draws the vertical scrollbar beside the body only: the header stays in
+ * place, on the fill of the surface.
+ */
+.root .head > .row > * {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding-block-start: var(--az-space-sm);
+  background-color: var(--az-surface-special-light-s0-dark-s2);
+}
+
+/*
+ * ── Body rows ─────────────────────────────────────────────────────────
+ * Figma overrides the block paddings of each lg cell (8, 12 or 16px, by
+ * content) so that every row is 56px tall. In a real table the row does that:
+ * the smallest of those paddings, the height of the row, the content centred.
+ * The bottom padding makes room for the 1px line, as in TableCell.
+ */
+.lg .body > .row > * {
+  block-size: var(--az-space-16xl);
+  padding-block: var(--az-space-md) calc(var(--az-space-md) - 1px);
+}
+
+/* Figma sets the stroke of the last row to 0: the line stays, unpainted, so the row keeps its height. */
+.root .body:last-child > .row:last-child > * {
+  border-block-end-color: transparent;
+}

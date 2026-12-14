@@ -104,3 +104,5 @@ export * from './components/PriceCard';
 export * from './components/DashboardInfo';
 export * from './components/Chart';
 export * from './components/DatePicker';
+export * from './components/Sidebar';
+export * from './components/Table';

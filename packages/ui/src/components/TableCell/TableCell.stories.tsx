@@ -201,7 +201,7 @@ export default defineStories<TableCellProps>({
   description:
     'A cell of a table: the content of a ListItem in a <td>, or a <th> for headers, with the line under it. Two body sizes, a header type and a loading state.',
   usage: [
-    'Use it inside a <tr> of a <table>: it renders the cell element itself. The table, its rows and its sections are yours until the Table component arrives.',
+    'Use it inside a <tr> of a <table>: it renders the cell element itself. Inside a Table it takes its size from the table, and the cells of Table.Head are headers without being told; in a <table> of your own, set size and type on each cell.',
     'type="header" is a column header: a <th scope="col"> with quieter text. For the cell that names its row, keep the default type and set scope="row": it becomes a <th scope="row"> that looks like a body cell.',
     'The content slots are the ones of ListItem: a lead control, an icon or image, the text group, a trailing text group aligned to the end, then icons, tags and actions. A header draws only the first line of text, without the trailing group.',
     'Figma defines no alignment for a cell: the content starts at the start of the cell, and the text group pushes the trailing text group to the end.',

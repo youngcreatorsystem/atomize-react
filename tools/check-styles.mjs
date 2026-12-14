@@ -17,7 +17,13 @@ const src = join(root, 'packages/ui/src');
 const tokensCss = readFileSync(join(src, 'tokens/generated/tokens.css'), 'utf8');
 const known = new Set(tokensCss.match(/--az-[a-z0-9-]+(?=\s*:)/g));
 // Set by components at runtime rather than by the token sheet.
-for (const runtime of ['--az-icon-size', '--az-mark-size', '--az-status-size', '--az-avatar-size'])
+for (const runtime of [
+  '--az-icon-size',
+  '--az-mark-size',
+  '--az-status-size',
+  '--az-avatar-size',
+  '--az-scroller-inset-start',
+])
   known.add(runtime);
 // The stacking order of overlays, defined in styles/index.css.
 for (const layer of ['modal', 'popover', 'toast', 'tooltip']) known.add(`--az-layer-${layer}`);
