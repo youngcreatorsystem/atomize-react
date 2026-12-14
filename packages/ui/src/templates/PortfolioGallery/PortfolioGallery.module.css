@@ -1,0 +1,118 @@
+/*
+ * PortfolioGallery — Figma: Example Screens / "Example 1 — Portfolio" (22100:32137).
+ * Page layout only: the header is the shared SiteHeader, everything inside it
+ * a library component. Every value is a token.
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* The frame is one screen: 1728×1040. */
+  min-block-size: 100dvh;
+  /* Figma: linear, top to bottom, Surface/s0 up to 50%, then to Surface/Special/light-s2_dark-s3. */
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-s0) 50%,
+    var(--az-surface-special-light-s2-dark-s3)
+  );
+  color: var(--az-text-high-em);
+}
+
+/*
+ * Figma places the introduction and the collage freely in the frame; together
+ * they end 40px above its bottom edge. They are anchored there, so on a
+ * 1728×1040 screen they sit exactly where Figma draws them.
+ */
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--az-space-7xl) var(--az-space-7xl) var(--az-space-12xl);
+  /* Figma: the collage starts 28px under the introduction. */
+  gap: var(--az-space-9xl);
+}
+
+/* ── Introduction ──────────────────────────────────────────────────── */
+/* The details start 424px into the 1680px content box; the address hugs the end. */
+.intro {
+  display: grid;
+  grid-template-columns:
+    minmax(max-content, calc(424 / 1680 * 100% - var(--az-space-7xl)))
+    minmax(0, 1fr)
+    auto;
+  align-items: start;
+  column-gap: var(--az-space-7xl);
+  row-gap: var(--az-space-3xl);
+}
+.name,
+.line {
+  margin: 0;
+  font: var(--az-type-caption-2-medium);
+  letter-spacing: var(--az-type-caption-2-medium-tracking);
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: var(--az-space-xs);
+}
+.quiet {
+  color: var(--az-text-med-em);
+}
+.email {
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+/* ── Collage ───────────────────────────────────────────────────────── */
+/*
+ * Seven images placed freely in a 1680×536 box. The box keeps its proportions
+ * and every image keeps its place and size relative to it, so the composition
+ * scales with the page. --_x, --_y, --_w and --_h are Figma px, set per image.
+ */
+.collage {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  aspect-ratio: var(--_collage-w) / var(--_collage-h);
+  list-style: none;
+}
+.work {
+  position: absolute;
+  inset-block-start: calc(var(--_y) / var(--_collage-h) * 100%);
+  inset-inline-start: calc(var(--_x) / var(--_collage-w) * 100%);
+  inline-size: calc(var(--_w) / var(--_collage-w) * 100%);
+  aspect-ratio: var(--_w) / var(--_h);
+}
+.picture {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: var(--az-radius-0);
+  box-shadow: var(--az-effect-elevation-e1);
+}
+
+/* ── Mobile: one column of text, two columns of images ─────────────── */
+@media (max-width: 767px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .email {
+    text-align: start;
+  }
+  .collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--az-space-3xl);
+    aspect-ratio: auto;
+  }
+  .work {
+    position: static;
+    inline-size: auto;
+  }
+}

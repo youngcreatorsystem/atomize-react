@@ -1,0 +1,26 @@
+/*
+ * Picture — an image fill of the example screens (Figma: the "image" component
+ * and the rectangles filled with an image). Size, radius and shadow come from
+ * the template; this file only crops the image and paints what is under it.
+ */
+.root {
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: var(--_surface);
+}
+
+.neutral {
+  --_surface: var(--az-inverse-white-alpha-12);
+}
+.brand {
+  --_surface: var(--az-color-brand-400);
+}
+
+/* Figma scale mode "Fill": cover the box, cropped around the centre. */
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

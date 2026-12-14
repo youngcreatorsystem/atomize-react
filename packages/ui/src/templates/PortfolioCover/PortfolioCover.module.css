@@ -1,0 +1,185 @@
+/*
+ * PortfolioCover — Figma: Example Screens / "Example 3 — Portfolio" (22109:31158).
+ * Page layout only. The frame instances no library component: the header bar
+ * is the shared SiteHeader, its pill of links, the greeting and the row of
+ * images are drawn here, as Figma draws them in the frame. Every value is a token.
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* The frame is one screen: 1728×1040. */
+  min-block-size: 100dvh;
+  /* Figma clips the frame: the row of images runs off its end. */
+  overflow-x: clip;
+  /* Figma: linear, top to bottom, Surface/Special/light-s0_dark-s1 up to 72%, then to Color/Brand/300. */
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-light-s0-dark-s1) 72%,
+    var(--az-color-brand-300)
+  );
+  color: var(--az-text-high-em);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* ── Header: portrait and links ────────────────────────────────────── */
+.portrait {
+  flex: none;
+  inline-size: var(--az-space-18xl);
+  block-size: var(--az-space-14xl);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+}
+
+/* A plain frame in Figma (not the Top_nav component): a pill in the brand colour. */
+.nav {
+  display: flex;
+  flex: none;
+  border-radius: var(--az-radius-component-md);
+  background-color: var(--az-color-brand-300);
+  color: var(--az-text-high-em);
+}
+.navList {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: var(--az-space-xl) var(--az-space-7xl);
+  gap: var(--az-space-xl);
+  list-style: none;
+}
+.navLink {
+  composes: focusRing from '../../styles/shared.module.css';
+
+  display: block;
+  padding-inline: var(--az-space-xs);
+  border-radius: var(--az-radius-component-xs);
+  color: inherit;
+  font: var(--az-type-body-1-semibold);
+  letter-spacing: var(--az-type-body-1-semibold-tracking);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ── Hero: greeting and statement ──────────────────────────────────── */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  box-sizing: border-box;
+  /* Figma pads the hero 144px from the top of the frame; the header covers 80px of it. */
+  padding: var(--az-space-18xl) var(--az-space-7xl) var(--az-space-12xl);
+  gap: var(--az-space-14xl);
+}
+
+/* A tilted ellipse (Figma vector "Base", 256×120) with the greeting across it. */
+.greeting {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 16rem; /* raw: Figma draws the badge 256px wide, no token */
+  block-size: var(--az-space-23xl);
+  margin: 0;
+}
+.greeting::before {
+  --_glow: 3.5rem; /* raw: blur of the first inner shadow Figma puts on the vector, 56 */
+  --_edge: 0.75rem; /* raw: blur of the second inner shadow, 12 */
+
+  content: '';
+  grid-area: 1 / 1;
+  /* The ellipse measures 258×115.6 before its 8° tilt: 100.8% × 96.3% of the 256×120 box. */
+  inline-size: 100.8%;
+  block-size: 96.3%;
+  rotate: -8deg;
+  border-radius: 50%;
+  background-image: linear-gradient(to bottom, var(--az-surface-info-high-em), var(--az-surface-info-low-em));
+  box-shadow:
+    inset 0 0 var(--_glow) var(--az-inverse-black-alpha-88),
+    inset 0 0 var(--_edge) var(--az-inverse-black-alpha-88);
+}
+/*
+ * Figma sets "Hola!" in Druk Wide Trial Heavy Italic 42/40, a font outside
+ * the kit's typefaces: the closest text style, Heading 4/bold (42px), in italics.
+ */
+.greetingText {
+  grid-area: 1 / 1;
+  rotate: -8deg;
+  color: var(--az-color-brand-100);
+  font: var(--az-type-heading-4-bold);
+  font-style: italic;
+  letter-spacing: var(--az-type-heading-4-bold-tracking);
+  white-space: nowrap;
+}
+
+.statement {
+  flex: 1 1 var(--az-artboard-mobile);
+  min-inline-size: 0;
+  max-inline-size: 69.4375rem; /* raw: Figma's text box is 1111px wide and breaks after "illustrations" */
+  margin: 0;
+  color: var(--az-text-info-med-em);
+  font: var(--az-type-heading-5-bold);
+  letter-spacing: var(--az-type-heading-5-bold-tracking);
+}
+
+/* ── Work: four overlapping squares ────────────────────────────────── */
+/*
+ * Figma: a row 120px under the hero and 48px above the bottom of the frame,
+ * each image sliding 120px under the next. Sizes are Figma px of the 1728px
+ * frame (--_side, --_box, --_overlap, set per image) times --_unit, so the
+ * whole row scales with the page and runs off its end as in Figma.
+ */
+.works {
+  container-type: inline-size;
+  margin-block-start: var(--az-space-23xl);
+  padding-block-end: var(--az-space-14xl);
+}
+.row {
+  --_unit: calc(100cqi / var(--_frame-w));
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: max-content;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--az-space-7xl);
+  list-style: none;
+}
+.work {
+  --_radius: var(--az-radius-10xl);
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: calc(var(--_box) * var(--_unit));
+  aspect-ratio: 1;
+  margin-inline-start: calc(-1 * var(--_overlap) * var(--_unit));
+}
+.work:first-child {
+  margin-inline-start: 0;
+}
+.round {
+  --_radius: var(--az-radius-round);
+}
+.picture {
+  inline-size: calc(var(--_side) * var(--_unit));
+  aspect-ratio: 1;
+  rotate: var(--_rotate);
+  border-radius: var(--_radius);
+  box-shadow: var(--az-effect-elevation-e2);
+}
+
+/* ── Mobile: the row at twice the scale, closer to the hero ─────────── */
+@media (max-width: 767px) {
+  .works {
+    margin-block-start: var(--az-space-14xl);
+  }
+  .row {
+    --_unit: calc(200cqi / var(--_frame-w));
+  }
+}

@@ -1,0 +1,84 @@
+/*
+ * Pricing — Figma: Example Screens / "Example 4 — Pricing" (22109:31184).
+ * Page layout only: the header is the shared SiteHeader, everything else a
+ * library component. Every value is a token.
+ */
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* The frame is one screen: 1728×1040. */
+  min-block-size: 100dvh;
+  /*
+   * Figma: linear, top to bottom, Surface/Special/light-s0_dark-s3 at 0,
+   * Surface/Special/light-s0_dark-s1 at 36%, Surface/s1 from 80%.
+   */
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-light-s0-dark-s3),
+    var(--az-surface-special-light-s0-dark-s1) 36%,
+    var(--az-surface-s1) 80%
+  );
+  /* Figma strokes the top edge of the section, which starts at the top of the frame. */
+  box-shadow: inset 0 1px 0 var(--az-outline-base-em);
+  color: var(--az-text-high-em);
+}
+
+/*
+ * Figma: a column 1440px wide in the 1728px frame, like the header, its items
+ * centred and 40px apart, with 80px under it.
+ */
+.main {
+  --_max-width: 90rem; /* raw: Figma pads the section 144px a side, which leaves 1440px of content */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: min(100% - 2 * var(--az-space-7xl), var(--_max-width));
+  margin-inline: auto;
+  padding-block-start: 6rem; /* raw: Figma starts the content 160px from the top of the frame; the header takes 64px */
+  padding-block-end: var(--az-space-20xl);
+  gap: var(--az-space-12xl);
+}
+
+.title {
+  margin: 0;
+  color: var(--az-text-high-em);
+  font: var(--az-type-heading-5-medium);
+  letter-spacing: var(--az-type-heading-5-medium-tracking);
+  text-align: center;
+}
+
+/* ── Plans ─────────────────────────────────────────────────────────── */
+/* Figma "Pricing": a row of three 360px cards, 24px apart, padded 40px above and below. */
+.plans {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--az-space-12xl) 0;
+  gap: var(--az-space-7xl);
+  list-style: none;
+}
+/*
+ * Figma puts Elevation/e4 on the row, which has no fill of its own: the shadow
+ * is cast by each card. The item carries it, with the radius of the card.
+ */
+.plan {
+  display: grid;
+  flex: 0 1 22.5rem; /* raw: Figma fixes the width of a card at 360px */
+  min-inline-size: 0;
+  border-radius: var(--az-radius-big-component-lg);
+  box-shadow: var(--az-effect-elevation-e4);
+}
+
+/* Mobile: Figma's line break would leave a single word on a line. */
+@media (max-width: 767px) {
+  .break {
+    display: none;
+  }
+}
