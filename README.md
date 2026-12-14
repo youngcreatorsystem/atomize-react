@@ -99,6 +99,8 @@ tools/figma          the pipeline from the Figma file to tokens, icons, artwork 
 docs                 the inventory of the kit and its mapping to React
 ```
 
+`packages/ui/src/templates` holds the kit's example screens, composed from the library's components. They are examples for the explorer: nothing in that folder is built into the package or exported from it. Their photographs are generated from the Figma file by `tools/figma/build-template-images.mjs`.
+
 Tokens, icons and artwork are **generated** from the Figma file and committed; do not edit anything under a `generated` folder. The Figma file itself is licensed and is not in the repository: regenerating needs a local copy under `.figma/` (see [CONTRIBUTING](CONTRIBUTING.md#figma-is-the-source-of-truth)).
 
 ### The explorer

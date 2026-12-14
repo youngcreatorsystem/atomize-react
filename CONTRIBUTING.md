@@ -128,6 +128,17 @@ Class names are not scoped in tests, so `toHaveClass('primary')` works. Query by
 - Then one story per value of the main variant axis, and stories for sizes, states and compositions. Showcase stories set `controls: false`, and `layout: 'padded'` when they are sheets.
 - `Row`, `Stack` and `Labeled` from `@atomize/story` lay sheets out; do not write layout CSS in stories.
 
+## Templates
+
+A template is one of the kit's example screens, in `packages/ui/src/templates/<Name>/`, with `level: 'templates'` in its stories. It is an example for the explorer, never part of the package: do not export it from `src/index.ts`.
+
+- Compose it from the library's components as they are. Where a Figma instance overrides something a component has no prop for, keep the component and record the gap in `tools/figma/open-questions.md`; a template does not restyle a component.
+- Layout CSS follows the same rules as a component's: tokens only.
+- One story shows the frame as Figma draws it (its size, its theme modes), another the screen on its own, which must hold at every kit viewport.
+- Photographs come from the Figma file: add the layer to `tools/figma/template-images.json` and run `node tools/figma/build-template-images.mjs`, which writes the WebP files and `images.ts`. Give every picture that carries meaning an `alt`.
+- Parts shared by several templates live in `templates/shared`.
+- No changeset: the package does not change.
+
 ## Definition of done
 
 - [ ] Every Figma variant and state.
