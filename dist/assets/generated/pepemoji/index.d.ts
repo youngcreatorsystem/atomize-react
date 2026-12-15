@@ -1,0 +1,35 @@
+/** Figma: Pepemoji, by variant. Each image is its own module, loaded on demand. */
+export declare const pepemojiSources: {
+    readonly angry: () => Promise<typeof import("./angry")>;
+    readonly banana: () => Promise<typeof import("./banana")>;
+    readonly batman: () => Promise<typeof import("./batman")>;
+    readonly burger: () => Promise<typeof import("./burger")>;
+    readonly burn: () => Promise<typeof import("./burn")>;
+    readonly cheer: () => Promise<typeof import("./cheer")>;
+    readonly cry: () => Promise<typeof import("./cry")>;
+    readonly 'crypto-down': () => Promise<typeof import("./crypto-down")>;
+    readonly 'crypto-up': () => Promise<typeof import("./crypto-up")>;
+    readonly cute: () => Promise<typeof import("./cute")>;
+    readonly dance: () => Promise<typeof import("./dance")>;
+    readonly drink: () => Promise<typeof import("./drink")>;
+    readonly 'fuck-off': () => Promise<typeof import("./fuck-off")>;
+    readonly gift: () => Promise<typeof import("./gift")>;
+    readonly happy: () => Promise<typeof import("./happy")>;
+    readonly heart: () => Promise<typeof import("./heart")>;
+    readonly high: () => Promise<typeof import("./high")>;
+    readonly hmm: () => Promise<typeof import("./hmm")>;
+    readonly holiday: () => Promise<typeof import("./holiday")>;
+    readonly laugh: () => Promise<typeof import("./laugh")>;
+    readonly love: () => Promise<typeof import("./love")>;
+    readonly maniac: () => Promise<typeof import("./maniac")>;
+    readonly money: () => Promise<typeof import("./money")>;
+    readonly no: () => Promise<typeof import("./no")>;
+    readonly party: () => Promise<typeof import("./party")>;
+    readonly plan: () => Promise<typeof import("./plan")>;
+    readonly pray: () => Promise<typeof import("./pray")>;
+    readonly shy: () => Promise<typeof import("./shy")>;
+    readonly stoner: () => Promise<typeof import("./stoner")>;
+    readonly tease: () => Promise<typeof import("./tease")>;
+    readonly thug: () => Promise<typeof import("./thug")>;
+    readonly yes: () => Promise<typeof import("./yes")>;
+};

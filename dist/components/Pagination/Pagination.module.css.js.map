@@ -1,0 +1,1 @@
+{"version":3,"file":"Pagination.module.css.js","names":["root","pages","lessPages","loadMore","controls","numbers","item","page","ellipsis","status","current","total","extra","goToPage","resultsCount","goToField","divider","info","wideOnly","narrowOnly","Pagination_module_default"],"sources":[],"mappings":""}
