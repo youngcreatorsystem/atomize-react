@@ -30,6 +30,9 @@ jobs:
           pnpm tokens:build
           git diff --exit-code -- packages/ui/src/tokens/generated
 
+      - name: Agent reference is up to date
+        run: pnpm docs:llms:check
+
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck

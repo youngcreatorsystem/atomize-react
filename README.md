@@ -1,26 +1,32 @@
-# atomize-react
+# Atomize UI kit for React
 
-React + TypeScript component library built from the **Atomize PRO 3.0** Figma kit, with its own component explorer.
+This repository is a **UI kit**: the **Atomize PRO 3.0** design system as a typed React component library, to build product interfaces from. Buttons, fields, tables, menus, modals, charts, navigation, design tokens and icons, all themeable, all accessible. Projects install it as a dependency and update it like any other library.
 
-- **Library** — [`@youngcreatorsystem/atomize-react`](packages/ui): accessible components, design tokens as CSS custom properties, five theme axes.
-- **Explorer** — [`apps/explorer`](apps/explorer): every token and component in isolation, organised by Atomic Design, with live controls, theme and viewport switching, accessibility checks, generated docs and one-click feedback.
+- **The kit** — [`@youngcreatorsystem/atomize-react`](packages/ui): 78 components, design tokens as CSS custom properties, 175 icons, five theme axes.
+- **The explorer** — <https://atomize-react-explorer.vercel.app> ([`apps/explorer`](apps/explorer)): every token and component in isolation, organised by Atomic Design, with live controls, theme and viewport switching, accessibility checks, generated docs and one-click feedback.
+- **For AI coding agents** — [`packages/ui/llms.txt`](packages/ui/llms.txt): setup, rules and one page per component. It ships in the package, so it is in `node_modules` of every project that uses the kit.
 
 Figma is the source of truth. Where the kit does not specify something, the choice made is recorded in [Da chiarire](tools/figma/open-questions.md) instead of being invented silently.
 
-## Use the library
+## Use the kit in a project
 
-The package is published to GitHub Packages. Point the scope at that registry once per project, in `.npmrc`:
-
-```ini
-@youngcreatorsystem:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
-
-`GITHUB_TOKEN` is a personal access token with the `read:packages` scope.
+It installs straight from this repository. No registry to configure, no token:
 
 ```bash
-pnpm add @youngcreatorsystem/atomize-react
+pnpm add github:youngcreatorsystem/atomize-react#dist
 ```
+
+`npm install`, `yarn add` and `bun add` take the same spec. The `dist` branch holds the built package of the latest release; every release is also tagged, so `#v0.2.0` or `#semver:^0.2.0` pins one.
+
+To move a project to the newest release:
+
+```bash
+pnpm update @youngcreatorsystem/atomize-react
+```
+
+The lockfile records the exact commit, so installs are reproducible between updates. [`docs/consumers.md`](docs/consumers.md) has a workflow that opens the update as a pull request whenever the kit is released, and the note to put in a project so that an AI agent asked to "use our UI kit" knows where it is.
+
+The same package is also published to GitHub Packages as `@youngcreatorsystem/atomize-react`, for setups that want a registry (it needs a token with `read:packages`, also for a public package).
 
 ```tsx
 import '@youngcreatorsystem/atomize-react/styles.css';
@@ -105,7 +111,7 @@ Tokens, icons and artwork are **generated** from the Figma file and committed; d
 
 ### The explorer
 
-Online at <https://atomize-react-explorer.vercel.app>, behind the team's Vercel login (`pnpm deploy:explorer` publishes it; see [CONTRIBUTING](CONTRIBUTING.md#publishing-the-explorer)).
+Online at <https://atomize-react-explorer.vercel.app>, open to everyone (`pnpm deploy:explorer` publishes it; see [CONTRIBUTING](CONTRIBUTING.md#publishing-the-explorer)).
 
 - **Navigation** by Atomic Design level: Tokens, Atoms, Molecules, Organisms, Templates.
 - **Canvas** — one story at a time in an isolated frame, with **Controls** for every prop.

@@ -164,6 +164,10 @@ A template is one of the kit's example screens, in `packages/ui/src/templates/<N
 
 Changesets pile up on `main`. Running the **Release** workflow (Actions → Release → Run workflow) versions the package, writes the changelog, publishes to GitHub Packages and tags the release.
 
+The same run then puts the built package on the `dist` branch and tags it `v<version>` (`tools/release/publish-dist.mjs`). That branch is what projects install (`github:youngcreatorsystem/atomize-react#dist`): never commit to it by hand.
+
+The reference for AI coding agents (`packages/ui/llms.txt` and `packages/ui/docs`) is generated from the story files and the TSDoc of the props. After changing a component's props, description or usage, run `pnpm docs:llms` and commit the result; CI fails when it is stale.
+
 ### Publishing the explorer
 
-`pnpm deploy:explorer` builds the explorer here and publishes it to the Vercel project as a prebuilt static site: production by default, a preview URL with `--preview`. It needs the Vercel CLI, logged in, and `apps/explorer` linked once (`vercel link --cwd apps/explorer`). The project is protected by Vercel Authentication: only members of the team can open it. Keep it that way while the kit's artwork is in the build.
+`pnpm deploy:explorer` builds the explorer here and publishes it to the Vercel project as a prebuilt static site: production by default, a preview URL with `--preview`. It needs the Vercel CLI, logged in, and `apps/explorer` linked once (`vercel link --cwd apps/explorer`). The site is public.

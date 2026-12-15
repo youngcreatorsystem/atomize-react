@@ -1,19 +1,16 @@
 # @youngcreatorsystem/atomize-react
 
-React + TypeScript components built from the Atomize PRO 3.0 design kit: accessible, themeable through design tokens, tree-shakeable.
+The Atomize UI kit for React: the Atomize PRO 3.0 design system as typed components, accessible, themeable through design tokens, tree-shakeable.
+
+AI coding agents: start from [`llms.txt`](llms.txt), next to this file. It has the setup, the rules and a page per component.
 
 ## Install
 
-The package lives on GitHub Packages. In your project's `.npmrc`:
-
-```ini
-@youngcreatorsystem:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
-
 ```bash
-pnpm add @youngcreatorsystem/atomize-react
+pnpm add github:youngcreatorsystem/atomize-react#dist
 ```
+
+Straight from GitHub, with no registry and no token; `npm install`, `yarn add` and `bun add` take the same spec. `pnpm update @youngcreatorsystem/atomize-react` moves the project to the newest release. `#v0.2.0` or `#semver:^0.2.0` instead of `#dist` pins one.
 
 Peer dependencies: `react` and `react-dom` 18 or 19.
 

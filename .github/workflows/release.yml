@@ -2,7 +2,8 @@ name: Release
 
 # Run by hand (Actions → Release → Run workflow, or `gh workflow run release.yml`).
 # It turns the pending changesets into a version bump and a changelog, commits
-# that to main, publishes to GitHub Packages and pushes the version tag.
+# that to main, publishes to GitHub Packages, pushes the version tag and puts
+# the built package on the dist branch, which projects install from.
 # No pull request is involved, so it needs nothing beyond the default token.
 on:
   workflow_dispatch:
@@ -53,3 +54,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - run: git push --follow-tags
+
+      # What projects install: github:youngcreatorsystem/atomize-react#dist
+      - name: Publish the built package to the dist branch
+        run: node tools/release/publish-dist.mjs

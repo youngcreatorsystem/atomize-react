@@ -139,43 +139,7 @@ function defaultsByComponent(file: string): Map<string, Defaults> {
  * written once, next to the code.
  */
 export function propsDocs(options: { root: string; include: string }): Plugin {
-  const parse = () => {
-    const parser = withCustomConfig(join(options.root, 'tsconfig.json'), {
-      savePropValueAsString: true,
-      shouldExtractLiteralValuesFromEnum: true,
-      shouldRemoveUndefinedFromOptional: true,
-      // Keep our own props; drop the hundreds inherited from the DOM typings.
-      propFilter: (prop) => !prop.parent || !/node_modules/.test(prop.parent.fileName),
-    });
-    const files = walk(join(options.root, options.include));
-    const docs: Record<string, ComponentDoc> = {};
-    const defaultsByFile = new Map<string, Map<string, Defaults>>();
-    for (const doc of parser.parse(files)) {
-      let inFile = defaultsByFile.get(doc.filePath);
-      if (!inFile) defaultsByFile.set(doc.filePath, (inFile = defaultsByComponent(doc.filePath)));
-      // Undefined when the component's signature could not be read: keep the parser's answer.
-      const own = inFile.get(doc.displayName);
-      docs[doc.displayName] = {
-        displayName: doc.displayName,
-        description: doc.description,
-        file: relative(options.root, doc.filePath),
-        props: Object.values(doc.props)
-          .map((p) => ({
-            name: p.name,
-            type:
-              p.type.name === 'enum'
-                ? (p.type.value as { value: string }[]).map((v) => v.value).join(' | ')
-                : p.type.name,
-            required: p.required,
-            defaultValue: own ? own.get(p.name) : (p.defaultValue?.value as string | undefined),
-            description: p.description,
-          }))
-          .sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name)),
-      };
-    }
-    return docs;
-  };
-
+  const parse = () => parsePropsDocs(options);
   return {
     name: 'atomize:props-docs',
     resolveId: (id) => (id === VIRTUAL ? RESOLVED : undefined),
@@ -194,4 +158,46 @@ export function propsDocs(options: { root: string; include: string }): Plugin {
       if (mod) server.moduleGraph.invalidateModule(mod);
     },
   };
+}
+
+/**
+ * The documented props of every component under `include`, keyed by display
+ * name. Also read by `tools/build-llms.mjs`, which writes the reference that
+ * ships in the package.
+ */
+export function parsePropsDocs(options: { root: string; include: string }): Record<string, ComponentDoc> {
+  const parser = withCustomConfig(join(options.root, 'tsconfig.json'), {
+    savePropValueAsString: true,
+    shouldExtractLiteralValuesFromEnum: true,
+    shouldRemoveUndefinedFromOptional: true,
+    // Keep our own props; drop the hundreds inherited from the DOM typings.
+    propFilter: (prop) => !prop.parent || !/node_modules/.test(prop.parent.fileName),
+  });
+  const files = walk(join(options.root, options.include));
+  const docs: Record<string, ComponentDoc> = {};
+  const defaultsByFile = new Map<string, Map<string, Defaults>>();
+  for (const doc of parser.parse(files)) {
+    let inFile = defaultsByFile.get(doc.filePath);
+    if (!inFile) defaultsByFile.set(doc.filePath, (inFile = defaultsByComponent(doc.filePath)));
+    // Undefined when the component's signature could not be read: keep the parser's answer.
+    const own = inFile.get(doc.displayName);
+    docs[doc.displayName] = {
+      displayName: doc.displayName,
+      description: doc.description,
+      file: relative(options.root, doc.filePath),
+      props: Object.values(doc.props)
+        .map((p) => ({
+          name: p.name,
+          type:
+            p.type.name === 'enum'
+              ? (p.type.value as { value: string }[]).map((v) => v.value).join(' | ')
+              : p.type.name,
+          required: p.required,
+          defaultValue: own ? own.get(p.name) : (p.defaultValue?.value as string | undefined),
+          description: p.description,
+        }))
+        .sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name)),
+    };
+  }
+  return docs;
 }

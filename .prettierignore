@@ -9,3 +9,4 @@ docs/01-inventory.md
 .figma
 .changeset/*.md
 **/CHANGELOG.md
+packages/ui/docs

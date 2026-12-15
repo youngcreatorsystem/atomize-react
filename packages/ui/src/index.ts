@@ -1,14 +1,8 @@
 import './styles/index.css';
 
 // Theme
-export {
-  ThemeProvider,
-  defaultTheme,
-  themeAttributes,
-  useTheme,
-  type ThemeAxes,
-  type ThemeProviderProps,
-} from './theme/ThemeProvider';
+export { ThemeProvider, useTheme, type ThemeProviderProps } from './theme/ThemeProvider';
+export { defaultTheme, themeAttributes, type ThemeAxes } from './theme/attributes';
 export {
   accentValues,
   artboards,

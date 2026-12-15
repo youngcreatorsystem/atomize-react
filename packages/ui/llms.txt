@@ -1,0 +1,186 @@
+# Atomize UI kit for React
+
+> `@youngcreatorsystem/atomize-react` is the team's UI kit: the Atomize PRO 3.0 design system as typed React components, design tokens and icons. When a project says "use our UI kit" or "use Atomize", this is it. Build the interface out of these components instead of writing new ones or pulling in another UI library.
+
+This file and the pages it links ship inside the package, so the copy in `node_modules/@youngcreatorsystem/atomize-react/` always matches the installed version. Paths below are relative to that folder.
+
+## Install and keep up to date
+
+The kit installs straight from GitHub. No registry, no token.
+
+```bash
+pnpm add github:youngcreatorsystem/atomize-react#dist                # first time (npm install / yarn add / bun add take the same spec)
+pnpm update @youngcreatorsystem/atomize-react   # moves the project to the newest release
+```
+
+Before building with the kit in a project that already has it, run the update command: the kit changes often and the newest release is the one to use. The lockfile pins the exact commit, so builds stay reproducible between updates. `#dist` follows every release; `#v0.2.0` or `#semver:^0.2.0` pins one. What changed is in `CHANGELOG.md`.
+
+Peer dependencies: `react` and `react-dom`, 18 or 19.
+
+## Set up, once per app
+
+```tsx
+// The root of the app: app/layout.tsx in Next.js, main.tsx in Vite.
+import '@fontsource/radio-canada-big/400.css';
+import '@fontsource/radio-canada-big/500.css';
+import '@fontsource/radio-canada-big/600.css';
+import '@fontsource/radio-canada-big/700.css';
+import '@fontsource/open-sauce-two/400.css';
+import '@fontsource/open-sauce-two/500.css';
+import '@fontsource/open-sauce-two/600.css';
+import '@fontsource/open-sauce-two/700.css';
+import '@youngcreatorsystem/atomize-react/styles.css';
+import { ThemeProvider } from '@youngcreatorsystem/atomize-react';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <ThemeProvider theme="dark">{children}</ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+- `styles.css` carries the tokens and every component's styles. Import it once, before your own CSS.
+- The fonts are the app's to load; without them the tokens fall back to system fonts. `pnpm add @fontsource/radio-canada-big @fontsource/open-sauce-two` covers the default typeface (headings in Radio Canada Big, text in Open Sauce Two). Typeface `2` pairs Lastik, which is licensed separately, with JetBrains Mono (`@fontsource/jetbrains-mono`). The family names must stay as they are: a loader that renames them (`next/font`) will not match the tokens.
+- `ThemeProvider` renders an element with the theme attributes; `asChild` puts them on your own element. To theme `<html>` itself, spread `themeAttributes({ theme: 'dark' })` on it: it is a plain function and also runs in a Server Component.
+- React Server Components (Next.js App Router): components are marked `'use client'` and can be rendered from a Server Component like any client component. Their props must then be serialisable: event handlers and render functions need a file of yours with `'use client'`. Icons, `themeAttributes` and the token values are not client-only. In a Server Component use the named parts of a compound component (`TabsList`, `ModalHeader`, `TableRow`), not the dotted ones (`Tabs.List`): a Server Component cannot read a property of a client component, and the element comes out undefined. In a `'use client'` file both work.
+- No Tailwind, no CSS-in-JS and no other UI library is needed, and none should be added to restyle the kit.
+
+## Theme
+
+Five independent axes, as `ThemeProvider` props or `data-az-*` attributes. Nest a `ThemeProvider` to theme part of a page differently.
+
+- `theme`: `light`, `dark`, `bright-light`, `glass`
+- `brand`: `atomize`, `project-y`, `project-x`
+- `accent`: `primary`, `secondary`, `tertiary`, `quaternary`
+- `radius`: `regular`, `round`, `pointed`, `flat`
+- `typeface`: `1`, `2`
+
+`data-az-scale="mobile"` on an element pins the mobile type scale for its subtree.
+
+## Rules
+
+1. Look for the component first. The index below is complete: if something is there, use it; do not rebuild a button, input, table, modal, menu or chart by hand.
+2. Read the component's page before using it: props, defaults and the guidance under "When and how" are there. The TypeScript types say the same.
+3. Use the kit as it is. Do not override a component's internals with your own CSS selectors, and do not copy its source into the project. If a component cannot do what the design needs, say so and propose the change to the kit (https://github.com/youngcreatorsystem/atomize-react/issues) instead of patching it locally.
+4. Your own layout CSS (grids, page sections, spacing between components) uses the tokens in [docs/tokens.md](docs/tokens.md): `var(--az-space-*)`, `var(--az-surface-*)`, `var(--az-text-*)`, `var(--az-radius-*)`, `var(--az-type-*)`. No literal colours, font sizes or radii.
+5. Compose: bigger pieces are made of smaller ones (`Table` of `TableCell`, `Sidebar` of `Sidebar.Item`, `Modal` of `Button`).
+6. Keep it accessible: an icon-only control needs `aria-label`, a field needs its label (the `*Field` components pair them for you), overlays manage focus themselves.
+7. Icons come from `@youngcreatorsystem/atomize-react/icons` ([docs/icons.md](docs/icons.md)). Do not add another icon set.
+
+## Components
+
+### Atoms
+
+- [Avatar](docs/components/Avatar.md): Represents a person or an entity with a picture, initials or an icon, in six sizes, with an optional corner icon and status.
+- [Button](docs/components/Button.md): Triggers an action. Eight levels of emphasis, five sizes and three tones, with optional icons, image and secondary text.
+- [Checkbox](docs/components/Checkbox.md): A box that is checked, unchecked or indeterminate, in three sizes. The bare control, without a label of its own.
+- [Chip](docs/components/Chip.md): A compact toggle for filters and multiple choices: pressing it switches it on or off. Three sizes, with optional icons, image, avatar, secondary text and a remove button.
+- [DigitInput](docs/components/DigitInput.md): One cell of a one-time code or PIN: a native input that takes a single character and brings up the numeric keypad. Two sizes and two surfaces.
+- [Divider](docs/components/Divider.md): A thin line that separates content, horizontal or vertical. It occupies 8px across, so it brings its own spacing, and align moves the line inside it.
+- [FeatureIcon](docs/components/FeatureIcon.md): An icon in a decorated square, to mark a feature, a section or the subject of a message. Seven levels of emphasis and five sizes.
+- [FloatingInput](docs/components/FloatingInput.md): A single-line text field with its label inside the box: the label rests in place of the value and floats above it on focus or when filled. Two sizes and two surfaces, with optional icons, image, secondary text and an inner button.
+- [HintLabel](docs/components/HintLabel.md): Helper or error text under a field, with optional icon and support text. Three sizes, two tones.
+- [IconButton](docs/components/IconButton.md): A square button that shows only an icon.
+- [Indicator](docs/components/Indicator.md): One step of a position indicator: a dot for each item of a carousel, an onboarding flow or a set of pages, with the current one drawn as a pill.
+- [Input](docs/components/Input.md): A single-line text field: the bare box, without label and hint. Five sizes and two surfaces, with optional icons, image, secondary text and an inner button.
+- [InputLabel](docs/components/InputLabel.md): The label above a field: a native label tied to its control, with optional support text and icon. Three sizes.
+- [KeyboardKey](docs/components/KeyboardKey.md): One key of the mobile on-screen keyboard: letter keys, wide label keys, number pad keys, emoji cells and the emoji switch glyph. It is the building block of the keyboard shown in device mock-ups.
+- [Link](docs/components/Link.md): Navigates to another page or place. Two colours and five sizes, with optional icons on either side of the underlined text.
+- [Logo](docs/components/Logo.md): The full logo: mark and wordmark side by side.
+- [ModalDragger](docs/components/ModalDragger.md): The small pill at the top of a mobile sheet or modal that hints the surface can be dragged.
+- [ModalOverlay](docs/components/ModalOverlay.md): The scrim behind a modal: a layer that dims and blurs the page so the modal stands out.
+- [NavIndicator](docs/components/NavIndicator.md): A row of dots that shows where you are in a short sequence — the slides of a carousel, the steps of an onboarding — with the current one drawn as a pill.
+- [Network](docs/components/Network.md): The logo of a blockchain network.
+- [PaymentMethod](docs/components/PaymentMethod.md): The mark of a payment method on a small card.
+- [Pepemoji](docs/components/Pepemoji.md): One of the 32 Pepe stickers of the kit, for chats, reactions and empty states.
+- [ProjectStatus](docs/components/ProjectStatus.md): Shows the stage a project is in — in progress, completed, deprecated or experimental — as a large pill with a coloured indicator and a label.
+- [QRCode](docs/components/QRCode.md): A QR code for a URL, an address or any text, in the two styles of the kit.
+- [Radio](docs/components/Radio.md): One option of a set where only one can be selected, in two sizes, and the RadioGroup that ties the options together. The bare control, without a label of its own.
+- [Scroller](docs/components/Scroller.md): A scroll container with the Atomize scrollbars in place of the native ones. The content still scrolls natively, and the area is a focusable region for keyboard users.
+- [Status](docs/components/Status.md): A small coloured dot that shows the state of what it sits next to or on top of: available, away, busy, offline.
+- [StatusBar](docs/components/StatusBar.md): The status bar at the top of a phone screen, for device mock-ups: the clock, the camera island and the signal, Wi-Fi and battery glyphs.
+- [Tag](docs/components/Tag.md): A static label that classifies or qualifies the content next to it. Nine variants and three sizes, with optional icons, image, avatar and secondary text.
+- [Textarea](docs/components/Textarea.md): A multi-line text field: the bare box, without label and hint. Five sizes and two surfaces, with the states of Input.
+- [Toggle](docs/components/Toggle.md): A switch for a setting that is on or off, in four sizes. The bare control, without a label of its own.
+- [Token](docs/components/Token.md): The logo of a crypto token.
+- [Wallet](docs/components/Wallet.md): The logo of a crypto wallet.
+
+### Molecules
+
+- [Alert](docs/components/Alert.md): A message that stays in the page until it is dealt with: a title with optional icon, description, actions and close button, in five tones.
+- [AvatarGroup](docs/components/AvatarGroup.md): A row of overlapping avatars for the people behind something, in five sizes. When there are more people than avatars shown, a "+N" button closes the row.
+- [ButtonGroup](docs/components/ButtonGroup.md): A row of related buttons, joined into one bar or set apart, in five sizes. The group sizes its buttons and draws them tertiary unless they say otherwise.
+- [CheckboxField](docs/components/CheckboxField.md): A Checkbox with its label and an optional description, in two sizes, with the box before or after the text.
+- [DashboardInfo](docs/components/DashboardInfo.md): A figure of a dashboard at a glance: what it measures, its value and how much it moved, on a raised card.
+- [FloatingTextField](docs/components/FloatingTextField.md): A single-line text field with its label inside the box: a FloatingInput with a hint or an error below, wired together.
+- [IconButtonGroup](docs/components/IconButtonGroup.md): A bar of icon buttons joined edge to edge, in five sizes: the toolbar-like cluster for a few related icon actions.
+- [InfoNote](docs/components/InfoNote.md): A short, tinted remark placed next to the content it comments on. Five tones and three sizes, with an optional icon.
+- [ListItem](docs/components/ListItem.md): A row of a list, a menu or a select: a primary text with optional secondary text and description, an icon, image or control at the start, and a trailing text group, icons, tags and actions at the end.
+- [Menu](docs/components/Menu.md): A list of actions that opens from a trigger: the Figma Dropmenu panel with ListItem rows, an optional search field and separators.
+- [MobileNav](docs/components/MobileNav.md): Bottom navigation for small screens: a nav landmark holding a row of links that share the width equally, each an icon above a short label. Docked or floating, with six looks for the current item.
+- [NetworkGroup](docs/components/NetworkGroup.md): The networks something is available on: a row of overlapping marks closed by a "+N" button when there are more, or four marks packed into the space of an icon.
+- [OtpField](docs/components/OtpField.md): A one-time code or PIN: a row of DigitInput cells that behave as one field, with a label above and a hint or an error below.
+- [Pagination](docs/components/Pagination.md): Moves through a list split into pages. Numbered pages with an optional "Go to page" field and page-size select, a compact previous/next layout, or a "Load more" button.
+- [PlanFeature](docs/components/PlanFeature.md): One feature of a pricing plan: a check or a dash, the name and optional secondary text, description, trailing text and tag.
+- [ProfileDropdown](docs/components/ProfileDropdown.md): The trigger of a profile menu: a picture, a name with an optional secondary text such as a wallet address, and a chevron.
+- [RadioField](docs/components/RadioField.md): A Radio with its label and an optional description, in two sizes, with the circle before or after the text. Use it inside a RadioGroup.
+- [Select](docs/components/Select.md): A field that picks one option from a list: the kit’s dropdown box as the trigger, with optional label and hint, and a list of ListItem rows on the Menu surface.
+- [SidebarNav](docs/components/SidebarNav.md): Vertical navigation for the side of an app: a nav landmark holding a column of links as wide as their container. Four sizes and six looks for the current item, with optional icons, secondary text and a tag.
+- [Switcher](docs/components/Switcher.md): A segmented control: a track of mutually exclusive options, one of which is always selected. Two tracks, five sizes and five looks for the selected item.
+- [TableCell](docs/components/TableCell.md): A cell of a table: the content of a ListItem in a <td>, or a <th> for headers, with the line under it. Two body sizes, a header type and a loading state.
+- [Tabs](docs/components/Tabs.md): Switches between panels of related content with a row of tabs. Five sizes; a tab takes a label, secondary text, icons and an image.
+- [TextField](docs/components/TextField.md): A single-line text field: an Input with its label above and a hint or an error below, wired together.
+- [TextareaField](docs/components/TextareaField.md): A multi-line text field: a Textarea with its label above and a hint or an error below, wired together.
+- [Toast](docs/components/Toast.md): Brief feedback that appears over the page and goes away by itself: a title with optional icon, description, actions, close button and support text, in five tones. The Toaster stacks, times and announces the toasts.
+- [ToggleField](docs/components/ToggleField.md): A Toggle with its label and an optional description, in two sizes, with the switch before or after the text.
+- [TokenPair](docs/components/TokenPair.md): Two overlapping tokens: a trading pair, a liquidity pool, a swap. Five sizes.
+- [TokenWithIcon](docs/components/TokenWithIcon.md): A token with an icon in a small badge over its bottom end corner, in five sizes.
+- [TokenWithNetwork](docs/components/TokenWithNetwork.md): A token with the network it lives on in a small badge over its bottom end corner, in five sizes.
+- [Tooltip](docs/components/Tooltip.md): A short description that appears next to an element while it is hovered or focused: a title with optional icon, description and illustration, and a pointer towards the element.
+- [TopNav](docs/components/TopNav.md): Horizontal navigation between the main sections of a site or an app: a nav landmark holding a list of links. Five sizes; the current item takes one of six active looks, the others are plain or outlined.
+- [Video](docs/components/Video.md): A video behind its poster, with the kit's play button. Once it starts, the browser's own controls take over.
+- [WalletGroup](docs/components/WalletGroup.md): The wallets something supports: a row of marks side by side, or four marks packed into the space of an icon.
+
+### Organisms
+
+- [BrowserWindow](docs/components/BrowserWindow.md): The toolbar of a desktop browser, for mock-ups of a page: window controls, sidebar and history buttons, the address and the page actions.
+- [Chart](docs/components/Chart.md): A figure of a dashboard with its trend: label, value and change above a line chart drawn from data, with room for a range switcher under it.
+- [DatePicker](docs/components/DatePicker.md): A calendar panel to pick one day or a range of days, with a Cancel / Apply footer. Three layouts: a single date with a large summary, a compact single date with a date field, and a range over two months with date fields and optional shortcuts.
+- [FileCover](docs/components/FileCover.md): The cover of a design file, the thumbnail shown in the file browser: the name of the project, its stage, the people on it and the brand mark.
+- [Keyboard](docs/components/Keyboard.md): The mobile on-screen keyboard, for device mock-ups: letters, numbers, the number pad and the emoji grid, built from KeyboardKey.
+- [MobileBrowserWindow](docs/components/MobileBrowserWindow.md): The bar of a mobile browser, for device mock-ups: back, the address, a menu and the home indicator, floating over the bottom of a page.
+- [MobileDevice](docs/components/MobileDevice.md): A phone, for mock-ups of a mobile screen: the body, the bezel and the side buttons around a 402×874 display, with a status bar and a browser bar over it.
+- [Modal](docs/components/Modal.md): A dialog over the page that asks for a decision or a short task. A panel on desktop, a bottom sheet on mobile, built from a header, a body and actions.
+- [PriceCard](docs/components/PriceCard.md): A pricing plan on a card: name, price and period, an optional icon and "recommended" tag, the list of features and the calls to action.
+- [Sidebar](docs/components/Sidebar.md): The side panel of an app: a header with the brand and the control that collapses it, the main actions, sections of navigation that scroll, and a footer with secondary links, the theme switch and the profile. Collapsed, it becomes a 64px rail of icons.
+- [Table](docs/components/Table.md): A data table on a raised surface: a real <table> of TableCells that scrolls inside the surface when it does not fit, with a header that stays in place and an optional Pagination under it.
+- [WalletSelection](docs/components/WalletSelection.md): One wallet to connect with: its mark and name in a row that is a button. What pressing it does is written at the end while the row is hovered, focused or pressed.
+
+## Whole screens to learn from
+
+Example screens built only with the kit. They are not in the package: read their source for how components are composed into a page.
+
+- [Landing](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/Landing) ([live](https://atomize-react-explorer.vercel.app/?path=templates-landing)): The landing page of the kit itself: a floating header with the logo, the navigation and two actions, a headline with two calls to action, and a collage of the library’s own components.
+- [MobileAddBiometrics](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/MobileAddBiometrics) ([live](https://atomize-react-explorer.vercel.app/?path=templates-mobileaddbiometrics)): Mobile template: the step of the onboarding that offers biometric unlock. A back control, a heading and, at the bottom of the screen, a card with the switch and "Next".
+- [MobileAuthCode](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/MobileAuthCode) ([live](https://atomize-react-explorer.vercel.app/?path=templates-mobileauthcode)): Mobile template: the second step of the authentication flow. A back control, a heading, the six cells of the verification code, "Resend code", "Continue" and the referral link.
+- [MobileAuthEmail](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/MobileAuthEmail) ([live](https://atomize-react-explorer.vercel.app/?path=templates-mobileauthemail)): Mobile template: the first step of the authentication flow. A back control, a heading, the e-mail field, "Continue" and the referral link.
+- [MobileDepositAddress](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/MobileDepositAddress) ([live](https://atomize-react-explorer.vercel.app/?path=templates-mobiledepositaddress)): Mobile template: the sheet with the address to deposit to. The shortened address, its QR code, the supported networks, and "Share" and "Copy".
+- [MobileOnboarding](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/MobileOnboarding) ([live](https://atomize-react-explorer.vercel.app/?path=templates-mobileonboarding)): Mobile template: the first screen of an app. A photograph that fades into the surface and, at the bottom, a centred heading, the position in the sequence, "Get started" and the legal note.
+- [MobilePortfolio](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/MobilePortfolio) ([live](https://atomize-react-explorer.vercel.app/?path=templates-mobileportfolio)): Mobile template: the home of a wallet. The account, the balance with its chart and range switcher, the three main actions, the list of assets and the docked navigation.
+- [MobileUsername](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/MobileUsername) ([live](https://atomize-react-explorer.vercel.app/?path=templates-mobileusername)): Mobile template: the step of the onboarding that asks for a username. A back control, a heading, the field and, at the bottom of the screen, "Continue" and "Skip for now".
+- [PortfolioCover](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/PortfolioCover) ([live](https://atomize-react-explorer.vercel.app/?path=templates-portfoliocover)): The cover of an illustrator’s portfolio: a header with a portrait and three links, a greeting next to one sentence about the author, and a row of four large, overlapping pieces of work that runs off the end of the screen.
+- [PortfolioGallery](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/PortfolioGallery) ([live](https://atomize-react-explorer.vercel.app/?path=templates-portfoliogallery)): The home of a designer’s portfolio: a header with the navigation, a theme switcher and a call to action, three lines of introduction and a loose collage of seven pieces of work.
+- [Pricing](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/Pricing) ([live](https://atomize-react-explorer.vercel.app/?path=templates-pricing)): The pricing page of a product: a floating header with the logo, the navigation and two actions, a heading, a monthly/yearly switcher and three plans side by side.
+- [Settings](https://github.com/youngcreatorsystem/atomize-react/tree/main/packages/ui/src/templates/Settings) ([live](https://atomize-react-explorer.vercel.app/?path=templates-settings)): The team page of an app’s settings: the rail of the app with the account menu, the navigation of the settings, a card to invite members and the table of the team with its pagination.
+
+## More
+
+- [docs/tokens.md](docs/tokens.md): the custom properties to style with
+- [docs/icons.md](docs/icons.md): the 175 icon names
+- [README.md](README.md): entry points, theming, overlays
+- Explorer, every component live with controls: https://atomize-react-explorer.vercel.app
+- Source and issues: https://github.com/youngcreatorsystem/atomize-react

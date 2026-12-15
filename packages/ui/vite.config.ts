@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 
 const src = (p: string) => fileURLToPath(new URL(`./src/${p}`, import.meta.url));
+const clientModule = /\/src\/(components\/|theme\/(ThemeProvider|usePortalTheme)\.)/;
 
 export default defineConfig({
   plugins: [react()],
@@ -28,6 +29,11 @@ export default defineConfig({
         preserveModules: true,
         preserveModulesRoot: 'src',
         entryFileNames: '[name].js',
+        // Components use state, effects and context: under React Server
+        // Components (the Next.js App Router) each of their modules has to say
+        // so. Tokens, theme attributes and icons carry no directive and stay
+        // usable on the server.
+        banner: (chunk) => (clientModule.test(chunk.facadeModuleId ?? '') ? "'use client';" : ''),
       },
     },
   },
