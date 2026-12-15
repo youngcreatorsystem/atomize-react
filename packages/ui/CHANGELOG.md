@@ -1,5 +1,11 @@
 # @youngcreatorsystem/atomize-react
 
+## 0.1.1
+
+### Patch Changes
+
+- 3652a09: The type declarations no longer import a stylesheet: `dist/index.d.ts` carried `import './styles/index.css'`, a file the package does not ship, which failed a type check with `skipLibCheck` off.
+
 ## 0.1.0
 
 ### Minor Changes
