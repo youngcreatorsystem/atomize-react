@@ -163,3 +163,7 @@ A template is one of the kit's example screens, in `packages/ui/src/templates/<N
 ## Releasing
 
 Changesets pile up on `main`. Running the **Release** workflow (Actions → Release → Run workflow) versions the package, writes the changelog, publishes to GitHub Packages and tags the release.
+
+### Publishing the explorer
+
+`pnpm deploy:explorer` builds the explorer here and publishes it to the Vercel project as a prebuilt static site: production by default, a preview URL with `--preview`. It needs the Vercel CLI, logged in, and `apps/explorer` linked once (`vercel link --cwd apps/explorer`). The project is protected by Vercel Authentication: only members of the team can open it. Keep it that way while the kit's artwork is in the build.

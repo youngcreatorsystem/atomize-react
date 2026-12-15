@@ -105,6 +105,8 @@ Tokens, icons and artwork are **generated** from the Figma file and committed; d
 
 ### The explorer
 
+Online at <https://atomize-react-explorer.vercel.app>, behind the team's Vercel login (`pnpm deploy:explorer` publishes it; see [CONTRIBUTING](CONTRIBUTING.md#publishing-the-explorer)).
+
 - **Navigation** by Atomic Design level: Tokens, Atoms, Molecules, Organisms, Templates.
 - **Canvas** — one story at a time in an isolated frame, with **Controls** for every prop.
 - **Toolbar** — the five theme axes, the kit's viewports, forced `hover` / `focus` / `active` states.
