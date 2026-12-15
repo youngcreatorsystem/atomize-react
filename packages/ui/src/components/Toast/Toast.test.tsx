@@ -9,6 +9,7 @@ import { Button } from '../Button';
 import {
   Toast,
   ToastAction,
+  ToastCard,
   Toaster,
   toastTones,
   toasterPositions,
@@ -688,5 +689,69 @@ describe('useToast', () => {
     expect(toast()).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1));
     expect(queryToast()).not.toBeInTheDocument();
+  });
+});
+
+describe('ToastCard', () => {
+  it('draws the toast in the flow of the page, outside a Toaster, and announces nothing', () => {
+    const { container } = render(
+      <ToastCard
+        data-testid="card"
+        tone="success"
+        icon={<IconInfo />}
+        title="General information"
+        secondaryText="• now"
+        description="Saved to your library"
+        supportText="This toast will close in 5 seconds"
+      />,
+    );
+    const card = screen.getByTestId('card');
+    expect(card.tagName).toBe('DIV');
+    expect(card).toHaveClass('root', 'toned', 'success');
+    expect(card).toHaveTextContent('General information • now Saved to your library');
+    expect(card).toHaveTextContent('This toast will close in 5 seconds');
+    // No live region, no viewport: only the card is rendered.
+    expect(container.querySelector('[role="status"], [aria-live], ol')).toBeNull();
+    expect(document.body.querySelector('[role="status"], [role="region"]')).toBeNull();
+  });
+
+  it('reports the close button and leaves the card in place', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(<ToastCard data-testid="card" title="Saved" onClose={onClose} />);
+    const close = screen.getByRole('button', { name: 'Close' });
+    expect(close).toHaveAccessibleDescription('Saved');
+    await user.click(close);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('card')).toBeInTheDocument();
+  });
+
+  it('hides the close button, names it, takes actions, ref and className', () => {
+    const ref = createRef<HTMLDivElement>();
+    const { rerender } = render(
+      <ToastCard
+        ref={ref}
+        className="mine"
+        title="Saved"
+        closable={false}
+        actions={<Button size="sm">Undo</Button>}
+      />,
+    );
+    expect(ref.current).toHaveClass('root', 'mine');
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument();
+    rerender(<ToastCard title="Saved" closeLabel="Dismiss" />);
+    expect(screen.getByRole('button', { name: 'Dismiss' })).toBeInTheDocument();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(
+      <ToastCard
+        icon={<IconInfo />}
+        title="General information"
+        supportText="This toast will close in 5 seconds"
+      />,
+    );
+    await expectNoA11yViolations(container);
   });
 });

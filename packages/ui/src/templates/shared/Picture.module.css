@@ -16,6 +16,9 @@
 .brand {
   --_surface: var(--az-color-brand-400);
 }
+.none {
+  --_surface: transparent;
+}
 
 /* Figma scale mode "Fill": cover the box, cropped around the centre. */
 .image {

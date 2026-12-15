@@ -1,6 +1,7 @@
 export {
   Toast,
   ToastAction,
+  ToastCard,
   Toaster,
   toastTones,
   toastTypes,
@@ -8,6 +9,7 @@ export {
   toasterSwipeDirections,
   useToast,
   type ToastActionProps,
+  type ToastCardProps,
   type ToastOptions,
   type ToastProps,
   type ToastTone,

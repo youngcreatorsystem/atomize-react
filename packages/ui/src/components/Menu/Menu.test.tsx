@@ -8,7 +8,8 @@ import { ThemeProvider } from '../../theme/ThemeProvider';
 import { Button } from '../Button';
 import { Input } from '../Input';
 import { Tag } from '../Tag';
-import { Menu, menuAligns, menuSides, type MenuContentProps, type MenuProps } from './Menu';
+import { ListItem } from '../ListItem';
+import { Menu, MenuPanel, menuAligns, menuSides, type MenuContentProps, type MenuProps } from './Menu';
 
 /**
  * jsdom has no ResizeObserver and no layout. Radix needs the first to position
@@ -425,5 +426,63 @@ describe('Menu', () => {
     const { baseElement } = render(<Fixture />);
     await user.click(trigger());
     await expectNoA11yViolations(baseElement);
+  });
+});
+
+describe('MenuPanel', () => {
+  const panel = (search?: boolean) => (
+    <MenuPanel
+      data-testid="panel"
+      search={
+        search ? (
+          <Input size="sm" aria-label="Search" placeholder="Search" leftIcon={<IconSearch />} />
+        ) : undefined
+      }
+    >
+      <ListItem asChild variant="menu" leftIcon={<IconUser />}>
+        <a href="#profile">Profile</a>
+      </ListItem>
+      <ListItem asChild variant="menu">
+        <button type="button">Logout</button>
+      </ListItem>
+    </MenuPanel>
+  );
+
+  it('draws the surface of a menu in the flow of the page, with no menu role', () => {
+    render(panel());
+    const root = screen.getByTestId('panel');
+    expect(root.tagName).toBe('DIV');
+    expect(root).toHaveClass('surface', 'panel');
+    expect(root).not.toHaveClass('content');
+    expect(root).not.toHaveAttribute('role');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Profile' })).toHaveClass('root', 'menu', 'interactive');
+    expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument();
+    expect(root.querySelector('.search')).toBeNull();
+  });
+
+  it('puts the search field above the rows', () => {
+    render(panel(true));
+    const root = screen.getByTestId('panel');
+    const field = screen.getByRole('textbox', { name: 'Search' });
+    expect(root.firstElementChild).toHaveClass('search');
+    expect(root.firstElementChild).toContainElement(field);
+    expect(root.lastElementChild).toHaveClass('list');
+  });
+
+  it('forwards ref, className and native attributes', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <MenuPanel ref={ref} className="mine" aria-label="Account">
+        <ListItem variant="menu">Profile</ListItem>
+      </MenuPanel>,
+    );
+    expect(ref.current).toHaveClass('surface', 'panel', 'mine');
+    expect(ref.current).toHaveAttribute('aria-label', 'Account');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<nav aria-label="Account">{panel(true)}</nav>);
+    await expectNoA11yViolations(container);
   });
 });

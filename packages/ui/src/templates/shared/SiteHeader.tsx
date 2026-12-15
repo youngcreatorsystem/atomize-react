@@ -6,9 +6,10 @@ import styles from './SiteHeader.module.css';
  * The header bars the desktop example screens draw. `bar` is the edge-to-edge
  * gradient bar of "Example 1 — Portfolio", `plain` the taller bar with only a
  * hairline under it of "Example 3 — Portfolio", `floating` the rounded bar
- * inset from the edges of "Example 4 — Pricing".
+ * inset from the edges of "Example 4 — Pricing", `raised` the bar lifted by a
+ * shadow of "Example 5 — Landing".
  */
-export const siteHeaderVariants = ['bar', 'plain', 'floating'] as const;
+export const siteHeaderVariants = ['bar', 'plain', 'floating', 'raised'] as const;
 
 export type SiteHeaderVariant = (typeof siteHeaderVariants)[number];
 

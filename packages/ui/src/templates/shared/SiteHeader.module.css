@@ -1,5 +1,5 @@
 /*
- * SiteHeader — Figma: Example Screens, the "Header" frame of Example 1, 3 and 4.
+ * SiteHeader — Figma: Example Screens, the "Header" frame of Example 1, 3, 4 and 5.
  * A variant class fills the slots (--_height, --_pad-*, --_radius, --_fill,
  * --_line) and the root paints from them. Every value is a token.
  */
@@ -101,5 +101,21 @@
 
   inline-size: min(100% - 2 * var(--az-space-md), var(--_max-width));
   margin-block-start: var(--az-space-md);
+  margin-inline: auto;
+}
+
+/* Example 5 — Landing: 56px, less rounded, lifted by a shadow, 16px under the top edge and 1440px wide at most. */
+.raised {
+  --_height: var(--az-space-16xl);
+  --_pad-block: var(--az-space-md);
+  --_pad-start: var(--az-space-3xl);
+  --_pad-end: var(--az-space-xl);
+  --_radius: var(--az-radius-3xl);
+  --_fill: linear-gradient(to bottom, var(--az-surface-special-blur-base-dark), var(--az-surface-s2));
+  --_line: inset 0 0 0 1px var(--az-outline-base-em), var(--az-effect-elevation-e3);
+  --_max-width: 90rem; /* raw: Figma draws the bar 1440px wide in the 1728px frame */
+
+  inline-size: min(100% - 2 * var(--az-space-3xl), var(--_max-width));
+  margin-block-start: var(--az-space-3xl);
   margin-inline: auto;
 }

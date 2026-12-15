@@ -6,9 +6,9 @@ import styles from './Picture.module.css';
  * Colour painted under the image, and alone until the image exists. `neutral`
  * is the translucent surface Figma puts under a cut-out image
  * (`Inverse_white/alpha_12`), `brand` the brand colour it puts under another
- * (`Color/Brand/400`).
+ * (`Color/Brand/400`), `none` nothing: a cut-out placed straight on the page.
  */
-export const pictureSurfaces = ['neutral', 'brand'] as const;
+export const pictureSurfaces = ['neutral', 'brand', 'none'] as const;
 
 export type PictureSurface = (typeof pictureSurfaces)[number];
 

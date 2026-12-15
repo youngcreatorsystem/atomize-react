@@ -1,0 +1,443 @@
+/*
+ * Landing — Figma: Example Screens / "Example 5 — Landing" (22249:75154).
+ * Page layout, plus the frames Figma draws in the screen itself (the cards and
+ * chips of the collage). The header is the shared SiteHeader, everything else
+ * a library component. Every value is a token, except the sizes Figma hard-codes.
+ */
+.root {
+  position: relative;
+  /* The cut-out pictures sit behind the content, above the background. */
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* The frame is one screen: 1728×1040. */
+  min-block-size: 100dvh;
+  /* Figma clips the frame: the cut-out pictures run off its edges. */
+  overflow: hidden;
+  /*
+   * Figma "Hero_section", which covers the frame: linear, top to bottom,
+   * Surface/primary_high_em at 0, Surface/primary_med_em at 24%, Surface/s0
+   * from 64%. Under it the fill of the frame: Surface/Special/light-s0_dark-s3
+   * at 0, Surface/Special/light-s0_dark-s1 at 36%, Surface/s1 from 80%.
+   */
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--az-surface-primary-high-em),
+      var(--az-surface-primary-med-em) 24%,
+      var(--az-surface-s0) 64%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--az-surface-special-light-s0-dark-s3),
+      var(--az-surface-special-light-s0-dark-s1) 36%,
+      var(--az-surface-s1) 80%
+    );
+  color: var(--az-text-high-em);
+}
+
+/* Figma fixes "Get it now!" at 112px in the header; the button fills the box. */
+.headerAction {
+  display: inline-flex;
+  flex: none;
+  inline-size: 7rem; /* raw: 112px, the fixed width Figma gives the button; no token */
+}
+
+/*
+ * Figma "Hero_section": a column 1440px wide in the 1728px frame, like the
+ * header, its two blocks centred and 80px apart, with 80px under it.
+ */
+.main {
+  --_gutter: var(--az-space-7xl);
+  --_max-width: 90rem; /* raw: Figma pads the section 144px a side, which leaves 1440px of content */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: min(100% - 2 * var(--_gutter), var(--_max-width));
+  margin-inline: auto;
+  padding-block-start: 5.5rem; /* raw: Figma starts the content 160px from the top of the frame; the header takes 72px */
+  padding-block-end: var(--az-space-20xl);
+  gap: var(--az-space-20xl);
+}
+
+/* ── Cut-out pictures ──────────────────────────────────────────────── */
+/*
+ * Figma "image 1" and "image 2": 736×453, placed freely in the 1728px frame.
+ * The first is pinned to the start edge and hangs 280px out of it, 540px from
+ * the top; the second is mirrored, pinned to the end edge, hangs 264px out of
+ * it, 331px from the top. On a narrower page they shrink with it, so they
+ * keep peeking in by the same share of the width.
+ */
+.cutout {
+  position: absolute;
+  z-index: -1;
+  inline-size: min(46rem, 100% * 736 / 1728); /* raw: 736px, the width Figma draws the picture at */
+  aspect-ratio: 736 / 453;
+  pointer-events: none;
+}
+.cutoutStart {
+  inset-block-start: 33.75rem; /* raw: 540px from the top of the frame */
+  inset-inline-start: max(-17.5rem, 100% * -280 / 1728); /* raw: 280px out of the start edge */
+}
+.cutoutEnd {
+  inset-block-start: 20.6875rem; /* raw: 331px from the top of the frame */
+  inset-inline-end: max(-16.5rem, 100% * -264 / 1728); /* raw: 264px out of the end edge */
+  /* Figma flips the second picture. */
+  transform: scaleX(-1);
+}
+
+/* ── Headline and calls to action ──────────────────────────────────── */
+/* Figma "Text_wrap": the headline and the actions, centred, 16px apart. */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  gap: var(--az-space-3xl);
+}
+
+.title {
+  margin: 0;
+  color: var(--az-text-inverse-black);
+  font: var(--az-type-heading-6-medium);
+  letter-spacing: var(--az-type-heading-6-medium-tracking);
+  text-align: center;
+  /* Figma also draws an inner shadow in the glyphs, which CSS cannot. */
+  text-shadow: 0 1px 2px var(--az-inverse-white-alpha-9); /* raw: the 2px blur of the drop shadow Figma puts on the text */
+}
+
+/* Figma "CTAs": a row padded 20px above only, its buttons 12px apart. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding-block-start: var(--az-space-5xl);
+  gap: var(--az-space-xl);
+}
+/*
+ * Figma puts Elevation/e3 on the row, which has no fill of its own: the shadow
+ * is cast by each button. The box around a button carries it, with its radius.
+ */
+.action {
+  display: inline-flex;
+  max-inline-size: 100%;
+  border-radius: var(--az-radius-component-lg);
+  box-shadow: var(--az-effect-elevation-e3);
+}
+.actionWide {
+  inline-size: 10rem; /* raw: 160px, the fixed width Figma gives "Get it now!"; no token */
+}
+
+/* ── Collage ───────────────────────────────────────────────────────── */
+/*
+ * Figma "Atomize_hero_image": four columns of components, 32px apart, in a
+ * frame padded 32px. The element around the frame measures the room there is:
+ * the frame hugs the columns it shows and never grows past it.
+ */
+.showcase {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  container-type: inline-size;
+}
+
+.collage {
+  --_columns: 80rem; /* raw: 384 + 352 + 240 + 304px, the widths of the four columns */
+  /* The gaps between the columns shown and the two paddings share the room that is left. */
+  --_slots: 5;
+  /* Figma: 32px, when the page is as wide as the frame; never under 16px. */
+  --_gap: clamp(var(--az-space-3xl), (100cqi - var(--_columns)) / var(--_slots), var(--az-space-10xl));
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--_gap);
+  gap: var(--_gap);
+  overflow: hidden;
+  border-radius: var(--az-radius-14xl);
+  /* Figma: linear, top to bottom, Surface/Special/blur_base_light at 0, Surface/Special/light-s0_dark-s1 from 64%. */
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-blur-base-light),
+    var(--az-surface-special-light-s0-dark-s1) 64%
+  );
+  box-shadow: inset 0 0 0 1px var(--az-outline-base-em);
+}
+
+/* A column keeps the width Figma gives it; alone on a phone, it narrows with the frame. */
+.column {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: var(--_width);
+  min-inline-size: 0;
+  gap: var(--az-space-7xl);
+}
+.column1 {
+  --_width: 24rem; /* raw: 384px, the width of "Wrap_1" */
+
+  gap: var(--az-space-10xl);
+}
+.column2 {
+  --_width: 22rem; /* raw: 352px, the width of "Wrap_3" */
+}
+.column3 {
+  --_width: 15rem; /* raw: 240px, the width of the first "Wrap_4" */
+}
+.column4 {
+  --_width: 19rem; /* raw: 304px, the width of the second "Wrap_4" */
+}
+
+/*
+ * The columns that do not fit at 16px apart are left out, from the last: the
+ * collage is a picture, and what remains is drawn at its real size.
+ */
+@container (width < 1360px) {
+  .collage {
+    --_columns: 61rem; /* raw: 384 + 352 + 240px, the first three columns */
+    --_slots: 4;
+  }
+  .column4 {
+    display: none;
+  }
+}
+@container (width < 1040px) {
+  .collage {
+    --_columns: 46rem; /* raw: 384 + 352px, the first two columns */
+    --_slots: 3;
+  }
+  .column3 {
+    display: none;
+  }
+}
+@container (width < 784px) {
+  .collage {
+    --_columns: 24rem; /* raw: 384px, the first column */
+    --_slots: 2;
+  }
+  .column2 {
+    display: none;
+  }
+}
+
+/* Figma stretches most of what a column holds to its width ("Fill"). */
+.stretch {
+  align-self: stretch;
+}
+
+/* ── Frames of the collage ─────────────────────────────────────────── */
+/*
+ * Figma "Profile": a List row (lg) on Surface/Special/light-s0_dark-s3, padded
+ * 8px a side, stroked and raised. Figma pads the row 14px instead of its 12px:
+ * the 2px are added here, around the row.
+ */
+.profile {
+  align-self: stretch;
+  box-sizing: border-box;
+  padding: var(--az-space-xxs) var(--az-space-md);
+  overflow: hidden;
+  border-radius: var(--az-radius-5xl);
+  background-color: var(--az-surface-special-light-s0-dark-s3);
+  box-shadow:
+    inset 0 0 0 1px var(--az-outline-base-em),
+    var(--az-effect-elevation-e3);
+}
+/* Stands in for the 40px round picture of the row when it has no source. */
+.portrait {
+  inline-size: var(--az-space-12xl);
+  block-size: var(--az-space-12xl);
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+}
+
+/* Figma "Image": a pill-shaped picture in a frame padded 12px, with the Outline/Sheet_special stroke. */
+.pictureCard {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-fill-outline-sheet-special);
+  --_outline-width: 1px;
+
+  align-self: stretch;
+  box-sizing: border-box;
+  padding: var(--az-space-xl);
+  border-radius: var(--az-radius-8xl);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-blur-base-light),
+    var(--az-surface-special-light-s0-dark-s2)
+  );
+}
+.picture {
+  block-size: 8.5rem; /* raw: 136px, the height Figma draws the picture at */
+  border-radius: var(--az-radius-round);
+  box-shadow: var(--az-effect-elevation-e1);
+}
+
+/*
+ * Figma "Utility" and "Web3": a raised row of small components, centred, padded
+ * 14px and 16px. "Utility" spaces them 16px apart, "Web3" 18px.
+ */
+.tray {
+  --_tray-gap: var(--az-space-3xl);
+
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--az-space-2xl) var(--az-space-3xl);
+  gap: var(--_tray-gap);
+  border-radius: var(--az-radius-5xl);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-light-s0-dark-s3),
+    var(--az-surface-s2)
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--az-outline-base-em),
+    var(--az-effect-elevation-e4);
+}
+.trayMarks {
+  --_tray-gap: var(--az-space-4xl);
+}
+/* Carries the theme axis Figma pins on one component of the row. */
+.pinned {
+  display: inline-flex;
+}
+
+/* Figma "Typpgraphy": a raised sample of the type scale inside a frame padded 8px. */
+.typeCard {
+  align-self: stretch;
+  box-sizing: border-box;
+  padding: var(--az-space-md);
+  border-radius: var(--az-radius-10xl);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-blur-base-light),
+    var(--az-surface-special-light-s0-dark-s2)
+  );
+  box-shadow: inset 0 0 0 1px var(--az-outline-low-em);
+}
+.typeSample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--az-space-7xl) var(--az-space-md);
+  gap: var(--az-space-xl);
+  border-radius: var(--az-radius-9xl);
+  background-image: linear-gradient(
+    to bottom,
+    var(--az-surface-special-light-s0-dark-s3),
+    var(--az-surface-special-light-s0-dark-s2)
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--az-outline-base-em),
+    var(--az-effect-elevation-e5);
+}
+.typeLabel {
+  color: var(--az-text-low-em);
+  font: var(--az-type-title-2-medium);
+  letter-spacing: var(--az-type-title-2-medium-tracking);
+  text-align: center;
+  /* Figma: the layer is 72% opaque. */
+  opacity: 0.72;
+}
+.typeGlyphs {
+  align-self: stretch;
+  color: var(--az-text-primary-med-em);
+  font: var(--az-type-display-1-semibold);
+  letter-spacing: var(--az-type-display-1-semibold-tracking);
+  text-align: center;
+}
+
+/*
+ * Figma "Chips": a 40px label that names a token, stroked 1px with a 3px
+ * bottom edge. Figma draws it in the frame: it is neither a Tag nor a Chip.
+ */
+.chip {
+  composes: gradientOutline from '../../styles/shared.module.css';
+
+  --_outline: var(--az-outline-base-em);
+  --_outline-width: 1px 1px 3px; /* raw: Figma strokes the bottom edge 3px; no token */
+
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  block-size: var(--az-space-12xl);
+  padding: var(--az-space-xs) var(--az-space-xl);
+  gap: var(--az-space-xs);
+  border-radius: var(--az-radius-component-md);
+  background-color: var(--_chip-fill);
+  box-shadow: var(--az-effect-elevation-e2);
+}
+.chipS3 {
+  --_chip-fill: var(--az-surface-special-light-s0-dark-s3);
+}
+.chipS2 {
+  --_chip-fill: var(--az-surface-special-light-s0-dark-s2);
+}
+.chipLead {
+  --az-icon-size: var(--az-space-3xl);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--az-text-high-em);
+}
+.chipText {
+  display: inline-flex;
+  min-inline-size: 0;
+  padding-inline: var(--az-space-xs);
+  font: var(--az-type-title-1-medium);
+  letter-spacing: var(--az-type-title-1-medium-tracking);
+  white-space: nowrap;
+}
+.chipKey {
+  color: var(--az-text-high-em);
+}
+.chipValue {
+  color: var(--az-text-low-em);
+}
+/* Figma "Status": a 16px dot of the colour the chip names, ringed 2px outside. Not the Status component. */
+.swatch {
+  display: block;
+  inline-size: var(--az-space-3xl);
+  block-size: var(--az-space-3xl);
+  border-radius: var(--az-radius-round);
+  background-color: var(--az-surface-primary-med-em);
+  box-shadow:
+    0 0 0 var(--az-space-xxs) var(--az-outline-inverse-black),
+    var(--az-effect-component-effect-primary-default);
+}
+
+/* ── Mobile ────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .main {
+    --_gutter: var(--az-space-3xl);
+  }
+  /* The headline wraps where it needs to, without the line break Figma sets on the desktop. */
+  .break {
+    display: none;
+  }
+  /* There is no room beside the text: the pictures would sit under it. */
+  .root .cutout {
+    display: none;
+  }
+}

@@ -241,6 +241,33 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function
   );
 });
 
+export interface MenuPanelProps extends ComponentPropsWithoutRef<'div'> {
+  /** A field above the rows (Figma "Search"): an `Input` in size `sm`. */
+  search?: ReactNode;
+  /** The rows: `ListItem`s with `variant="menu"`, and `Divider`s between groups. */
+  children?: ReactNode;
+}
+
+/**
+ * The panel of a menu on its own, in the flow of the page: the surface, the
+ * optional search field and the list. For a picture of the component, or for a
+ * panel you open and place yourself. It has no menu role and no keyboard
+ * behaviour: its rows are whatever you render them as (links, buttons). For a
+ * menu that opens from a trigger, use `Menu`.
+ */
+export const MenuPanel = forwardRef<HTMLDivElement, MenuPanelProps>(function MenuPanel(
+  { search, className, children, ...rest },
+  ref,
+) {
+  const hasSearch = search !== undefined && search !== null && search !== false;
+  return (
+    <div ref={ref} className={clsx(styles.surface, styles.panel, className)} {...rest}>
+      {hasSearch ? <div className={styles.search}>{search}</div> : null}
+      <div className={styles.list}>{children}</div>
+    </div>
+  );
+});
+
 /**
  * An action of the menu, drawn as a `ListItem`: icon or image, text,
  * description, trailing text, icons and tags. With `asChild` it renders its

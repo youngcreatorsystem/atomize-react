@@ -4,6 +4,7 @@ import { IconAlert, IconInfo, IconTick } from '../../icons';
 import { Button } from '../Button';
 import {
   Toast,
+  ToastCard,
   Toaster,
   toastTones,
   toastTypes,
@@ -388,6 +389,22 @@ export default defineStories<ToastProps>({
         <Toaster viewportLabel="Upload notifications ({hotkey})">
           <Progress />
         </Toaster>
+      ),
+    },
+    {
+      name: 'Card on its own',
+      description:
+        'ToastCard is the look of a toast in the flow of the page, outside a Toaster: for a picture of the component in documentation or on a marketing page. It is not announced, has no timer and does not close; onClose only reports the button.',
+      layout: 'padded',
+      controls: false,
+      render: () => (
+        <div style={{ maxInlineSize: '24rem' }}>
+          <ToastCard
+            icon={<IconInfo />}
+            title="General information"
+            supportText="This toast will close in 5 seconds"
+          />
+        </div>
       ),
     },
     {

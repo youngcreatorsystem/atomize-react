@@ -16,7 +16,8 @@ import { Button } from '../Button';
 import { IconButton } from '../IconButton';
 import { Input } from '../Input';
 import { Tag } from '../Tag';
-import { Menu, menuAligns, menuSides, type MenuContentProps, type MenuProps } from './Menu';
+import { ListItem } from '../ListItem';
+import { Menu, MenuPanel, menuAligns, menuSides, type MenuContentProps, type MenuProps } from './Menu';
 
 const avatar =
   'data:image/svg+xml,' +
@@ -379,6 +380,42 @@ export default defineStories<MenuProps>({
             </Menu>
           </Labeled>
         </Stack>
+      ),
+    },
+    {
+      name: 'Panel on its own',
+      description:
+        'MenuPanel is the surface of the menu in the flow of the page: for a picture of the component, or a panel you open and place yourself. It has no menu role or keyboard behaviour; its rows are ListItems with variant="menu", rendered as links or buttons.',
+      layout: 'padded',
+      controls: false,
+      render: () => (
+        <nav aria-label="Account" style={{ inlineSize: '15rem' }}>
+          <MenuPanel
+            search={<Input size="sm" aria-label="Search" placeholder="Search" leftIcon={<IconSearch />} />}
+          >
+            <ListItem asChild variant="menu" leftIcon={<IconUser />}>
+              <a href="#profile">Profile</a>
+            </ListItem>
+            <ListItem
+              asChild
+              variant="menu"
+              leftIcon={<IconActivity />}
+              right={
+                <Tag variant="tertiary" size="sm">
+                  02
+                </Tag>
+              }
+            >
+              <a href="#activity">Activity</a>
+            </ListItem>
+            <ListItem asChild variant="menu" leftIcon={<IconSettings />}>
+              <a href="#settings">Settings</a>
+            </ListItem>
+            <ListItem asChild variant="menu" leftIcon={<IconLogout />}>
+              <button type="button">Logout</button>
+            </ListItem>
+          </MenuPanel>
+        </nav>
       ),
     },
     {

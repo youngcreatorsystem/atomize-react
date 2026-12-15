@@ -70,5 +70,21 @@
       "in": "16115:26826",
       "size": [40, 40]
     }
+  },
+  "Landing": {
+    "heroCutout": {
+      "node": "22252:77398"
+    },
+    "collagePicture": {
+      "node": "22462:45775"
+    },
+    "profilePortrait": {
+      "image": "da90b4e63b4b3c871de51dfb33e51a4d106a3ca9",
+      "in": "22462:45772",
+      "size": [40, 40]
+    },
+    "avatarPortrait": {
+      "node": "22462:45799"
+    }
   }
 }

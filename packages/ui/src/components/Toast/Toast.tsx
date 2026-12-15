@@ -137,33 +137,31 @@ const ToasterContext = createContext<ToasterApi | null>(null);
 
 const isFilled = (node: ReactNode) => node !== undefined && node !== null && node !== false && node !== '';
 
-const ToastRoot = forwardRef<HTMLLIElement, ToastProps>(function Toast(
-  {
-    tone = 'default',
-    title,
-    secondaryText,
-    description,
-    supportText,
-    icon,
-    actions,
-    closable = true,
-    closeLabel = 'Close',
-    className,
-    ...rest
-  },
-  ref,
-) {
-  const titleId = useId();
-  if (!useContext(ToasterContext)) throw new Error('<Toast> must be rendered inside a <Toaster>.');
+type ToastBodyProps = Pick<
+  ToastProps,
+  'title' | 'secondaryText' | 'description' | 'supportText' | 'icon' | 'actions'
+> & {
+  /** Id of the title, which describes the close button. */
+  titleId: string;
+  /** The close button, already wired, or nothing. */
+  close: ReactNode;
+};
 
+/** What a toast holds: the card and the line under it. `Toast` and `ToastCard` wrap it. */
+function ToastBody({
+  title,
+  secondaryText,
+  description,
+  supportText,
+  icon,
+  actions,
+  titleId,
+  close,
+}: ToastBodyProps) {
   // The single spaces are collapsed by the flex layouts; they keep the texts
   // apart in the announcement, which is built from the text nodes of the toast.
   return (
-    <RadixToast.Root
-      ref={ref}
-      className={clsx(styles.root, tone !== 'default' && [styles.toned, styles[tone]], className)}
-      {...rest}
-    >
+    <>
       <div className={styles.card}>
         {isFilled(icon) ? (
           <FeatureIcon variant="primary-light" size="xs" className={styles.icon}>
@@ -192,14 +190,7 @@ const ToastRoot = forwardRef<HTMLLIElement, ToastProps>(function Toast(
           </div>{' '}
           {isFilled(actions) ? <div className={styles.actions}>{actions}</div> : null}
         </div>
-        {closable ? (
-          <RadixToast.Close asChild>
-            {/* Named "Close" and described by the title, to tell several toasts apart. */}
-            <IconButton variant="tertiary" size="sm" aria-label={closeLabel} aria-describedby={titleId}>
-              <IconCross />
-            </IconButton>
-          </RadixToast.Close>
-        ) : null}
+        {close}
       </div>
       {isFilled(supportText) ? (
         <>
@@ -207,7 +198,118 @@ const ToastRoot = forwardRef<HTMLLIElement, ToastProps>(function Toast(
           <div className={styles.supportText}>{supportText}</div>
         </>
       ) : null}
+    </>
+  );
+}
+
+const toneClass = (tone: ToastTone) => tone !== 'default' && [styles.toned, styles[tone]];
+
+const ToastRoot = forwardRef<HTMLLIElement, ToastProps>(function Toast(
+  {
+    tone = 'default',
+    title,
+    secondaryText,
+    description,
+    supportText,
+    icon,
+    actions,
+    closable = true,
+    closeLabel = 'Close',
+    className,
+    ...rest
+  },
+  ref,
+) {
+  const titleId = useId();
+  if (!useContext(ToasterContext)) throw new Error('<Toast> must be rendered inside a <Toaster>.');
+
+  return (
+    <RadixToast.Root ref={ref} className={clsx(styles.root, toneClass(tone), className)} {...rest}>
+      <ToastBody
+        title={title}
+        secondaryText={secondaryText}
+        description={description}
+        supportText={supportText}
+        icon={icon}
+        actions={actions}
+        titleId={titleId}
+        close={
+          closable ? (
+            <RadixToast.Close asChild>
+              {/* Named "Close" and described by the title, to tell several toasts apart. */}
+              <IconButton variant="tertiary" size="sm" aria-label={closeLabel} aria-describedby={titleId}>
+                <IconCross />
+              </IconButton>
+            </RadixToast.Close>
+          ) : null
+        }
+      />
     </RadixToast.Root>
+  );
+});
+
+export interface ToastCardProps
+  extends
+    Omit<ComponentPropsWithoutRef<'div'>, 'title' | 'children'>,
+    Pick<
+      ToastProps,
+      'tone' | 'title' | 'secondaryText' | 'description' | 'supportText' | 'icon' | 'closable' | 'closeLabel'
+    > {
+  /** Actions after the text: plain `Button`s in size `sm`, with their own `onClick`. */
+  actions?: ReactNode;
+  /** Called when the close button is pressed. The card does not go away by itself: remove it. */
+  onClose?: () => void;
+}
+
+/**
+ * The look of a toast on its own, in the flow of the page and outside a
+ * `Toaster`: for a picture of the component in documentation or on a marketing
+ * page. It is not announced, has no timer and does not close by itself. For
+ * feedback to the user, use `Toast`.
+ */
+export const ToastCard = forwardRef<HTMLDivElement, ToastCardProps>(function ToastCard(
+  {
+    tone = 'default',
+    title,
+    secondaryText,
+    description,
+    supportText,
+    icon,
+    actions,
+    closable = true,
+    closeLabel = 'Close',
+    onClose,
+    className,
+    ...rest
+  },
+  ref,
+) {
+  const titleId = useId();
+  return (
+    <div ref={ref} className={clsx(styles.root, toneClass(tone), className)} {...rest}>
+      <ToastBody
+        title={title}
+        secondaryText={secondaryText}
+        description={description}
+        supportText={supportText}
+        icon={icon}
+        actions={actions}
+        titleId={titleId}
+        close={
+          closable ? (
+            <IconButton
+              variant="tertiary"
+              size="sm"
+              aria-label={closeLabel}
+              aria-describedby={titleId}
+              onClick={onClose}
+            >
+              <IconCross />
+            </IconButton>
+          ) : null
+        }
+      />
+    </div>
   );
 });
 

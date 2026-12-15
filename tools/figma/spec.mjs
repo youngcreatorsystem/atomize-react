@@ -105,8 +105,9 @@ function propsOf(n, ctx) {
           : n.stackMode.toLowerCase();
     const top = n.stackVerticalPadding ?? 0;
     const left = n.stackHorizontalPadding ?? 0;
-    const right = n.stackPaddingRight ?? left;
-    const bottom = n.stackPaddingBottom ?? top;
+    // The file stores each side on its own: a side that is not there is 0, not a copy of the opposite one.
+    const right = n.stackPaddingRight ?? 0;
+    const bottom = n.stackPaddingBottom ?? 0;
     if (top || left || right || bottom) {
       p.pad = [
         bound('STACK_PADDING_TOP', top),

@@ -50,8 +50,14 @@
   box-sizing: border-box;
   padding: var(--az-space-md);
 }
-.search + .scroller .list {
+.search + .scroller .list,
+.search + .list {
   padding-block-start: 0;
+}
+
+/* MenuPanel: the same surface in the flow of the page, where it needs no layer of its own. */
+.panel {
+  z-index: auto;
 }
 /*
  * The scroller lays its content out in a shrink-to-fit box: with no width of
