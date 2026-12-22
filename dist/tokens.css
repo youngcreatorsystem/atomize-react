@@ -2572,9 +2572,11 @@
   --az-effect-focus-danger: 0 0 0 2px var(--az-surface-s0), 0 0 0 4px var(--az-outline-danger-high-em);
 }
 
-/* ── Light: semantic adjustments ─────────────────────────────────────── */
+/* ── Light: semantic adjustments ───────────────────────────────────────
+ * Only where a theme is set: an element with the brand but no theme of its
+ * own inherits these, already resolved, from its themed ancestor. */
 :root:not([data-az-brand]):not([data-az-theme='dark']),
-[data-az-brand='piccoli-mondi']:not([data-az-theme='dark']) {
+[data-az-brand='piccoli-mondi'][data-az-theme]:not([data-az-theme='dark']) {
   /* Carta for fields and chips, not a translucent blue-grey. */
   --az-surface-special-secondary-alpha-base: var(--az-color-gray-100);
   /* Status text one step darker than strokes and icons, so it passes AA. */
@@ -2590,9 +2592,12 @@
   --az-surface-warning-med-em: var(--az-color-warning-500);
 }
 
-/* ── Dark: the same idea at night ───────────────────────────────────── */
+/* ── Dark: the same idea at night ─────────────────────────────────────
+ * Also on an element with the brand and no theme of its own inside a dark
+ * theme: it redeclares the brand primitives, so it needs the dark ones. */
 :root:not([data-az-brand])[data-az-theme='dark'],
-[data-az-brand='piccoli-mondi'][data-az-theme='dark'] {
+[data-az-brand='piccoli-mondi'][data-az-theme='dark'],
+[data-az-theme='dark'] [data-az-brand='piccoli-mondi']:not([data-az-theme]) {
   --az-color-brand-50: #262626;
   --az-color-brand-100: #333333;
   --az-color-brand-200: #4a4a4a;
