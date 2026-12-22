@@ -3,9 +3,13 @@ import type { Accent, Brand, Radius, Theme, Typeface } from '../tokens/generated
 export interface ThemeAxes {
     /** Colour theme. Figma collection "Theme". */
     theme: Theme;
-    /** Brand palette and font families. Figma collections "Primitives" + "Font". */
+    /** Brand palette, fonts, weights, type scale and shape. Figma collections "Primitives" + "Font", or a brand file in tokens/brands. */
     brand: Brand;
-    /** Which brand colour plays the primary role. Figma collection "Color Type". */
+    /**
+     * The project's highlight colour (`--az-accent`): progress, highlighter, selected pills, charts.
+     * `nero` keeps the project black and white; the named values are the Piccoli Mondi palette.
+     * The Figma values (`primary`…`quaternary`) pick which palette a Figma brand uses.
+     */
     accent: Accent;
     /** Corner style. Figma collection "Radius". */
     radius: Radius;

@@ -1,9 +1,9 @@
 export declare const themeValues: readonly ["light", "dark", "bright-light", "glass"];
 export type Theme = 'light' | 'dark' | 'bright-light' | 'glass';
-export declare const brandValues: readonly ["atomize", "project-y", "project-x"];
-export type Brand = 'atomize' | 'project-y' | 'project-x';
-export declare const accentValues: readonly ["primary", "secondary", "tertiary", "quaternary"];
-export type Accent = 'primary' | 'secondary' | 'tertiary' | 'quaternary';
+export declare const brandValues: readonly ["piccoli-mondi", "atomize", "project-y", "project-x"];
+export type Brand = 'piccoli-mondi' | 'atomize' | 'project-y' | 'project-x';
+export declare const accentValues: readonly ["nero", "primary", "secondary", "tertiary", "quaternary", "rosso-corallo", "arancio-mandarino", "giallo-sole", "verde-lime", "verde-prato", "verde-menta", "azzurro-cielo", "blu-royal", "viola-ametista", "fucsia", "rosa-confetto"];
+export type Accent = 'nero' | 'primary' | 'secondary' | 'tertiary' | 'quaternary' | 'rosso-corallo' | 'arancio-mandarino' | 'giallo-sole' | 'verde-lime' | 'verde-prato' | 'verde-menta' | 'azzurro-cielo' | 'blu-royal' | 'viola-ametista' | 'fucsia' | 'rosa-confetto';
 export declare const radiusValues: readonly ["regular", "round", "pointed", "flat"];
 export type Radius = 'regular' | 'round' | 'pointed' | 'flat';
 export declare const typefaceValues: readonly ["1", "2"];

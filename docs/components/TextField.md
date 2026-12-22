@@ -57,6 +57,7 @@ Components also take the attributes of the element they render (`className`, `st
 ## Examples in the explorer
 
 - [Playground](https://atomize-react-explorer.vercel.app/?path=molecules-textfield--playground): Every prop, editable from the Controls panel.
+- [All states](https://atomize-react-explorer.vercel.app/?path=molecules-textfield--all-states): Every state of a field side by side. Autofill is not shown: the browser cannot be made to autofill, and the kit draws it the same as Filled.
 - [Default](https://atomize-react-explorer.vercel.app/?path=molecules-textfield--default): Figma State=default: label, empty input with a placeholder, hint. Hover and focus (Figma "hover" and "active") come from the browser: force them from the State menu.
 - [Filled](https://atomize-react-explorer.vercel.app/?path=molecules-textfield--filled): Figma State=filled: the value takes the stronger text colour.
 - [Dark surface](https://atomize-react-explorer.vercel.app/?path=molecules-textfield--dark-surface): Figma State=default_dark and filled_dark: surface="dark" keeps the contrast of a field placed on a darker surface.

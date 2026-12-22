@@ -2155,3 +2155,456 @@
   --az-fill-modal-bg-alpha-dark: linear-gradient(180deg, var(--az-surface-special-blur-base-dark) 0%, var(--az-surface-special-light-s0-dark-s2) 100%);
   --az-fill-keyboard-background: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)), linear-gradient(var(--az-keyboard-keyboard-background), var(--az-keyboard-keyboard-background));
 }
+
+/* ── tokens/semantic.css ── */
+/*
+ * Semantic layer written in code, not in Figma.
+ * Appended by tools/figma/build-tokens.mjs after the Figma tokens and before
+ * the brand files (tokens/brands/*.css), so a brand can override any of it.
+ *
+ * Every alias is restated on each themed element (same scope as the text
+ * styles), so it resolves against the axes of that element.
+ */
+
+/* ── Accent: the one colour a project picks to highlight ─────────────
+ * Progress, highlighter, badges, charts, selected pills. Never the primary
+ * button, which stays the brand's action colour.
+ * Default ("nero"): the brand's own action colour, i.e. a black-and-white
+ * project. Each named accent below swaps it for a colour of the palette. */
+:root,
+[data-az-theme],
+[data-az-brand],
+[data-az-accent],
+[data-az-radius],
+[data-az-typeface],
+[data-az-scale] {
+  --az-accent: var(--az-color-brand-500);
+  --az-accent-hover: var(--az-color-brand-600);
+  --az-accent-soft: var(--az-color-brand-500-alpha-2);
+  --az-text-on-accent: var(--az-color-brand-primary-text-on-primary);
+
+  /* ── Radius by role. A component asks for the role, the brand decides the
+   * shape. Figma brands keep their component scale; a brand can make
+   * controls round without turning every container into a stadium. */
+  --az-radius-control-xs: var(--az-radius-component-xs);
+  --az-radius-control-sm: var(--az-radius-component-sm);
+  --az-radius-control-md: var(--az-radius-component-md);
+  --az-radius-control-lg: var(--az-radius-component-lg);
+  --az-radius-control-xl: var(--az-radius-component-xl);
+  --az-radius-field-xs: var(--az-radius-component-xs);
+  --az-radius-field-sm: var(--az-radius-component-sm);
+  --az-radius-field-md: var(--az-radius-component-md);
+  --az-radius-field-lg: var(--az-radius-component-lg);
+  --az-radius-field-xl: var(--az-radius-component-xl);
+  --az-radius-container-sm: var(--az-radius-component-xl);
+  --az-radius-container-md: var(--az-radius-big-component-xs);
+  --az-radius-container-lg: var(--az-radius-big-component-md);
+
+  /* ── Field states that Figma does not name ─────────────────────────── */
+  --az-field-stroke-focus: var(--az-text-high-em);
+  --az-field-stroke-danger: var(--az-outline-danger-high-em);
+  --az-effect-focus-field: 0 0 0 4px color-mix(in srgb, var(--az-field-stroke-focus) 14%, transparent);
+  --az-effect-focus-field-danger: 0 0 0 4px var(--az-outline-danger-base-em-alpha);
+
+  /* ── Reading: long text, not interface ─────────────────────────────── */
+  --az-type-reading-1: var(--az-typeface-weight-body-normal) var(--az-typeface-size-body-1) / 1.65
+    var(--az-typeface-family-body);
+  --az-type-reading-2: var(--az-typeface-weight-body-normal) var(--az-typeface-size-title-2) / 1.6
+    var(--az-typeface-family-body);
+}
+
+/* Named accents: the Piccoli Mondi palette (Figma "Piccoli Mondi Foundations").
+ * Text on the accent is the darker or lighter ink, whichever reads better. */
+[data-az-accent='rosso-corallo'] {
+  --az-accent: #ff2d4b;
+  --az-accent-hover: #e8213f;
+  --az-accent-soft: rgba(255, 45, 75, 0.2);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='arancio-mandarino'] {
+  --az-accent: #f66f11;
+  --az-accent-hover: #e0620a;
+  --az-accent-soft: rgba(246, 111, 17, 0.2);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='giallo-sole'] {
+  --az-accent: #ffd91a;
+  --az-accent-hover: #f2cc00;
+  --az-accent-soft: rgba(255, 217, 26, 0.32);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='verde-lime'] {
+  --az-accent: #c1ec16;
+  --az-accent-hover: #b0db05;
+  --az-accent-soft: rgba(193, 236, 22, 0.32);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='verde-prato'] {
+  --az-accent: #53d065;
+  --az-accent-hover: #43c055;
+  --az-accent-soft: rgba(83, 208, 101, 0.24);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='verde-menta'] {
+  --az-accent: #1ce3be;
+  --az-accent-hover: #0fd1ad;
+  --az-accent-soft: rgba(28, 227, 190, 0.24);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='azzurro-cielo'] {
+  --az-accent: #1fb8ff;
+  --az-accent-hover: #0ea8f0;
+  --az-accent-soft: rgba(31, 184, 255, 0.22);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='blu-royal'] {
+  --az-accent: #3468f4;
+  --az-accent-hover: #2357e2;
+  --az-accent-soft: rgba(52, 104, 244, 0.2);
+  --az-text-on-accent: #ffffff;
+}
+[data-az-accent='viola-ametista'] {
+  --az-accent: #9d5bf4;
+  --az-accent-hover: #8c49e6;
+  --az-accent-soft: rgba(157, 91, 244, 0.2);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='fucsia'] {
+  --az-accent: #f233b4;
+  --az-accent-hover: #e021a2;
+  --az-accent-soft: rgba(242, 51, 180, 0.2);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='rosa-confetto'] {
+  --az-accent: #ff8fbf;
+  --az-accent-hover: #ff7ab2;
+  --az-accent-soft: rgba(255, 143, 191, 0.28);
+  --az-text-on-accent: #1f1f1f;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────
+ * Three durations and the curves that go with them. A spring for what
+ * enters, a firm ease for what leaves, an emphasized ease for what grows
+ * (a list opening, a bar filling). Exits are shorter than entrances. */
+:root {
+  --az-motion-duration-instant: 80ms;
+  --az-motion-duration-fast: 160ms;
+  --az-motion-duration-base: 260ms;
+  --az-motion-duration-slow: 400ms;
+  --az-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --az-motion-ease-enter: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --az-motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --az-motion-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --az-motion-press-scale: 0.97;
+  --az-motion-enter-distance: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --az-motion-duration-instant: 0.01ms;
+    --az-motion-duration-fast: 0.01ms;
+    --az-motion-duration-base: 0.01ms;
+    --az-motion-duration-slow: 0.01ms;
+    --az-motion-press-scale: 1;
+    --az-motion-enter-distance: 0px;
+  }
+}
+
+/* ── tokens/brands/piccoli-mondi.css ── */
+/*
+ * Brand: Piccoli Mondi — the kit's default.
+ * Colours from the Figma file "Piccoli Mondi Foundations" (Primitivi +
+ * Semantica): bianco fotocopia #FFFFFF, carta #F0F0F0, pannello #F0EFEC,
+ * nero pennarello #1F1F1F, grigio cifra #E9E9E9, verde pillola #2FBF4A and
+ * the 11 accents (tokens/semantic.css, axis `accent`).
+ * Decisions: docs/v2/DECISIONI.md.
+ *
+ * A brand file is plain CSS on the brand selector. The build appends it after
+ * the Figma tokens and tokens/semantic.css, so anything here wins. `:root`
+ * without a brand attribute gets this brand: it is the default.
+ *
+ * Fonts: Suisse Int'l is licensed, the kit does not ship it. The project loads
+ * the faces it uses (400, 500, 600, 700) with @font-face under the family
+ * name "Suisse Int'l". Without them the system sans takes over.
+ */
+
+/* ── Primitives ─────────────────────────────────────────────────────── */
+:root:not([data-az-brand]),
+[data-az-brand='piccoli-mondi'] {
+  /* Neutrals: warm ink, from nero pennarello to carta. */
+  --az-color-gray-50: #f7f7f7;
+  --az-color-gray-100: #f0f0f0; /* carta */
+  --az-color-gray-200: #e9e9e9; /* grigio cifra */
+  --az-color-gray-300: #dadada;
+  --az-color-gray-400: #b8b8b8;
+  --az-color-gray-500: #8f8f8f;
+  --az-color-gray-600: #626262; /* 6.1:1 on white, 5.4:1 on carta */
+  --az-color-gray-700: #4a4a4a;
+  --az-color-gray-800: #333333;
+  --az-color-gray-900: #262626;
+  --az-color-gray-950: #1f1f1f; /* nero pennarello */
+  --az-color-dark-500: #4d4d4d;
+  --az-color-dark-600: #404040;
+  --az-color-dark-700: #333333;
+  --az-color-dark-800: #2a2a2a;
+  --az-color-dark-900: #1f1f1f;
+  --az-color-dark-950: #161616;
+
+  /* Brand = the action colour: nero pennarello. Accents live on their own axis. */
+  --az-color-brand-50: #f7f7f7;
+  --az-color-brand-100: #f0f0f0;
+  --az-color-brand-200: #e0e0e0;
+  --az-color-brand-300: #b8b8b8;
+  --az-color-brand-400: #626262;
+  --az-color-brand-500: #1f1f1f;
+  --az-color-brand-500-alpha-1: rgba(31, 31, 31, 0.12);
+  --az-color-brand-500-alpha-2: rgba(31, 31, 31, 0.2);
+  --az-color-brand-500-alpha-3: rgba(31, 31, 31, 0.24);
+  --az-color-brand-500-alpha-4: rgba(31, 31, 31, 0.4);
+  --az-color-brand-500-alpha-5: rgba(31, 31, 31, 0.56);
+  --az-color-brand-600: #000000;
+  --az-color-brand-700: #000000;
+  --az-color-brand-800: #000000;
+  --az-color-brand-900: #000000;
+  --az-color-brand-950: #000000;
+  --az-color-brand-primary-text-on-primary: #ffffff;
+  --az-color-brand-secondary-text-on-primary: rgba(255, 255, 255, 0.72);
+  --az-color-brand-primary-text-on-success: #1f1f1f;
+  --az-color-brand-secondary-text-on-success: rgba(31, 31, 31, 0.72);
+
+  /* Danger: rosso corallo for strokes and icons, a darker coral for text. */
+  --az-color-danger-50: #fff1f3;
+  --az-color-danger-100: #ffe1e6;
+  --az-color-danger-200: #ffc4cd;
+  --az-color-danger-300: #ff94a4;
+  --az-color-danger-400: #ff5c74;
+  --az-color-danger-500: #ff2d4b; /* rosso corallo */
+  --az-color-danger-500-alpha-1: rgba(255, 45, 75, 0.12);
+  --az-color-danger-500-alpha-2: rgba(255, 45, 75, 0.2);
+  --az-color-danger-500-alpha-3: rgba(255, 45, 75, 0.24);
+  --az-color-danger-500-alpha-4: rgba(255, 45, 75, 0.4);
+  --az-color-danger-500-alpha-5: rgba(255, 45, 75, 0.56);
+  --az-color-danger-600: #d11a36; /* 5.4:1 on white */
+  --az-color-danger-700: #b3122b;
+  --az-color-danger-800: #8e0e22;
+  --az-color-danger-900: #6e0b1a;
+  --az-color-danger-950: #3f040d;
+
+  /* Success: verde pillola. */
+  --az-color-success-50: #f0fbf2;
+  --az-color-success-100: #dcf5e1;
+  --az-color-success-200: #b5ebc0;
+  --az-color-success-300: #7fd991;
+  --az-color-success-400: #53d065;
+  --az-color-success-500: #2fbf4a;
+  --az-color-success-500-alpha-1: rgba(47, 191, 74, 0.12);
+  --az-color-success-500-alpha-2: rgba(47, 191, 74, 0.2);
+  --az-color-success-500-alpha-3: rgba(47, 191, 74, 0.24);
+  --az-color-success-500-alpha-4: rgba(47, 191, 74, 0.4);
+  --az-color-success-500-alpha-5: rgba(47, 191, 74, 0.56);
+  --az-color-success-600: #1a8030; /* 5.0:1 on white */
+  --az-color-success-700: #176e29;
+  --az-color-success-800: #135a22;
+  --az-color-success-900: #0f481c;
+  --az-color-success-950: #06280f;
+
+  /* Warning: giallo sole. Its text is a dark ochre: yellow never carries text. */
+  --az-color-warning-50: #fffce6;
+  --az-color-warning-100: #fff6bf;
+  --az-color-warning-200: #ffee85;
+  --az-color-warning-300: #ffe44d;
+  --az-color-warning-400: #ffde33;
+  --az-color-warning-500: #ffd91a;
+  --az-color-warning-500-alpha-1: rgba(255, 217, 26, 0.16);
+  --az-color-warning-500-alpha-2: rgba(255, 217, 26, 0.28);
+  --az-color-warning-500-alpha-3: rgba(255, 217, 26, 0.36);
+  --az-color-warning-500-alpha-4: rgba(255, 217, 26, 0.5);
+  --az-color-warning-500-alpha-5: rgba(255, 217, 26, 0.64);
+  --az-color-warning-600: #e6bf00;
+  --az-color-warning-700: #8a6d00; /* 4.9:1 on white */
+  --az-color-warning-800: #6e5700;
+  --az-color-warning-900: #574500;
+  --az-color-warning-950: #2e2400;
+
+  /* Info: azzurro cielo; its text is a deep blue. */
+  --az-color-info-50: #eef9ff;
+  --az-color-info-100: #d6f1ff;
+  --az-color-info-200: #ade3ff;
+  --az-color-info-300: #6fd0ff;
+  --az-color-info-400: #3fc2ff;
+  --az-color-info-500: #1fb8ff;
+  --az-color-info-500-alpha-1: rgba(31, 184, 255, 0.12);
+  --az-color-info-500-alpha-2: rgba(31, 184, 255, 0.2);
+  --az-color-info-500-alpha-3: rgba(31, 184, 255, 0.24);
+  --az-color-info-500-alpha-4: rgba(31, 184, 255, 0.4);
+  --az-color-info-500-alpha-5: rgba(31, 184, 255, 0.56);
+  --az-color-info-600: #0a7fbf;
+  --az-color-info-700: #08679c; /* 6.1:1 on white */
+  --az-color-info-800: #06537d;
+  --az-color-info-900: #054466;
+  --az-color-info-950: #022638;
+
+  /* Palette by name, for illustrations, charts and the accent axis. */
+  --az-color-pm-carta: #f0f0f0;
+  --az-color-pm-bianco-fotocopia: #ffffff;
+  --az-color-pm-pannello: #f0efec;
+  --az-color-pm-nero-pennarello: #1f1f1f;
+  --az-color-pm-grigio-cifra: #e9e9e9;
+  --az-color-pm-verde-pillola: #2fbf4a;
+  --az-color-pm-rosso-corallo: #ff2d4b;
+  --az-color-pm-arancio-mandarino: #f66f11;
+  --az-color-pm-giallo-sole: #ffd91a;
+  --az-color-pm-verde-lime: #c1ec16;
+  --az-color-pm-verde-prato: #53d065;
+  --az-color-pm-verde-menta: #1ce3be;
+  --az-color-pm-azzurro-cielo: #1fb8ff;
+  --az-color-pm-blu-royal: #3468f4;
+  --az-color-pm-viola-ametista: #9d5bf4;
+  --az-color-pm-fucsia: #f233b4;
+  --az-color-pm-rosa-confetto: #ff8fbf;
+
+  /* ── Type ─────────────────────────────────────────────────────────
+   * One family, four real weights: 400 text, 500 labels and buttons,
+   * 600 small headings, 700 strong emphasis. No synthesized bold. */
+  --az-font-display-1:
+    "Suisse Int'l", 'Suisse', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --az-font-body-1:
+    "Suisse Int'l", 'Suisse', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --az-font-display-2:
+    "Suisse Int'l", 'Suisse', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --az-font-body-2:
+    "Suisse Int'l Mono", 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --az-font-display-weight-normal: 400;
+  --az-font-display-weight-medium: 500;
+  --az-font-display-weight-semibold: 600;
+  --az-font-display-weight-bold: 700;
+  --az-font-body-weight-normal: 400;
+  --az-font-body-weight-medium: 500;
+  --az-font-body-weight-semibold: 600;
+  --az-font-body-weight-bold: 700;
+  /* Tracking in em, so it follows the size. Headings −2%, displays −3%. */
+  --az-font-letter-spacing-none: 0;
+  --az-font-letter-spacing-spaced-out: 0.04em;
+  --az-font-letter-spacing-xs: -0.02em;
+  --az-font-letter-spacing-sm: -0.03em;
+  --az-font-letter-spacing-md: -0.035em;
+  --az-font-letter-spacing-lg: -0.04em;
+  font-synthesis-weight: none;
+}
+
+/* Scale: on typeface 1 only, so the typeface axis keeps working. */
+:root:not([data-az-brand]),
+[data-az-brand='piccoli-mondi'][data-az-typeface='1'] {
+  /* Scale: 16px base, never under 12px; large sizes grow with the window. */
+  --az-typeface-size-display-3: clamp(3rem, 2rem + 5vw, 6.5rem);
+  --az-typeface-size-display-2: clamp(2.75rem, 1.9rem + 4.2vw, 5.5rem);
+  --az-typeface-size-display-1: clamp(2.5rem, 1.8rem + 3.5vw, 4.5rem);
+  --az-typeface-size-heading-6: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --az-typeface-size-heading-5: clamp(2rem, 1.5rem + 2.4vw, 3rem);
+  --az-typeface-size-heading-4: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --az-typeface-size-heading-3: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --az-typeface-size-heading-2: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --az-typeface-size-heading-1: 1.25rem;
+  --az-typeface-size-title-2: 1.125rem;
+  --az-typeface-size-title-1: 1rem;
+  --az-typeface-size-body-2: 1.0625rem;
+  --az-typeface-size-body-1: 1rem;
+  --az-typeface-size-caption-2: 0.8125rem;
+  --az-typeface-size-caption-1: 0.75rem;
+  --az-typeface-size-overline: 0.75rem;
+  --az-typeface-line-height-display-3: 1.02;
+  --az-typeface-line-height-display-2: 1.02;
+  --az-typeface-line-height-display-1: 1.04;
+  --az-typeface-line-height-heading-6: 1.05;
+  --az-typeface-line-height-heading-5: 1.05;
+  --az-typeface-line-height-heading-4: 1.1;
+  --az-typeface-line-height-heading-3: 1.15;
+  --az-typeface-line-height-heading-2: 1.2;
+  --az-typeface-line-height-heading-1: 1.75rem;
+  --az-typeface-line-height-title-2: 1.625rem;
+  --az-typeface-line-height-title-1: 1.5rem;
+  --az-typeface-line-height-body-2: 1.625rem;
+  --az-typeface-line-height-body-1: 1.5rem;
+  --az-typeface-line-height-para: 1.375rem;
+  --az-typeface-line-height-caption-2: 1.125rem;
+  --az-typeface-line-height-caption-1: 1rem;
+  --az-typeface-line-height-overline: 1rem;
+}
+
+/* ── Shape: round controls, soft fields, softer containers ─────────────
+ * On radius "regular" only: the radius axis (round, pointed, flat) still wins. */
+:root:not([data-az-brand]),
+[data-az-brand='piccoli-mondi'][data-az-radius='regular'] {
+  --az-radius-component-xxs: 6px;
+  --az-radius-component-xs: 8px;
+  --az-radius-component-sm: 10px;
+  --az-radius-component-md: 12px;
+  --az-radius-component-lg: 14px;
+  --az-radius-component-xl: 16px;
+  --az-radius-component-2xl: 18px;
+  --az-radius-component-3xl: 20px;
+  --az-radius-component-4xl: 22px;
+  --az-radius-component-5xl: 24px;
+  --az-radius-component-6xl: 28px;
+  --az-radius-big-component-xs: 20px;
+  --az-radius-big-component-sm: 24px;
+  --az-radius-big-component-md: 24px;
+  --az-radius-big-component-lg: 28px;
+  --az-radius-control-xs: var(--az-radius-round);
+  --az-radius-control-sm: var(--az-radius-round);
+  --az-radius-control-md: var(--az-radius-round);
+  --az-radius-control-lg: var(--az-radius-round);
+  --az-radius-control-xl: var(--az-radius-round);
+  --az-radius-field-xs: 8px;
+  --az-radius-field-sm: 10px;
+  --az-radius-field-md: 14px;
+  --az-radius-field-lg: 16px;
+  --az-radius-field-xl: 16px;
+  --az-radius-container-sm: 16px;
+  --az-radius-container-md: 20px;
+  --az-radius-container-lg: 24px;
+}
+
+/* ── Focus: a ring you can see. A gap in the page colour, then ink. ───── */
+:root:not([data-az-brand]),
+[data-az-brand='piccoli-mondi'] {
+  --az-effect-focus-primary: 0 0 0 2px var(--az-surface-s0), 0 0 0 4px var(--az-text-high-em);
+  --az-effect-focus-gray: 0 0 0 2px var(--az-surface-s0), 0 0 0 4px var(--az-text-high-em);
+  --az-effect-focus-danger: 0 0 0 2px var(--az-surface-s0), 0 0 0 4px var(--az-outline-danger-high-em);
+}
+
+/* ── Light: semantic adjustments ─────────────────────────────────────── */
+:root:not([data-az-brand]):not([data-az-theme='dark']),
+[data-az-brand='piccoli-mondi']:not([data-az-theme='dark']) {
+  /* Carta for fields and chips, not a translucent blue-grey. */
+  --az-surface-special-secondary-alpha-base: var(--az-color-gray-100);
+  /* Status text one step darker than strokes and icons, so it passes AA. */
+  --az-text-danger-high-em: var(--az-color-danger-700);
+  --az-text-danger-med-em: var(--az-color-danger-600);
+  --az-text-success-high-em: var(--az-color-success-700);
+  --az-text-success-med-em: var(--az-color-success-600);
+  --az-text-warning-high-em: var(--az-color-warning-800);
+  --az-text-warning-med-em: var(--az-color-warning-700);
+  --az-text-info-high-em: var(--az-color-info-800);
+  --az-text-info-med-em: var(--az-color-info-700);
+  /* Text on a yellow surface is ink. */
+  --az-surface-warning-med-em: var(--az-color-warning-500);
+}
+
+/* ── Dark: the same idea at night ───────────────────────────────────── */
+:root:not([data-az-brand])[data-az-theme='dark'],
+[data-az-brand='piccoli-mondi'][data-az-theme='dark'] {
+  --az-color-brand-50: #262626;
+  --az-color-brand-100: #333333;
+  --az-color-brand-200: #4a4a4a;
+  --az-color-brand-300: #8f8f8f;
+  --az-color-brand-400: #b8b8b8;
+  --az-color-brand-500: #f0f0f0;
+  --az-color-brand-500-alpha-1: rgba(240, 240, 240, 0.12);
+  --az-color-brand-500-alpha-2: rgba(240, 240, 240, 0.2);
+  --az-color-brand-500-alpha-3: rgba(240, 240, 240, 0.24);
+  --az-color-brand-500-alpha-4: rgba(240, 240, 240, 0.4);
+  --az-color-brand-500-alpha-5: rgba(240, 240, 240, 0.56);
+  --az-color-brand-600: #ffffff;
+  --az-color-brand-primary-text-on-primary: #1f1f1f;
+  --az-color-brand-secondary-text-on-primary: rgba(31, 31, 31, 0.72);
+}

@@ -1,5 +1,5 @@
 import { type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
-export declare const chipSizes: readonly ["xs", "sm", "md"];
+export declare const chipSizes: readonly ["xs", "sm", "md", "lg"];
 export type ChipSize = (typeof chipSizes)[number];
 export interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'aria-pressed'> {
     /** Height, paddings, radius and type scale. */
@@ -43,7 +43,7 @@ export interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>,
 }
 /**
  * A compact toggle for filters and multiple choices: pressing it switches it
- * on or off. Three sizes, with optional icons, image, avatar, secondary text
+ * on or off. Four sizes (`lg` is the answer pill of a form), with optional icons, image, avatar, secondary text
  * and a remove button.
  */
 export declare const Chip: import("react").ForwardRefExoticComponent<ChipProps & import("react").RefAttributes<HTMLButtonElement>>;

@@ -54,7 +54,7 @@ A calendar panel to pick one day or a range of days, with a Cancel / Apply foote
 | `startName` | `string` |  | Name the first day of the applied range is submitted under, as `YYYY-MM-DD`. |
 | `today` | `Date` |  | The day exposed as today (`aria-current="date"`) and used for the first month when there is no value. Defaults to the day the picker was mounted. |
 | `value` | `Date \| DateRange \| null` |  | The applied value. Pass it together with `onValueChange` to control the picker; `null` is "no date". Days are local calendar days: the time is ignored. The applied range. Pass it together with `onValueChange` to control the picker; `null` is "no range". Days are local calendar days: the time is ignored. |
-| `weekStartsOn` | `0 \| 5 \| 6 \| 3 \| 2 \| 1 \| 4` |  | First column of the week: 0 is Sunday, 1 Monday… 6 Saturday. Defaults to the first day of the week of `locale` where the browser knows it, Sunday otherwise. |
+| `weekStartsOn` | `0 \| 5 \| 6 \| 3 \| 2 \| 4 \| 1` |  | First column of the week: 0 is Sunday, 1 Monday… 6 Saturday. Defaults to the first day of the week of `locale` where the browser knows it, Sunday otherwise. |
 
 Components also take the attributes of the element they render (`className`, `style`, `aria-*`, `data-*`, event handlers) and forward their ref, unless a prop above says otherwise.
 

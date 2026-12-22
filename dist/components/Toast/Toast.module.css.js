@@ -1,6 +1,6 @@
 "use client";
 // src/components/Toast/Toast.module.css
-var e = "az-Toast-module_viewport_5YhJF az-shared-module_focusRing_ljtyv", t = "az-Toast-module_topLeft_9vPhf", n = "az-Toast-module_topCenter_zZRNd", r = "az-Toast-module_topRight_0ZmQR", i = "az-Toast-module_bottomLeft_VzlVj", a = "az-Toast-module_bottomCenter_F5vQK", o = "az-Toast-module_bottomRight_AveEk", s = "az-Toast-module_root_MUvfI az-shared-module_focusRing_ljtyv", c = "az-Toast-module_card_SgXag", l = "az-Toast-module_body_VLkXA", u = "az-Toast-module_text_1Pw-R", d = "az-Toast-module_heading_fSVAT", f = "az-Toast-module_title_-H6R2", p = "az-Toast-module_secondaryText_Hs9P7", m = "az-Toast-module_description_-QwfC", h = "az-Toast-module_supportText_1uCUn", g = "az-Toast-module_actions_9hJvG", _ = "az-Toast-module_info_eq5bQ", v = "az-Toast-module_success_Oy694", y = "az-Toast-module_warning_84GC8", b = "az-Toast-module_danger_zx8Tv", x = "az-Toast-module_toned_WUsoZ", S = "az-Toast-module_icon_VwvE1", C = {
+var e = "az-Toast-module_viewport_5YhJF az-shared-module_focusRing_ljtyv", t = "az-Toast-module_topLeft_9vPhf", n = "az-Toast-module_topCenter_zZRNd", r = "az-Toast-module_topRight_0ZmQR", i = "az-Toast-module_bottomLeft_VzlVj", a = "az-Toast-module_bottomCenter_F5vQK", o = "az-Toast-module_bottomRight_AveEk", s = "az-Toast-module_root_MUvfI az-shared-module_focusRing_ljtyv az-shared-module_riseIn_DoL5Z", c = "az-Toast-module_card_SgXag", l = "az-Toast-module_body_VLkXA", u = "az-Toast-module_text_1Pw-R", d = "az-Toast-module_heading_fSVAT", f = "az-Toast-module_title_-H6R2", p = "az-Toast-module_secondaryText_Hs9P7", m = "az-Toast-module_description_-QwfC", h = "az-Toast-module_supportText_1uCUn", g = "az-Toast-module_actions_9hJvG", _ = "az-Toast-module_info_eq5bQ", v = "az-Toast-module_success_Oy694", y = "az-Toast-module_warning_84GC8", b = "az-Toast-module_danger_zx8Tv", x = "az-Toast-module_toned_WUsoZ", S = "az-Toast-module_icon_VwvE1", C = {
 	viewport: e,
 	topLeft: t,
 	topCenter: n,
@@ -9,6 +9,7 @@ var e = "az-Toast-module_viewport_5YhJF az-shared-module_focusRing_ljtyv", t = "
 	bottomCenter: a,
 	bottomRight: o,
 	root: s,
+	"swipe-out": "az-Toast-module_swipe-out_TEAh5",
 	card: c,
 	body: l,
 	text: u,

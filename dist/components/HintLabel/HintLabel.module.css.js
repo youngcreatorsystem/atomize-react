@@ -8,7 +8,8 @@ var e = "az-HintLabel-module_root_IVEKM", t = "az-HintLabel-module_text_x4Ikl", 
 	sm: i,
 	md: a,
 	lg: o,
-	danger: s
+	danger: s,
+	"error-in": "az-HintLabel-module_error-in_nWDV0"
 };
 export { s as danger, c as default, r as icon, o as lg, a as md, e as root, i as sm, n as supportText, t as text };
 

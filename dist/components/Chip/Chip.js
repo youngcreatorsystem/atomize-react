@@ -8,7 +8,8 @@ import { Fragment as o, jsx as s, jsxs as c } from "react/jsx-runtime";
 var l = [
 	"xs",
 	"sm",
-	"md"
+	"md",
+	"lg"
 ], u = (e) => e != null && e !== !1, d = e(function({ size: e = "md", selected: l, defaultSelected: d = !1, onSelectedChange: f, secondaryText: p, leftIcon: m, rightIcon: h, imageSrc: g, avatar: _, dragging: v = !1, onRemove: y, removeLabel: b = "Remove", className: x, style: S, children: C, id: w, type: T, disabled: E = !1, onClick: D, ...O }, k) {
 	let [A, j] = n(d), M = l !== void 0, N = M ? l : A, P = t(), F = (e) => {
 		D?.(e), e.defaultPrevented || (M || j(!N), f?.(!N));

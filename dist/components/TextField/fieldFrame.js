@@ -3,49 +3,50 @@ import { useId as e } from "react";
 import t from "clsx";
 import { HintLabel as n } from "../HintLabel/HintLabel.js";
 import { InputLabel as r } from "../InputLabel/InputLabel.js";
-import i from "./fieldFrame.module.css.js";
-import { jsx as a, jsxs as o } from "react/jsx-runtime";
+import { IconAlert as i } from "../../icons/generated/icons.js";
+import a from "./fieldFrame.module.css.js";
+import { jsx as o, jsxs as s } from "react/jsx-runtime";
 // src/components/TextField/fieldFrame.tsx
-var s = (e) => e != null && e !== !1 && e !== "", c = (...e) => e.filter(Boolean).join(" ") || void 0;
-function l({ id: t, hint: n, hintSupportText: r, error: i, describedBy: a, errorMessage: o }) {
-	let l = e(), u = s(i), d = u || s(n) || s(r) ? `${l}-${u ? "error" : "hint"}` : void 0;
+var c = (e) => e != null && e !== !1 && e !== "", l = (...e) => e.filter(Boolean).join(" ") || void 0;
+function u({ id: t, hint: n, hintSupportText: r, error: i, describedBy: a, errorMessage: o }) {
+	let s = e(), u = c(i), d = u || c(n) || c(r) ? `${s}-${u ? "error" : "hint"}` : void 0;
 	return {
-		controlId: t ?? `${l}-control`,
-		labelId: `${l}-label`,
+		controlId: t ?? `${s}-control`,
+		labelId: `${s}-label`,
 		messageId: d,
 		hasError: u,
-		describedBy: c(a, d),
+		describedBy: l(a, d),
 		errorMessage: u ? d : o
 	};
 }
-function u({ wiring: e, label: c, labelSupportText: l, labelIcon: u, labelSize: d = "md", hint: f, hintSupportText: p, hintIcon: m, hintSize: h = "md", error: g, disabled: _, className: v, style: y, hintClassName: b, children: x }) {
-	return /* @__PURE__ */ o("div", {
-		className: t(i.root, v),
-		style: y,
+function d({ wiring: e, label: l, labelSupportText: u, labelIcon: d, labelSize: f = "md", hint: p, hintSupportText: m, hintIcon: h, hintSize: g = "md", error: _, disabled: v, className: y, style: b, hintClassName: x, children: S }) {
+	return /* @__PURE__ */ s("div", {
+		className: t(a.root, y),
+		style: b,
 		children: [
-			s(c) ? /* @__PURE__ */ a(r, {
+			c(l) ? /* @__PURE__ */ o(r, {
 				id: e.labelId,
 				htmlFor: e.controlId,
-				size: d,
-				supportText: l,
-				icon: u,
-				disabled: _,
-				children: c
+				size: f,
+				supportText: u,
+				icon: d,
+				disabled: v,
+				children: l
 			}) : null,
-			x,
-			e.messageId ? /* @__PURE__ */ a(n, {
+			S,
+			e.messageId ? /* @__PURE__ */ o(n, {
 				id: e.messageId,
-				size: h,
+				size: g,
 				tone: e.hasError ? "danger" : "default",
-				supportText: p,
-				icon: m,
-				disabled: _,
-				className: b,
-				children: e.hasError ? g : f
+				supportText: m,
+				icon: h ?? (e.hasError ? /* @__PURE__ */ o(i, {}) : void 0),
+				disabled: v,
+				className: x,
+				children: e.hasError ? _ : p
 			}, e.messageId) : null
 		]
 	});
 }
-export { u as FieldFrame, l as useFieldWiring };
+export { d as FieldFrame, u as useFieldWiring };
 
 //# sourceMappingURL=fieldFrame.js.map

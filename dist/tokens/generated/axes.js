@@ -5,14 +5,27 @@ var e = [
 	"bright-light",
 	"glass"
 ], t = [
+	"piccoli-mondi",
 	"atomize",
 	"project-y",
 	"project-x"
 ], n = [
+	"nero",
 	"primary",
 	"secondary",
 	"tertiary",
-	"quaternary"
+	"quaternary",
+	"rosso-corallo",
+	"arancio-mandarino",
+	"giallo-sole",
+	"verde-lime",
+	"verde-prato",
+	"verde-menta",
+	"azzurro-cielo",
+	"blu-royal",
+	"viola-ametista",
+	"fucsia",
+	"rosa-confetto"
 ], r = [
 	"regular",
 	"round",

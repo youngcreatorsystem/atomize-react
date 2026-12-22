@@ -1,1 +1,1 @@
-{"version":3,"file":"Chip.module.css.js","names":["root","toggle","remove","left","right","image","avatar","text","primaryText","secondaryText","xs","sm","md","withAvatar","Chip_module_default"],"sources":[],"mappings":""}
+{"version":3,"file":"Chip.module.css.js","names":["root","toggle","remove","left","right","image","avatar","text","primaryText","secondaryText","xs","sm","md","lg","withAvatar","Chip_module_default"],"sources":[],"mappings":""}

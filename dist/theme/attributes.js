@@ -1,8 +1,8 @@
 // src/theme/attributes.ts
 var e = {
 	theme: "light",
-	brand: "atomize",
-	accent: "primary",
+	brand: "piccoli-mondi",
+	accent: "nero",
 	radius: "regular",
 	typeface: "1"
 };
