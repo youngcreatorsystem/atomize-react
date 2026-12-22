@@ -1,5 +1,11 @@
 # @youngcreatorsystem/atomize-react
 
+## 0.3.1
+
+### Patch Changes
+
+- 18842f1: Piccoli Mondi: an element with the brand but without a theme of its own (a nested `ThemeProvider` with `data-az-theme={undefined}`) now follows the theme of its ancestor. Before, it took the light-theme field and chip fill and the light brand colours inside a dark page.
+
 ## 0.3.0
 
 ### Minor Changes
