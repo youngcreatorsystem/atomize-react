@@ -50,7 +50,8 @@ export function Preview() {
   }, [state.axes]);
 
   useLayoutEffect(() => {
-    if (state.pseudo !== 'none') syncForcedPseudoRules();
+    // Always: stories can force a state on one part with a `data-pseudo` wrapper (e.g. a state matrix).
+    syncForcedPseudoRules();
   }, [state.pseudo, state.path]);
 
   // Docs embed this frame at its natural height.

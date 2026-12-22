@@ -1,0 +1,33 @@
+/*
+ * Suisse Int'l for the Piccoli Mondi brand. The files are licensed and not in
+ * git: copy them into apps/explorer/public/fonts/suisse/ (see docs/v2/README.md).
+ * Without them the system sans takes over.
+ */
+@font-face {
+  font-family: "Suisse Int'l";
+  src: url('/fonts/suisse/SuisseIntl-Regular-WebM.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Int'l";
+  src: url('/fonts/suisse/SuisseIntl-Medium-WebM.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Int'l";
+  src: url('/fonts/suisse/SuisseIntl-SemiBold-WebM.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Suisse Int'l";
+  src: url('/fonts/suisse/SuisseIntl-Bold-WebM.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

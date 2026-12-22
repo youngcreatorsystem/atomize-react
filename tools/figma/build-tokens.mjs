@@ -11,7 +11,7 @@
  * `data-az-*` attribute. Aliases between variables are preserved as `var()`
  * references, so a single attribute flips the whole chain.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -367,6 +367,33 @@ for (const f of seenFill.values()) {
   meta.gradients.push({ name: f.name, cssVar: name });
 }
 block(scopeAll, gradientDecls, 'Fill styles — gradients (use as background-image)');
+
+/* ───────────── code layer: semantic aliases, accents, motion, brands ───────────── */
+// Written by hand in tokens/semantic.css and tokens/brands/*.css, appended after
+// the Figma tokens so they win. Brands and named accents found there join the
+// typed axes; the first brand and accent listed in DEFAULTS are the defaults.
+const DEFAULTS = { brand: 'piccoli-mondi', accent: 'nero' };
+const codeFiles = [
+  'tokens/semantic.css',
+  ...readdirSync(join(root, 'tokens/brands'))
+    .filter((f) => f.endsWith('.css'))
+    .sort()
+    .map((f) => `tokens/brands/${f}`),
+];
+for (const file of codeFiles) {
+  const css = readFileSync(join(root, file), 'utf8');
+  blocks.push(`/* ── ${file} ── */\n${css.trim()}`);
+  for (const axis of ['brand', 'accent']) {
+    for (const [, value] of css.matchAll(
+      new RegExp(`\\[data-${PREFIX}-${axis}=['"]([a-z0-9-]+)['"]\\]`, 'g'),
+    ))
+      if (!axes[axis].includes(value)) axes[axis].push(value);
+  }
+}
+for (const [axis, value] of Object.entries(DEFAULTS)) {
+  axes[axis] = [value, ...axes[axis].filter((v) => v !== value)];
+}
+meta.axes = axes;
 
 /* ───────────────────────────── write ───────────────────────────── */
 

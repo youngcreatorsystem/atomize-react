@@ -5,7 +5,7 @@
  * disappears without a transition.
  */
 .root {
-  composes: gradientOutline from '../../styles/shared.module.css';
+  composes: gradientOutline popFromOrigin from '../../styles/shared.module.css';
 
   --_outline: var(--az-fill-outline-secondary);
   --_outline-width: 1px;

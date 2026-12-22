@@ -28,6 +28,81 @@ const panel: CSSProperties = {
   background: 'var(--az-surface-s2)',
 };
 
+/**
+ * Every state side by side, so they can be told apart at a glance. Hover and
+ * focus are forced by the explorer through `data-pseudo` (see the State menu).
+ */
+const states: { name: string; note: string; pseudo?: string; props: Partial<TextFieldProps> }[] = [
+  {
+    name: 'Rest',
+    note: 'Carta fill, no border. The value is full ink.',
+    props: { placeholder: 'you@example.com' },
+  },
+  {
+    name: 'Filled',
+    note: 'Same as rest: the value carries it.',
+    props: { defaultValue: 'ada@piccolimondi.it' },
+  },
+  { name: 'Hover', note: 'A touch darker.', pseudo: 'hover', props: { placeholder: 'you@example.com' } },
+  {
+    name: 'Focus',
+    note: 'White fill, ink border, soft halo.',
+    pseudo: 'focus-visible',
+    props: { defaultValue: 'ada@piccolimondi' },
+  },
+  {
+    name: 'Error',
+    note: 'After leaving the field: coral border, the message says how to fix it.',
+    props: { defaultValue: 'ada@', error: 'Add the domain, e.g. @gmail.com.' },
+  },
+  {
+    name: 'Error, correcting',
+    note: 'Back in the field: the halo turns coral, the check runs as you type.',
+    pseudo: 'focus-visible',
+    props: { defaultValue: 'ada@gm', error: 'Add the domain, e.g. @gmail.com.' },
+  },
+  {
+    name: 'Read only',
+    note: 'No fill, a quiet border: it can be copied, not changed.',
+    props: { defaultValue: 'ada@piccolimondi.it', readOnly: true },
+  },
+  {
+    name: 'Disabled',
+    note: 'Greyed out, label and hint too.',
+    props: { defaultValue: 'ada@piccolimondi.it', disabled: true },
+  },
+];
+
+function StateMatrix() {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(17rem, 1fr))',
+        gap: 'var(--az-space-6xl) var(--az-space-5xl)',
+        inlineSize: '100%',
+      }}
+    >
+      {states.map((state) => (
+        <figure
+          key={state.name}
+          style={{ margin: 0, display: 'grid', gap: 'var(--az-space-md)', alignContent: 'start' }}
+        >
+          <div data-pseudo={state.pseudo}>
+            <TextField label="Email" hint="We only use it to sign you in." {...state.props} />
+          </div>
+          <figcaption style={{ font: 'var(--az-type-caption-2-normal)', color: 'var(--az-text-low-em)' }}>
+            <strong style={{ font: 'var(--az-type-caption-2-semibold)', color: 'var(--az-text-high-em)' }}>
+              {state.name}
+            </strong>{' '}
+            · {state.note}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 /** Validates on blur and on submit, and clears the error while the user fixes it. */
 function ValidationDemo() {
   const [email, setEmail] = useState('');
@@ -132,6 +207,14 @@ export default defineStories<TextFieldProps>({
   },
   stories: [
     { name: 'Playground', description: 'Every prop, editable from the Controls panel.' },
+    {
+      name: 'All states',
+      description:
+        'Every state of a field side by side. Autofill is not shown: the browser cannot be made to autofill, and the kit draws it the same as Filled.',
+      layout: 'padded',
+      controls: false,
+      render: () => <StateMatrix />,
+    },
     {
       name: 'Default',
       description:

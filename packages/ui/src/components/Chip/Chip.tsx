@@ -10,7 +10,7 @@ import clsx from 'clsx';
 import { IconCross } from '../../icons';
 import styles from './Chip.module.css';
 
-export const chipSizes = ['xs', 'sm', 'md'] as const;
+export const chipSizes = ['xs', 'sm', 'md', 'lg'] as const;
 
 export type ChipSize = (typeof chipSizes)[number];
 
@@ -62,7 +62,7 @@ const isFilled = (node: ReactNode) => node !== undefined && node !== null && nod
 
 /**
  * A compact toggle for filters and multiple choices: pressing it switches it
- * on or off. Three sizes, with optional icons, image, avatar, secondary text
+ * on or off. Four sizes (`lg` is the answer pill of a form), with optional icons, image, avatar, secondary text
  * and a remove button.
  */
 export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(

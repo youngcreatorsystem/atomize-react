@@ -276,3 +276,47 @@
 .tk-table tr[data-active] {
   background: var(--az-surface-primary-base-em-alpha);
 }
+
+/* Motion page */
+.tk-play {
+  margin-top: var(--az-space-xl);
+  padding: var(--az-space-md) var(--az-space-3xl);
+  border: 0;
+  border-radius: var(--az-radius-control-md);
+  background: var(--az-surface-primary-med-em);
+  color: var(--az-text-primary-on-primary);
+  font: var(--az-type-body-1-medium);
+  cursor: pointer;
+}
+.tk-motion {
+  display: grid;
+  gap: var(--az-space-4xl);
+  margin: var(--az-space-4xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tk-motion li {
+  display: grid;
+  gap: var(--az-space-xs);
+}
+.tk-motion-track {
+  position: relative;
+  height: var(--az-space-6xl);
+  border-radius: var(--az-radius-round);
+  background: var(--az-surface-s2);
+}
+.tk-motion-dot {
+  position: absolute;
+  top: var(--az-space-xxs);
+  left: var(--az-space-xxs);
+  width: calc(var(--az-space-6xl) - 2 * var(--az-space-xxs));
+  height: calc(var(--az-space-6xl) - 2 * var(--az-space-xxs));
+  border-radius: var(--az-radius-round);
+  background: var(--az-accent);
+}
+.tk-motion-dot[data-on] {
+  transform: translateX(calc(100cqw - 100% - 2 * var(--az-space-xxs)));
+}
+.tk-motion-track {
+  container-type: inline-size;
+}

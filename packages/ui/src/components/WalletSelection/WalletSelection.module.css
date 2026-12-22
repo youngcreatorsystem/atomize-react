@@ -15,7 +15,7 @@
   color: var(--az-text-low-em);
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 150ms ease;
+  transition: opacity var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 @media (hover: hover) {
   .root:hover:not(:disabled) .action {

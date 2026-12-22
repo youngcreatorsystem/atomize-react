@@ -57,7 +57,7 @@
 
 /* ── Toast ─────────────────────────────────────────────────────────── */
 .root {
-  composes: focusRing from '../../styles/shared.module.css';
+  composes: focusRing riseIn from '../../styles/shared.module.css';
 
   --_frame: var(--az-inverse-white-alpha-3);
   --_card: var(--az-surface-special-light-s0-dark-s2);
@@ -77,6 +77,19 @@
   list-style: none;
   text-align: start;
   pointer-events: auto;
+}
+/* Swiped away: it leaves from where the finger let go. */
+.root[data-swipe='end'][data-state] {
+  animation: swipe-out var(--az-motion-duration-fast) var(--az-motion-ease-exit) forwards;
+}
+@keyframes swipe-out {
+  from {
+    transform: translate(var(--radix-toast-swipe-end-x, 0), var(--radix-toast-swipe-end-y, 0));
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--radix-toast-swipe-end-x, 0), var(--radix-toast-swipe-end-y, 0));
+  }
 }
 /* Radix reports the distance of a swipe in progress; the toast follows it. */
 .root[data-swipe='move'] {

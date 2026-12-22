@@ -1,0 +1,151 @@
+/*
+ * Semantic layer written in code, not in Figma.
+ * Appended by tools/figma/build-tokens.mjs after the Figma tokens and before
+ * the brand files (tokens/brands/*.css), so a brand can override any of it.
+ *
+ * Every alias is restated on each themed element (same scope as the text
+ * styles), so it resolves against the axes of that element.
+ */
+
+/* ── Accent: the one colour a project picks to highlight ─────────────
+ * Progress, highlighter, badges, charts, selected pills. Never the primary
+ * button, which stays the brand's action colour.
+ * Default ("nero"): the brand's own action colour, i.e. a black-and-white
+ * project. Each named accent below swaps it for a colour of the palette. */
+:root,
+[data-az-theme],
+[data-az-brand],
+[data-az-accent],
+[data-az-radius],
+[data-az-typeface],
+[data-az-scale] {
+  --az-accent: var(--az-color-brand-500);
+  --az-accent-hover: var(--az-color-brand-600);
+  --az-accent-soft: var(--az-color-brand-500-alpha-2);
+  --az-text-on-accent: var(--az-color-brand-primary-text-on-primary);
+
+  /* ── Radius by role. A component asks for the role, the brand decides the
+   * shape. Figma brands keep their component scale; a brand can make
+   * controls round without turning every container into a stadium. */
+  --az-radius-control-xs: var(--az-radius-component-xs);
+  --az-radius-control-sm: var(--az-radius-component-sm);
+  --az-radius-control-md: var(--az-radius-component-md);
+  --az-radius-control-lg: var(--az-radius-component-lg);
+  --az-radius-control-xl: var(--az-radius-component-xl);
+  --az-radius-field-xs: var(--az-radius-component-xs);
+  --az-radius-field-sm: var(--az-radius-component-sm);
+  --az-radius-field-md: var(--az-radius-component-md);
+  --az-radius-field-lg: var(--az-radius-component-lg);
+  --az-radius-field-xl: var(--az-radius-component-xl);
+  --az-radius-container-sm: var(--az-radius-component-xl);
+  --az-radius-container-md: var(--az-radius-big-component-xs);
+  --az-radius-container-lg: var(--az-radius-big-component-md);
+
+  /* ── Field states that Figma does not name ─────────────────────────── */
+  --az-field-stroke-focus: var(--az-text-high-em);
+  --az-field-stroke-danger: var(--az-outline-danger-high-em);
+  --az-effect-focus-field: 0 0 0 4px color-mix(in srgb, var(--az-field-stroke-focus) 14%, transparent);
+  --az-effect-focus-field-danger: 0 0 0 4px var(--az-outline-danger-base-em-alpha);
+
+  /* ── Reading: long text, not interface ─────────────────────────────── */
+  --az-type-reading-1: var(--az-typeface-weight-body-normal) var(--az-typeface-size-body-1) / 1.65
+    var(--az-typeface-family-body);
+  --az-type-reading-2: var(--az-typeface-weight-body-normal) var(--az-typeface-size-title-2) / 1.6
+    var(--az-typeface-family-body);
+}
+
+/* Named accents: the Piccoli Mondi palette (Figma "Piccoli Mondi Foundations").
+ * Text on the accent is the darker or lighter ink, whichever reads better. */
+[data-az-accent='rosso-corallo'] {
+  --az-accent: #ff2d4b;
+  --az-accent-hover: #e8213f;
+  --az-accent-soft: rgba(255, 45, 75, 0.2);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='arancio-mandarino'] {
+  --az-accent: #f66f11;
+  --az-accent-hover: #e0620a;
+  --az-accent-soft: rgba(246, 111, 17, 0.2);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='giallo-sole'] {
+  --az-accent: #ffd91a;
+  --az-accent-hover: #f2cc00;
+  --az-accent-soft: rgba(255, 217, 26, 0.32);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='verde-lime'] {
+  --az-accent: #c1ec16;
+  --az-accent-hover: #b0db05;
+  --az-accent-soft: rgba(193, 236, 22, 0.32);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='verde-prato'] {
+  --az-accent: #53d065;
+  --az-accent-hover: #43c055;
+  --az-accent-soft: rgba(83, 208, 101, 0.24);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='verde-menta'] {
+  --az-accent: #1ce3be;
+  --az-accent-hover: #0fd1ad;
+  --az-accent-soft: rgba(28, 227, 190, 0.24);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='azzurro-cielo'] {
+  --az-accent: #1fb8ff;
+  --az-accent-hover: #0ea8f0;
+  --az-accent-soft: rgba(31, 184, 255, 0.22);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='blu-royal'] {
+  --az-accent: #3468f4;
+  --az-accent-hover: #2357e2;
+  --az-accent-soft: rgba(52, 104, 244, 0.2);
+  --az-text-on-accent: #ffffff;
+}
+[data-az-accent='viola-ametista'] {
+  --az-accent: #9d5bf4;
+  --az-accent-hover: #8c49e6;
+  --az-accent-soft: rgba(157, 91, 244, 0.2);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='fucsia'] {
+  --az-accent: #f233b4;
+  --az-accent-hover: #e021a2;
+  --az-accent-soft: rgba(242, 51, 180, 0.2);
+  --az-text-on-accent: #1f1f1f;
+}
+[data-az-accent='rosa-confetto'] {
+  --az-accent: #ff8fbf;
+  --az-accent-hover: #ff7ab2;
+  --az-accent-soft: rgba(255, 143, 191, 0.28);
+  --az-text-on-accent: #1f1f1f;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────
+ * Three durations and the curves that go with them. A spring for what
+ * enters, a firm ease for what leaves, an emphasized ease for what grows
+ * (a list opening, a bar filling). Exits are shorter than entrances. */
+:root {
+  --az-motion-duration-instant: 80ms;
+  --az-motion-duration-fast: 160ms;
+  --az-motion-duration-base: 260ms;
+  --az-motion-duration-slow: 400ms;
+  --az-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --az-motion-ease-enter: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --az-motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --az-motion-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --az-motion-press-scale: 0.97;
+  --az-motion-enter-distance: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --az-motion-duration-instant: 0.01ms;
+    --az-motion-duration-fast: 0.01ms;
+    --az-motion-duration-base: 0.01ms;
+    --az-motion-duration-slow: 0.01ms;
+    --az-motion-press-scale: 1;
+    --az-motion-enter-distance: 0px;
+  }
+}

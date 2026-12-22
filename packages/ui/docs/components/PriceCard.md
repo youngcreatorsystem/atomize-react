@@ -38,7 +38,7 @@ A pricing plan on a card: name, price and period, an optional icon and "recommen
 | `children` | `ReactNode` |  | The features of the plan: `PlanFeature` elements. They are rendered as a list, one item per child (fragments are flattened), so the number of features is announced. |
 | `description` | `ReactNode` |  | One line under the name: who the plan is for. |
 | `emoji` | `ReactNode` |  | Emoji shown in a tinted pill above the name (Figma "Emoji_icon"). It is decorative and hidden from assistive technology. |
-| `headingLevel` | `5 \| 6 \| 3 \| 2 \| 1 \| 4` | `3` | Level of the heading that holds `name`, so the card fits the outline of the page. It changes the element (`h1`…`h6`), not the look. |
+| `headingLevel` | `5 \| 6 \| 3 \| 2 \| 4 \| 1` | `3` | Level of the heading that holds `name`, so the card fits the outline of the page. It changes the element (`h1`…`h6`), not the look. |
 | `icon` | `ReactNode` |  | Icon shown above the name in a round `tertiary` `FeatureIcon`, size `md` (Figma "Feature_icon"). Pass an `Icon*` component; it is decorative. |
 | `period` | `ReactNode` |  | What the price buys, shown next to it, e.g. "/ one-time payment" or "/ month". |
 | `recommended` | `ReactNode` |  | Label of the tag in the top corner that singles the plan out, e.g. "Recommended". Rendered as a `primary-light` `Tag`, size `md`, with the verification tick. |

@@ -208,9 +208,9 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 150ms ease,
-    box-shadow 150ms ease,
-    color 150ms ease;
+    background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .item[data-state='checked'] {
   --_fill: var(--_active-fill);

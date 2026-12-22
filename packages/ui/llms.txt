@@ -54,8 +54,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 Five independent axes, as `ThemeProvider` props or `data-az-*` attributes. Nest a `ThemeProvider` to theme part of a page differently.
 
 - `theme`: `light`, `dark`, `bright-light`, `glass`
-- `brand`: `atomize`, `project-y`, `project-x`
-- `accent`: `primary`, `secondary`, `tertiary`, `quaternary`
+- `brand`: `piccoli-mondi`, `atomize`, `project-y`, `project-x`
+- `accent`: `nero`, `primary`, `secondary`, `tertiary`, `quaternary`, `rosso-corallo`, `arancio-mandarino`, `giallo-sole`, `verde-lime`, `verde-prato`, `verde-menta`, `azzurro-cielo`, `blu-royal`, `viola-ametista`, `fucsia`, `rosa-confetto`
 - `radius`: `regular`, `round`, `pointed`, `flat`
 - `typeface`: `1`, `2`
 

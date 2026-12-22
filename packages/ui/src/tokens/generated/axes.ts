@@ -3,11 +3,11 @@
 export const themeValues = ['light', 'dark', 'bright-light', 'glass'] as const;
 export type Theme = 'light' | 'dark' | 'bright-light' | 'glass';
 
-export const brandValues = ['atomize', 'project-y', 'project-x'] as const;
-export type Brand = 'atomize' | 'project-y' | 'project-x';
+export const brandValues = ['piccoli-mondi', 'atomize', 'project-y', 'project-x'] as const;
+export type Brand = 'piccoli-mondi' | 'atomize' | 'project-y' | 'project-x';
 
-export const accentValues = ['primary', 'secondary', 'tertiary', 'quaternary'] as const;
-export type Accent = 'primary' | 'secondary' | 'tertiary' | 'quaternary';
+export const accentValues = ['nero', 'primary', 'secondary', 'tertiary', 'quaternary', 'rosso-corallo', 'arancio-mandarino', 'giallo-sole', 'verde-lime', 'verde-prato', 'verde-menta', 'azzurro-cielo', 'blu-royal', 'viola-ametista', 'fucsia', 'rosa-confetto'] as const;
+export type Accent = 'nero' | 'primary' | 'secondary' | 'tertiary' | 'quaternary' | 'rosso-corallo' | 'arancio-mandarino' | 'giallo-sole' | 'verde-lime' | 'verde-prato' | 'verde-menta' | 'azzurro-cielo' | 'blu-royal' | 'viola-ametista' | 'fucsia' | 'rosa-confetto';
 
 export const radiusValues = ['regular', 'round', 'pointed', 'flat'] as const;
 export type Radius = 'regular' | 'round' | 'pointed' | 'flat';

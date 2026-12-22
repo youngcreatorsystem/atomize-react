@@ -96,23 +96,26 @@
 .root .trigger:focus-visible {
   --_fill: var(--az-surface-special-light-s0-dark-s2);
   --_overlay: transparent;
-  --_stroke: transparent;
-  --_outline: var(--az-fill-outline-primary);
-  --_ring: var(--az-effect-focus-primary);
+  --_stroke: var(--az-field-stroke-focus);
+  --_outline: none;
+  --_ring: var(--az-effect-focus-field);
   outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
   outline-offset: var(--az-space-xxs);
 }
-/* Figma "danger": drawn the same with and without focus. */
+/* Error: coral border; with focus, the halo comes back in coral. */
 .root .trigger[aria-invalid='true'] {
   --_fill: var(--az-surface-special-light-s0-dark-s2);
   --_overlay: transparent;
-  --_stroke: transparent;
-  --_outline: var(--az-fill-outline-primary);
-  --_ring: var(--az-effect-focus-danger);
+  --_stroke: var(--az-field-stroke-danger);
+  --_outline: none;
+  --_ring: 0 0 0 0 transparent;
   --_value: var(--az-text-high-em);
   --_secondary: var(--az-text-low-em);
   --_icon-left: var(--az-text-danger-med-em);
   --_icon-right: var(--az-text-danger-med-em);
+}
+.root .trigger[aria-invalid='true']:focus-visible {
+  --_ring: var(--az-effect-focus-field-danger);
 }
 .root .trigger:disabled {
   --_fill: var(--az-surface-disabled-base-em);

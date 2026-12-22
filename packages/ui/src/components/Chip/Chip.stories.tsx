@@ -13,6 +13,46 @@ const portrait =
 
 const avatar = <Avatar src={portrait} />;
 
+const roles = ['Creator', 'Founder', 'Freelance', 'Student', 'Other'];
+
+/** A question of a form answered with pills: one answer, then many. */
+function AnswerPills() {
+  const [role, setRole] = useState<string>('Founder');
+  const [topics, setTopics] = useState<string[]>(['Brand']);
+  const toggle = (topic: string) =>
+    setTopics((list) => (list.includes(topic) ? list.filter((t) => t !== topic) : [...list, topic]));
+  return (
+    <Stack>
+      <Labeled label="One answer">
+        <div
+          role="group"
+          aria-label="What do you do?"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--az-space-md)' }}
+        >
+          {roles.map((r) => (
+            <Chip key={r} size="lg" selected={role === r} onSelectedChange={() => setRole(r)}>
+              {r}
+            </Chip>
+          ))}
+        </div>
+      </Labeled>
+      <Labeled label="Many answers">
+        <div
+          role="group"
+          aria-label="What interests you?"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--az-space-md)' }}
+        >
+          {['Brand', 'Growth', 'Product', 'Community', 'Content'].map((t) => (
+            <Chip key={t} size="lg" selected={topics.includes(t)} onSelectedChange={() => toggle(t)}>
+              {t}
+            </Chip>
+          ))}
+        </div>
+      </Labeled>
+    </Stack>
+  );
+}
+
 /** One state of the chip in every size, with its optional parts. */
 function StateSheet({ selected }: { selected: boolean }) {
   return (
@@ -224,6 +264,14 @@ export default defineStories<ChipProps>({
           ))}
         </Stack>
       ),
+    },
+    {
+      name: 'Answer pills',
+      description:
+        'The size of a choice in a form: 44px, text at reading size. The selected pill takes the accent of the project, black by default: switch Accent in the toolbar.',
+      layout: 'padded',
+      controls: false,
+      render: () => <AnswerPills />,
     },
     {
       name: 'Filter group',

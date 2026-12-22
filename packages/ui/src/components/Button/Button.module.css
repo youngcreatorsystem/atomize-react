@@ -47,9 +47,10 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 150ms ease,
-    box-shadow 150ms ease,
-    color 150ms ease;
+    background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    transform var(--az-motion-duration-fast) var(--az-motion-ease-enter);
 }
 
 .fullWidth {
@@ -110,7 +111,7 @@
   --_height: var(--az-space-7xl);
   --_padding-inline: var(--az-space-sm);
   --_gap: var(--az-space-zero);
-  --_radius: var(--az-radius-component-xs);
+  --_radius: var(--az-radius-control-xs);
   --_icon: var(--az-space-2xl);
   --_image: var(--az-space-xl);
   --_slot-gap: var(--az-space-xs);
@@ -125,7 +126,7 @@
   --_height: var(--az-space-10xl);
   --_padding-inline: var(--az-space-md);
   --_gap: var(--az-space-xxs);
-  --_radius: var(--az-radius-component-sm);
+  --_radius: var(--az-radius-control-sm);
   --_icon: var(--az-space-3xl);
   --_image: var(--az-space-3xl);
   --_slot-gap: var(--az-space-sm);
@@ -140,7 +141,7 @@
   --_height: var(--az-space-12xl);
   --_padding-inline: var(--az-space-lg);
   --_gap: var(--az-space-xxs);
-  --_radius: var(--az-radius-component-md);
+  --_radius: var(--az-radius-control-md);
   --_icon: var(--az-space-4xl);
   --_image: var(--az-space-5xl);
   --_slot-gap: var(--az-space-sm);
@@ -155,7 +156,7 @@
   --_height: var(--az-space-14xl);
   --_padding-inline: var(--az-space-xl);
   --_gap: var(--az-space-xxs);
-  --_radius: var(--az-radius-component-lg);
+  --_radius: var(--az-radius-control-lg);
   --_icon: var(--az-space-5xl);
   --_image: var(--az-space-7xl);
   --_slot-gap: var(--az-space-md);
@@ -170,7 +171,7 @@
   --_height: var(--az-space-16xl);
   --_padding-inline: var(--az-space-2xl);
   --_gap: var(--az-space-xxs);
-  --_radius: var(--az-radius-component-xl);
+  --_radius: var(--az-radius-control-xl);
   --_icon: var(--az-space-7xl);
   --_image: var(--az-space-9xl);
   --_slot-gap: var(--az-space-md);
@@ -299,11 +300,12 @@
     --_effect: var(--_shadow-hover, var(--_shadow));
   }
 }
-/* Figma has no pressed state: pressing reuses hover (docs/01-inventory.md §6.2). */
+/* Pressed: the hover look, and the button gives a little under the finger. */
 .root:active:not(:disabled, [aria-disabled='true']) {
   --_overlay: var(--_overlay-hover);
   --_color: var(--_text-hover, var(--_text));
   --_effect: var(--_shadow-hover, var(--_shadow));
+  transform: scale(var(--az-motion-press-scale));
 }
 .root:focus-visible {
   --_effect: var(--_focus);

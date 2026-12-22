@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: color 150ms ease;
+  transition: color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .left {
   gap: var(--_left-gap);
@@ -54,7 +54,7 @@
   color: var(--_secondary);
   font: var(--_font-secondary);
   white-space: nowrap;
-  transition: color 150ms ease;
+  transition: color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 /*
  * Figma draws the secondary text right after the value. Where the browser can

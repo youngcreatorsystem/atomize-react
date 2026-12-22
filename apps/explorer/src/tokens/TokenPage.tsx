@@ -254,6 +254,29 @@ function RadiusPage() {
       title="Radius"
       lead="Components use the component radii, which the Radius switch remaps between regular, round, pointed and flat. The raw scale never changes."
     >
+      <Section
+        title="By role"
+        note="What components ask for. The brand decides the shape: in Piccoli Mondi controls are round, fields 16px, containers 24px."
+      >
+        <ul className="tk-tiles">
+          {(['control', 'field', 'container'] as const).flatMap((role) =>
+            (['sm', 'md', 'lg'] as const).map((size) => {
+              const cssVar = `--az-radius-${role}-${size}`;
+              return (
+                <li key={cssVar}>
+                  <CopyButton text={`var(${cssVar})`} className="tk-tile">
+                    <span className="tk-radius" style={{ borderRadius: `var(${cssVar})` }} />
+                    <span className="tk-name">
+                      {role} {size}
+                    </span>
+                    <code>{cssVar}</code>
+                  </CopyButton>
+                </li>
+              );
+            }),
+          )}
+        </ul>
+      </Section>
       {groupBy(collection('Radius').tokens, 2).map(([group, items]) => (
         <Section key={group} title={group}>
           <ul className="tk-tiles">
@@ -269,6 +292,109 @@ function RadiusPage() {
           </ul>
         </Section>
       ))}
+    </Page>
+  );
+}
+
+const motionPairs = [
+  {
+    name: 'Enter',
+    use: 'What arrives: menus, dialogs, toasts, an error message. A spring that settles.',
+    duration: '--az-motion-duration-base',
+    ease: '--az-motion-ease-enter',
+  },
+  {
+    name: 'Exit',
+    use: 'What leaves. Shorter than its entrance, no bounce.',
+    duration: '--az-motion-duration-fast',
+    ease: '--az-motion-ease-exit',
+  },
+  {
+    name: 'Standard',
+    use: 'Colour and border changes: hover, focus, selected.',
+    duration: '--az-motion-duration-fast',
+    ease: '--az-motion-ease-standard',
+  },
+  {
+    name: 'Emphasized',
+    use: 'What grows: a list opening, a bar filling, a step sliding in.',
+    duration: '--az-motion-duration-slow',
+    ease: '--az-motion-ease-emphasized',
+  },
+] as const;
+
+function MotionPage() {
+  const [on, setOn] = useState(false);
+  const [pressed, setPressed] = useState(false);
+  return (
+    <Page
+      title="Motion"
+      lead="Three durations and four curves. Things enter with a spring and leave quickly; colours change in 160ms. With reduced motion every duration drops to zero and nothing moves."
+    >
+      <Section title="Pairs" note="Press Play: each dot moves with its duration and curve.">
+        <button type="button" className="tk-play" onClick={() => setOn((v) => !v)}>
+          {on ? 'Back' : 'Play'}
+        </button>
+        <ul className="tk-motion">
+          {motionPairs.map((pair) => (
+            <li key={pair.name}>
+              <div className="tk-motion-track">
+                <span
+                  className="tk-motion-dot"
+                  data-on={on || undefined}
+                  style={{ transition: `transform var(${pair.duration}) var(${pair.ease})` }}
+                />
+              </div>
+              <span className="tk-name">{pair.name}</span>
+              <span className="tk-note">{pair.use}</span>
+              <code>
+                var({pair.duration}) var({pair.ease})
+              </code>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section
+        title="Press"
+        note="Buttons and pills give a little under the finger: scale(var(--az-motion-press-scale))."
+      >
+        <button
+          type="button"
+          className="tk-play"
+          onPointerDown={() => setPressed(true)}
+          onPointerUp={() => setPressed(false)}
+          onPointerLeave={() => setPressed(false)}
+          style={{
+            transform: pressed ? 'scale(var(--az-motion-press-scale))' : undefined,
+            transition: 'transform var(--az-motion-duration-fast) var(--az-motion-ease-enter)',
+          }}
+        >
+          Hold me
+        </button>
+      </Section>
+      <Section title="Tokens">
+        <ul className="tk-tiles">
+          {[
+            '--az-motion-duration-instant',
+            '--az-motion-duration-fast',
+            '--az-motion-duration-base',
+            '--az-motion-duration-slow',
+            '--az-motion-ease-standard',
+            '--az-motion-ease-enter',
+            '--az-motion-ease-exit',
+            '--az-motion-ease-emphasized',
+            '--az-motion-press-scale',
+            '--az-motion-enter-distance',
+          ].map((name) => (
+            <li key={name}>
+              <CopyButton text={`var(${name})`} className="tk-tile">
+                <span className="tk-name">{name.replace('--az-motion-', '')}</span>
+                <code>{name}</code>
+              </CopyButton>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </Page>
   );
 }
@@ -443,6 +569,8 @@ export function TokenPage({ page, axes }: { page: TokenPageId; axes: ThemeAxes }
       return <Spacing axes={axes} />;
     case 'tokens-radius':
       return <RadiusPage />;
+    case 'tokens-motion':
+      return <MotionPage />;
     case 'tokens-effects':
       return <Effects />;
     case 'tokens-icons':

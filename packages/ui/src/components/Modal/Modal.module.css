@@ -16,8 +16,15 @@
   z-index: var(--az-layer-modal);
 }
 
+/* Motion: the scrim fades, the modal rises into place. */
+.overlay {
+  composes: fade from '../../styles/shared.module.css';
+}
+
 /* ── Content (Figma "Modal") ───────────────────────────────────────── */
 .content {
+  composes: riseIn from '../../styles/shared.module.css';
+
   /* Room kept between the modal and the edges of the viewport; Figma does not draw one. */
   --_margin: var(--az-space-5xl);
   /* Placement slots: the panel in the middle of the viewport. The sheet rewrites them. */

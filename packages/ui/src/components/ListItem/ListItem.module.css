@@ -36,8 +36,8 @@
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 150ms ease,
-    color 150ms ease;
+    background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .interactive {
   cursor: pointer;
@@ -71,7 +71,7 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  transition: color 150ms ease;
+  transition: color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .icon {
   --az-icon-size: var(--_icon);
@@ -114,7 +114,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: color 150ms ease;
+  transition: color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .primary {
   /* TableCell paints the primary text of a header on its own, apart from the icons. */
@@ -145,7 +145,7 @@
   color: var(--_quiet);
   font: var(--_font-description);
   letter-spacing: var(--_tracking-description);
-  transition: color 150ms ease;
+  transition: color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .description {
   flex: 1 1 0;

@@ -9,7 +9,8 @@
   --_fill: var(--az-surface-s2);
   --_overlay: transparent;
   --_stroke: var(--az-outline-low-em);
-  --_value: var(--az-text-med-em);
+  --_ring: 0 0 0 0 transparent;
+  --_value: var(--az-text-high-em);
   --_placeholder: var(--az-text-low-em);
   --_secondary: var(--az-text-low-em);
   --_label-rest: var(--az-text-low-em);
@@ -44,15 +45,18 @@
   outline-offset: -1px;
   background-color: var(--_fill);
   background-image: linear-gradient(var(--_overlay), var(--_overlay));
-  box-shadow: inset 0 0 0 1px var(--_stroke);
+  box-shadow:
+    inset 0 0 0 1px var(--_stroke),
+    var(--_ring);
   color: var(--_value);
   font: var(--_font);
   letter-spacing: var(--_tracking);
   cursor: text;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 150ms ease,
-    color 150ms ease;
+    background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 
 /* ── Slots ─────────────────────────────────────────────────────────── */
@@ -64,7 +68,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: color 150ms ease;
+  transition: color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .left {
   gap: var(--_left-gap);
@@ -105,7 +109,7 @@
   color: var(--_label);
   font: var(--_label-font);
   cursor: text;
-  transition: color 150ms ease;
+  transition: color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .labelText {
   min-width: 0;
@@ -307,27 +311,35 @@
 .root:active {
   --_overlay: var(--az-surface-hover-overlay-inverse);
 }
-/* Figma "active": the control has focus. Figma marks it with the fill alone, no focus effect. */
+/* Focus: the same as every field. White fill, ink border, a soft halo. */
 .root:has(.control:focus-visible) {
-  --_fill: var(--az-surface-special-light-s3-dark-s4);
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
   --_overlay: transparent;
+  --_stroke: var(--az-field-stroke-focus);
+  --_ring: var(--az-effect-focus-field);
   --_value: var(--az-text-high-em);
   --_icon-left: var(--az-text-high-em);
   --_icon-right: var(--az-text-med-em);
   outline: var(--az-space-xxs) solid transparent; /* a ring in forced-colors mode, where the fill is lost */
   outline-offset: var(--az-space-xxs);
 }
-/* Figma "danger": drawn with the label resting; a floated label keeps its own colour. */
+/* Error: coral border; while correcting, the halo comes back in coral. */
 .root:has(.control[aria-invalid='true']) {
-  --_fill: var(--az-surface-danger-base-em-alpha);
+  --_fill: var(--az-surface-special-light-s0-dark-s2);
   --_overlay: transparent;
+  --_stroke: var(--az-field-stroke-danger);
+  --_ring: 0 0 0 0 transparent;
   --_value: var(--az-text-high-em);
   --_label-rest: var(--az-text-high-em);
   --_icon-left: var(--az-text-danger-med-em);
   --_icon-right: var(--az-text-danger-med-em);
 }
+.root:has(.control[aria-invalid='true']:focus-visible) {
+  --_ring: var(--az-effect-focus-field-danger);
+}
 .root:has(.control:disabled) {
   --_fill: var(--az-surface-s2);
+  --_ring: 0 0 0 0 transparent;
   --_overlay: transparent;
   --_value: var(--az-text-base-em);
   --_placeholder: var(--az-text-base-em);
