@@ -30,8 +30,8 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    color 150ms ease,
-    box-shadow 150ms ease;
+    color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 
 /*
@@ -82,7 +82,7 @@
   inset-inline: 0;
   inset-block-end: 0;
   border-block-end: 1.5px solid var(--_underline); /* raw: Figma hard-codes a 1.5px stroke, no token */
-  transition: border-color 150ms ease;
+  transition: border-color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 
 /* ── Sizes ─────────────────────────────────────────────────────────── */

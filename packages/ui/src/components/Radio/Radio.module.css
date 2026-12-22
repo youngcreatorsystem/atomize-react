@@ -65,8 +65,8 @@
   /* Pointer events fall through to the input underneath. */
   pointer-events: none;
   transition:
-    background-color 150ms ease,
-    box-shadow 150ms ease;
+    background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 
 .dot {

@@ -46,3 +46,76 @@
   white-space: nowrap;
   border: 0;
 }
+
+/*
+ * Motion of overlays. Radix sets `data-state` and waits for the exit animation
+ * before it unmounts. Durations and curves are tokens; with reduced motion they
+ * collapse to nothing (tokens/semantic.css).
+ */
+
+/* A popover grows out of the control that opened it: menu, select, tooltip. */
+.popFromOrigin {
+  transform-origin: var(
+    --radix-dropdown-menu-content-transform-origin,
+    var(
+      --radix-select-content-transform-origin,
+      var(--radix-tooltip-content-transform-origin, var(--radix-popover-content-transform-origin, center))
+    )
+  );
+}
+.popFromOrigin[data-state$='open'] {
+  animation: pop-in var(--az-motion-duration-base) var(--az-motion-ease-enter);
+}
+.popFromOrigin[data-state='closed'] {
+  animation: pop-out var(--az-motion-duration-fast) var(--az-motion-ease-exit) forwards;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* A dialog rises a little into place; it sinks and fades on its way out. */
+.riseIn[data-state='open'] {
+  animation: rise-in var(--az-motion-duration-slow) var(--az-motion-ease-enter);
+}
+.riseIn[data-state='closed'] {
+  animation: rise-out var(--az-motion-duration-fast) var(--az-motion-ease-exit) forwards;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--az-motion-enter-distance) * 2)) scale(0.98);
+  }
+}
+@keyframes rise-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--az-motion-enter-distance)) scale(0.99);
+  }
+}
+
+/* A scrim fades. */
+.fade[data-state='open'] {
+  animation: fade-in var(--az-motion-duration-base) var(--az-motion-ease-standard);
+}
+.fade[data-state='closed'] {
+  animation: fade-out var(--az-motion-duration-fast) var(--az-motion-ease-exit) forwards;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}

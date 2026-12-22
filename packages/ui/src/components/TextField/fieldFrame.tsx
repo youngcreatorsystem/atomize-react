@@ -2,6 +2,7 @@ import { useId, type CSSProperties, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { HintLabel, type HintLabelSize } from '../HintLabel';
 import { InputLabel, type InputLabelSize } from '../InputLabel';
+import { IconAlert } from '../../icons';
 import styles from './fieldFrame.module.css';
 
 /*
@@ -162,7 +163,8 @@ export function FieldFrame({
           size={hintSize}
           tone={wiring.hasError ? 'danger' : 'default'}
           supportText={hintSupportText}
-          icon={hintIcon}
+          // An error always carries the alert icon, unless the caller brings another.
+          icon={hintIcon ?? (wiring.hasError ? <IconAlert /> : undefined)}
           disabled={disabled}
           className={hintClassName}
         >

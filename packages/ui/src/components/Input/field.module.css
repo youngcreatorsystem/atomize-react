@@ -10,7 +10,8 @@
   --_overlay: transparent;
   --_stroke: var(--az-outline-base-em);
   --_ring: 0 0 0 0 transparent;
-  --_value: var(--az-text-med-em);
+  /* The value is what the person wrote: full ink, at rest too. */
+  --_value: var(--az-text-high-em);
   --_placeholder: var(--az-text-low-em);
   --_secondary: var(--az-text-low-em);
   --_icon-left: var(--az-text-low-em);
@@ -37,9 +38,9 @@
   cursor: text;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 150ms ease,
-    box-shadow 150ms ease,
-    color 150ms ease;
+    background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 
 /* The native <input> / <textarea>: it only brings the text, the box draws the rest. */
@@ -62,6 +63,23 @@
   color: var(--_placeholder);
   opacity: 1;
 }
+/*
+ * Autofill: the browser paints its own blue or yellow and swaps the text
+ * colour. The kit keeps its own: the paint is delayed for good and the text
+ * keeps the value colour. The box shows the field as filled.
+ */
+.control:autofill {
+  transition:
+    background-color 0s 86400s,
+    color 0s 86400s;
+}
+.control:-webkit-autofill {
+  -webkit-text-fill-color: var(--_value);
+  caret-color: var(--_value);
+  transition:
+    background-color 0s 86400s,
+    color 0s 86400s;
+}
 .control:disabled {
   /* Safari dims disabled text on its own; the colour is already the disabled token. */
   -webkit-text-fill-color: currentcolor;
@@ -72,35 +90,35 @@
 /* ── Sizes: what Input and Textarea have in common ─────────────────── */
 .xs {
   --_pad-inline: var(--az-space-sm);
-  --_radius: var(--az-radius-component-xs);
+  --_radius: var(--az-radius-field-xs);
   --_font: var(--az-type-caption-1-medium);
   --_font-secondary: var(--az-type-caption-1-normal);
   --_tracking: var(--az-type-caption-1-medium-tracking);
 }
 .sm {
   --_pad-inline: var(--az-space-md);
-  --_radius: var(--az-radius-component-sm);
+  --_radius: var(--az-radius-field-sm);
   --_font: var(--az-type-caption-2-medium);
   --_font-secondary: var(--az-type-caption-2-normal);
   --_tracking: var(--az-type-caption-2-medium-tracking);
 }
 .md {
   --_pad-inline: var(--az-space-lg);
-  --_radius: var(--az-radius-component-md);
+  --_radius: var(--az-radius-field-md);
   --_font: var(--az-type-body-1-medium);
   --_font-secondary: var(--az-type-body-1-normal);
   --_tracking: var(--az-type-body-1-medium-tracking);
 }
 .lg {
   --_pad-inline: var(--az-space-xl);
-  --_radius: var(--az-radius-component-lg);
+  --_radius: var(--az-radius-field-lg);
   --_font: var(--az-type-body-2-medium);
   --_font-secondary: var(--az-type-body-2-normal);
   --_tracking: var(--az-type-body-2-medium-tracking);
 }
 .xl {
   --_pad-inline: var(--az-space-2xl);
-  --_radius: var(--az-radius-component-xl);
+  --_radius: var(--az-radius-field-xl);
   --_font: var(--az-type-title-2-medium);
   --_font-secondary: var(--az-type-title-2-normal);
   --_tracking: var(--az-type-title-2-medium-tracking);
@@ -131,26 +149,38 @@
 .box:active {
   --_overlay: var(--az-surface-hover-overlay-inverse);
 }
-/* Figma "active": the control has focus. */
+/* Focus: the field comes forward. White fill, ink border, a soft halo. */
 .box:has(.control:focus-visible) {
   --_fill: var(--az-surface-special-light-s0-dark-s2);
   --_overlay: transparent;
-  --_ring: var(--az-effect-focus-primary);
-  --_value: var(--az-text-high-em);
+  --_stroke: var(--az-field-stroke-focus);
+  --_ring: var(--az-effect-focus-field);
   --_secondary: var(--az-text-high-em);
   --_icon-left: var(--az-text-high-em);
   --_icon-right: var(--az-text-med-em);
   outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
   outline-offset: var(--az-space-xxs);
 }
-/* Figma "danger": drawn the same with and without focus. */
+/* Error: coral border, the message under the field says what to fix. */
 .box:has(.control[aria-invalid='true']) {
   --_fill: var(--az-surface-special-light-s0-dark-s2);
   --_overlay: transparent;
-  --_ring: var(--az-effect-focus-danger);
-  --_value: var(--az-text-high-em);
+  --_stroke: var(--az-field-stroke-danger);
+  --_ring: 0 0 0 0 transparent;
   --_icon-left: var(--az-text-danger-med-em);
   --_icon-right: var(--az-text-danger-med-em);
+}
+/* Error while correcting: the halo comes back, in coral. */
+.box:has(.control[aria-invalid='true']:focus-visible) {
+  --_ring: var(--az-effect-focus-field-danger);
+}
+/* Read only: the value can be read and copied, not changed. No fill, a quiet border. */
+.box:has(.control:read-only:not(:disabled)) {
+  --_fill: transparent;
+  --_overlay: transparent;
+  --_stroke: var(--az-outline-high-em);
+  --_ring: 0 0 0 0 transparent;
+  cursor: default;
 }
 .box:has(.control:disabled) {
   --_fill: var(--az-surface-disabled-base-em);
@@ -169,4 +199,9 @@
   .box {
     transition: none;
   }
+}
+/* Read only, with focus: it still shows where the keyboard is. */
+.box:has(.control:read-only:not(:disabled):focus-visible) {
+  --_stroke: var(--az-field-stroke-focus);
+  --_ring: var(--az-effect-focus-field);
 }

@@ -62,8 +62,8 @@
   background-color: var(--_track);
   box-shadow: var(--_ring);
   transition:
-    background-color 150ms ease,
-    box-shadow 150ms ease;
+    background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 
 /* Figma "Pointer": the thumb. */
@@ -80,7 +80,8 @@
   box-sizing: border-box;
   width: var(--_thumb-width);
   height: var(--_thumb-height);
-  margin-inline-start: var(--_offset);
+  /* Moved, not laid out again: a transform runs on the compositor. */
+  transform: translateX(var(--_offset));
   border-radius: var(--_thumb-radius);
   background-image: linear-gradient(
     to bottom,
@@ -89,7 +90,10 @@
   );
   box-shadow: var(--az-effect-small-dark-shadow);
   color: var(--_mark);
-  transition: margin-inline-start 150ms ease;
+  transition: transform var(--az-motion-duration-base) var(--az-motion-ease-enter);
+}
+.thumb:dir(rtl) {
+  transform: translateX(calc(var(--_offset) * -1));
 }
 
 /* ── Marks ─────────────────────────────────────────────────────────── */

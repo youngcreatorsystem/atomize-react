@@ -108,7 +108,7 @@
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color 150ms ease;
+  transition: color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 /* The 2px stroke Figma draws inside the bottom edge of the selected tab. */
 .tab::after {
@@ -119,7 +119,7 @@
   block-size: var(--az-space-xxs);
   background-color: var(--_indicator);
   pointer-events: none;
-  transition: background-color 150ms ease;
+  transition: background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .tab[data-state='active'] {
   --_color: var(--az-text-high-em);

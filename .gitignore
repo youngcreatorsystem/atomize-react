@@ -7,3 +7,7 @@ coverage
 .env*
 # Local copy of the Figma source file and its decoded dumps (licensed asset, never committed)
 .figma
+docs/v2/scelte/fonts/
+
+# Suisse Int'l is licensed: served by the explorer build, never committed.
+apps/explorer/public/fonts/

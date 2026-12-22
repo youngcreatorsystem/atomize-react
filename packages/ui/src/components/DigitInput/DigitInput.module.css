@@ -32,9 +32,9 @@
   appearance: none;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 150ms ease,
-    box-shadow 150ms ease,
-    color 150ms ease;
+    background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    color var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .root::placeholder {
   color: var(--_placeholder);
@@ -80,7 +80,7 @@
 .root:focus-visible {
   --_fill: var(--az-surface-special-light-s0-dark-s2);
   --_overlay: transparent;
-  --_ring: var(--az-effect-focus-gray);
+  --_ring: inset 0 0 0 1px var(--az-field-stroke-focus), var(--az-effect-focus-field);
   --_text: var(--az-text-high-em);
   outline: var(--az-space-xxs) solid transparent; /* keeps a ring in forced-colors mode */
   outline-offset: var(--az-space-xxs);
@@ -89,8 +89,11 @@
 .root[aria-invalid='true'] {
   --_fill: var(--az-surface-special-light-s0-dark-s2);
   --_overlay: transparent;
-  --_ring: var(--az-effect-focus-danger);
+  --_ring: inset 0 0 0 1px var(--az-field-stroke-danger);
   --_text: var(--az-text-high-em);
+}
+.root[aria-invalid='true']:focus-visible {
+  --_ring: inset 0 0 0 1px var(--az-field-stroke-danger), var(--az-effect-focus-field-danger);
 }
 .root:disabled {
   --_fill: var(--az-surface-disabled-base-em);

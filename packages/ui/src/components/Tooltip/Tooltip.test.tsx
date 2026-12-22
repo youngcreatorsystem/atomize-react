@@ -335,7 +335,7 @@ describe('Tooltip', () => {
     expect(tooltip.closest('[data-testid], [data-az-theme]')).toBe(tooltip);
     expect(tooltip).toHaveAttribute('data-az-theme', 'dark');
     expect(tooltip).toHaveAttribute('data-az-radius', 'round');
-    expect(tooltip).toHaveAttribute('data-az-brand', 'atomize');
+    expect(tooltip).toHaveAttribute('data-az-brand', 'piccoli-mondi');
   });
 
   it('inherits the theme of the document when there is no ThemeProvider', () => {

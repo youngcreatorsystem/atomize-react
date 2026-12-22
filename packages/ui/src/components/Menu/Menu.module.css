@@ -4,6 +4,7 @@
  * are shared with Select, whose list of options is the same panel.
  */
 .surface {
+  composes: popFromOrigin from '../../styles/shared.module.css';
   display: flex;
   /* Radix copies it to the positioned wrapper. */
   z-index: var(--az-layer-popover);

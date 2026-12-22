@@ -17,8 +17,8 @@ describe('ThemeProvider', () => {
     render(<ThemeProvider data-testid="root" theme="dark" />);
     const root = screen.getByTestId('root');
     expect(root).toHaveAttribute('data-az-theme', 'dark');
-    expect(root).toHaveAttribute('data-az-brand', 'atomize');
-    expect(root).toHaveAttribute('data-az-accent', 'primary');
+    expect(root).toHaveAttribute('data-az-brand', 'piccoli-mondi');
+    expect(root).toHaveAttribute('data-az-accent', 'nero');
     expect(root).toHaveAttribute('data-az-radius', 'regular');
     expect(root).toHaveAttribute('data-az-typeface', '1');
   });
@@ -50,8 +50,8 @@ describe('ThemeProvider', () => {
   it('themeAttributes fills in defaults', () => {
     expect(themeAttributes({ theme: 'glass' })).toEqual({
       'data-az-theme': 'glass',
-      'data-az-brand': 'atomize',
-      'data-az-accent': 'primary',
+      'data-az-brand': 'piccoli-mondi',
+      'data-az-accent': 'nero',
       'data-az-radius': 'regular',
       'data-az-typeface': '1',
     });

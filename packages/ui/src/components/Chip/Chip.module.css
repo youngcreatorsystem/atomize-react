@@ -48,9 +48,10 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 150ms ease,
-    box-shadow 150ms ease,
-    color 150ms ease;
+    background-color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    color var(--az-motion-duration-fast) var(--az-motion-ease-standard),
+    transform var(--az-motion-duration-fast) var(--az-motion-ease-enter);
 }
 
 /* ── Parts ─────────────────────────────────────────────────────────── */
@@ -81,7 +82,7 @@
   position: absolute;
   inset: 0;
   border-radius: var(--_radius);
-  transition: box-shadow 150ms ease;
+  transition: box-shadow var(--az-motion-duration-fast) var(--az-motion-ease-standard);
 }
 .remove {
   composes: focusRing from '../../styles/shared.module.css';
@@ -164,7 +165,7 @@
   --_height: var(--az-space-7xl);
   --_padding-inline: var(--az-space-sm);
   --_gap: var(--az-space-zero);
-  --_radius: var(--az-radius-component-xs);
+  --_radius: var(--az-radius-control-xs);
   --_icon: var(--az-space-2xl);
   --_image: var(--az-space-xl);
   --_avatar: var(--az-space-5xl);
@@ -178,7 +179,7 @@
   --_height: var(--az-space-10xl);
   --_padding-inline: var(--az-space-md);
   --_gap: var(--az-space-xxs);
-  --_radius: var(--az-radius-component-sm);
+  --_radius: var(--az-radius-control-sm);
   --_icon: var(--az-space-3xl);
   --_image: var(--az-space-3xl);
   --_avatar: var(--az-space-7xl);
@@ -192,7 +193,7 @@
   --_height: var(--az-space-12xl);
   --_padding-inline: var(--az-space-lg);
   --_gap: var(--az-space-xxs);
-  --_radius: var(--az-radius-component-md);
+  --_radius: var(--az-radius-control-md);
   --_icon: var(--az-space-4xl);
   --_image: var(--az-space-5xl);
   --_avatar: var(--az-space-10xl);
@@ -202,20 +203,34 @@
   --_font-secondary: var(--az-type-body-1-normal);
   --_tracking: var(--az-type-body-1-medium-tracking);
 }
+/* The answer pill: big enough for a thumb, text at reading size. The size of a choice in a form. */
+.lg {
+  --_height: var(--az-space-13xl);
+  --_padding-inline: var(--az-space-4xl);
+  --_gap: var(--az-space-xs);
+  --_radius: var(--az-radius-control-lg);
+  --_icon: var(--az-space-4xl);
+  --_image: var(--az-space-5xl);
+  --_avatar: var(--az-space-11xl);
+  --_avatar-inset: var(--az-space-xs);
+  --_slot-gap: var(--az-space-sm);
+  --_font: var(--az-type-para-medium);
+  --_font-secondary: var(--az-type-para-normal);
+  --_tracking: var(--az-type-para-medium-tracking);
+}
 /* Figma "Chip_special": a pill hugging the avatar. After the sizes, which it adjusts. */
 .withAvatar {
   --_radius: var(--az-radius-round);
   --_padding-start: var(--_avatar-inset);
 }
 
-/* ── Selected (Figma "Type") ───────────────────────────────────────── */
+/* ── Selected: filled with the project's accent (black by default) ──── */
 .root[data-selected] {
-  --_fill: var(--az-surface-primary-base-em-alpha);
-  /* Hover puts the same tint over an opaque surface. */
-  --_fill-hover: var(--az-surface-s1);
-  --_overlay-hover: var(--az-surface-primary-base-em-alpha);
-  --_text: var(--az-text-primary-high-em);
-  --_text-secondary: var(--az-text-primary-med-em);
+  --_fill: var(--az-accent);
+  --_fill-hover: var(--az-accent-hover);
+  --_overlay-hover: transparent;
+  --_text: var(--az-text-on-accent);
+  --_text-secondary: var(--az-text-on-accent);
   --_focus: var(--az-effect-focus-primary);
 }
 
@@ -226,10 +241,11 @@
     --_layer: var(--_overlay-hover);
   }
 }
-/* Figma has no pressed state: pressing reuses hover (docs/01-inventory.md §6.2). */
+/* Pressed: the hover fill, and the pill gives a little under the finger. */
 .root:active:not([data-disabled]) {
   --_bg: var(--_fill-hover);
   --_layer: var(--_overlay-hover);
+  transform: scale(var(--az-motion-press-scale));
 }
 .root:focus-visible {
   --_fx: var(--_focus);

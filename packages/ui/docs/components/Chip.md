@@ -26,7 +26,7 @@ Types: `ChipProps`, `ChipSize`.
 
 ### Chip
 
-A compact toggle for filters and multiple choices: pressing it switches it on or off. Three sizes, with optional icons, image, avatar, secondary text and a remove button.
+A compact toggle for filters and multiple choices: pressing it switches it on or off. Four sizes (`lg` is the answer pill of a form), with optional icons, image, avatar, secondary text and a remove button.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ A compact toggle for filters and multiple choices: pressing it switches it on or
 | `rightIcon` | `ReactNode` |  | Icon after the label. |
 | `secondaryText` | `ReactNode` |  | Quieter text shown after the label, e.g. a count. |
 | `selected` | `boolean` |  | Whether the chip is on (Figma "Type" selected). Makes it controlled; pair it with `onSelectedChange`. |
-| `size` | `"xs" \| "sm" \| "md"` | `md` | Height, paddings, radius and type scale. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `md` | Height, paddings, radius and type scale. |
 
 Components also take the attributes of the element they render (`className`, `style`, `aria-*`, `data-*`, event handlers) and forward their ref, unless a prop above says otherwise.
 
@@ -53,6 +53,7 @@ Components also take the attributes of the element they render (`className`, `st
 - [Selected](https://atomize-react-explorer.vercel.app/?path=atoms-chip--selected): Switched on: tinted with the brand colour and exposed as a pressed toggle button.
 - [Sizes](https://atomize-react-explorer.vercel.app/?path=atoms-chip--sizes): xs 24px, sm 32px, md 40px. Paddings, radius, icon size and type scale follow.
 - [With avatar](https://atomize-react-explorer.vercel.app/?path=atoms-chip--with-avatar): Figma "Chip_special": a pill with an avatar at the start. The chip sizes whatever fills the slot.
+- [Answer pills](https://atomize-react-explorer.vercel.app/?path=atoms-chip--answer-pills): The size of a choice in a form: 44px, text at reading size. The selected pill takes the accent of the project, black by default: switch Accent in the toolbar.
 - [Filter group](https://atomize-react-explorer.vercel.app/?path=atoms-chip--filter-group): Controlled chips: the parent keeps the list of active filters.
 - [Removable](https://atomize-react-explorer.vercel.app/?path=atoms-chip--removable): onRemove adds a second button after the label. Tab reaches the toggle first, then the remove button.
 - [Dragging](https://atomize-react-explorer.vercel.app/?path=atoms-chip--dragging): The Figma "drag" state as a visual: the hover fill plus a lift. No drag-and-drop behaviour is built in.

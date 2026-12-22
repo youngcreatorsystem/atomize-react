@@ -330,7 +330,7 @@ describe('Menu', () => {
     const menu = screen.getByRole('menu');
     expect(menu).toHaveAttribute('data-az-theme', 'dark');
     expect(menu).toHaveAttribute('data-az-radius', 'round');
-    expect(menu).toHaveAttribute('data-az-brand', 'atomize');
+    expect(menu).toHaveAttribute('data-az-brand', 'piccoli-mondi');
   });
 
   it('adds no theme attributes outside a provider', () => {

@@ -1,0 +1,2219 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atomize 2 · Scelte</title>
+    <meta
+      name="claude:search"
+      content="Pagina di lavoro per decidere la versione 2 di un UI kit React: per ogni tema (colore, tipografia, campi di testo, pills, forma, movimento) mostra due o tre varianti dal vivo da confrontare e scegliere, con una nota. Un'anteprima accanto applica le scelte a un piccolo form. Ha anche l'elenco dei problemi trovati e il piano di lavoro."
+    />
+    <style>
+      @font-face {
+        font-family: Suisse;
+        src: url(fonts/suisse-Book.woff2) format('woff2');
+        font-weight: 350;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Suisse;
+        src: url(fonts/suisse-Regular.woff2) format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Suisse;
+        src: url(fonts/suisse-Medium.woff2) format('woff2');
+        font-weight: 500;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --paper: #f0f0f0;
+        --panel: #f0efec;
+        --ink: #1f1f1f;
+        --ink2: rgba(31, 31, 31, 0.72);
+        --ink3: rgba(31, 31, 31, 0.5);
+        --rule: rgba(31, 31, 31, 0.12);
+        --pink: #ff8fbf;
+        --font: Suisse, 'Helvetica Neue', Arial, system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 80px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 16px/1.5 var(--font);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      /* testata */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--rule);
+      }
+      .top-in {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .logo {
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .tabs a {
+        flex: none;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 999px;
+        color: var(--ink2);
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .tabs a[aria-current='page'] {
+        background: var(--ink);
+        color: #fff;
+      }
+      .top .kit {
+        margin-left: auto;
+        font-size: 14px;
+        color: var(--ink2);
+        white-space: nowrap;
+      }
+      @media (max-width: 640px) {
+        .top .kit {
+          display: none;
+        }
+      }
+
+      /* hero */
+      .hero {
+        background: var(--paper);
+      }
+      .hero-in {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 56px 20px 40px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: end;
+      }
+      .hero h1 {
+        font-size: clamp(36px, 5.4vw, 64px);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+      }
+      .hero p {
+        margin: 16px 0 0;
+        max-width: 46ch;
+        color: var(--ink2);
+        font-size: 17px;
+      }
+      .stato {
+        display: grid;
+        gap: 12px;
+      }
+      .conta {
+        font-size: clamp(48px, 7vw, 88px);
+        line-height: 1;
+        letter-spacing: -0.04em;
+        font-weight: 500;
+      }
+      .conta small {
+        font-size: 0.32em;
+        letter-spacing: -0.01em;
+        color: var(--ink2);
+        font-weight: 400;
+      }
+      .barra {
+        display: flex;
+        gap: 3px;
+        height: 8px;
+      }
+      .barra i {
+        flex: 1;
+        border-radius: 999px;
+        background: rgba(31, 31, 31, 0.12);
+        transition: background 0.3s;
+      }
+      .barra i.ok {
+        background: var(--ink);
+      }
+      .azioni {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .btn {
+        height: 48px;
+        padding: 0 22px;
+        border-radius: 999px;
+        border: 0;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          transform 0.12s,
+          background 0.2s;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn.sec {
+        background: transparent;
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1px rgba(31, 31, 31, 0.25);
+      }
+      .salvo {
+        font-size: 14px;
+        color: var(--ink2);
+      }
+      @media (max-width: 860px) {
+        .hero-in {
+          grid-template-columns: 1fr;
+          padding-top: 36px;
+        }
+      }
+
+      /* layout scelte */
+      .wrap {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 20px 120px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        gap: 40px;
+      }
+      @media (max-width: 1060px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+      .gruppi {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 20px 0 4px;
+        scrollbar-width: none;
+        position: sticky;
+        top: 60px;
+        z-index: 5;
+        background: var(--bg);
+      }
+      .gruppi a {
+        flex: none;
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--ink2);
+      }
+      .gruppi a b {
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .gruppo {
+        padding-top: 36px;
+      }
+      .gruppo > h2 {
+        font-size: 30px;
+        line-height: 1.1;
+        margin-bottom: 6px;
+      }
+      .gruppo > p {
+        margin: 0 0 8px;
+        color: var(--ink2);
+        max-width: 62ch;
+      }
+      .dec {
+        padding: 28px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .dec:first-of-type {
+        border-top: 0;
+      }
+      .dec-h {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: baseline;
+      }
+      .dec h3 {
+        font-size: 21px;
+        line-height: 1.25;
+      }
+      .dec .why {
+        margin: 6px 0 16px;
+        color: var(--ink2);
+        max-width: 66ch;
+        font-size: 15px;
+      }
+      .play {
+        flex: none;
+        border: 0;
+        background: var(--paper);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .opts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .opt {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        padding: 0;
+        border: 0;
+        border-radius: 16px;
+        background: var(--bg);
+        box-shadow: inset 0 0 0 1px var(--rule);
+        cursor: pointer;
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+      }
+      .opt:hover {
+        box-shadow: inset 0 0 0 1px rgba(31, 31, 31, 0.35);
+      }
+      .opt[aria-pressed='true'] {
+        box-shadow: inset 0 0 0 2px var(--ink);
+      }
+      .opt .demo {
+        min-height: 132px;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: var(--paper);
+        pointer-events: none;
+      }
+      .opt .demo.live {
+        pointer-events: auto;
+      }
+      .opt .txt {
+        padding: 14px 16px 16px;
+        display: grid;
+        gap: 4px;
+      }
+      .opt .t {
+        font-weight: 500;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .opt .d {
+        font-size: 14px;
+        color: var(--ink2);
+        line-height: 1.45;
+      }
+      .rec {
+        font-size: 12px;
+        font-weight: 500;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--pink);
+        color: var(--ink);
+      }
+      .opt .tick {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        transform: scale(0.6);
+        transition:
+          opacity 0.2s,
+          transform 0.25s cubic-bezier(0.34, 1.36, 0.64, 1);
+      }
+      .opt[aria-pressed='true'] .tick {
+        opacity: 1;
+        transform: none;
+      }
+      .nota {
+        margin-top: 12px;
+        display: grid;
+      }
+      .nota textarea {
+        width: 100%;
+        min-height: 44px;
+        resize: vertical;
+        border: 0;
+        border-radius: 12px;
+        background: var(--paper);
+        padding: 11px 14px;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      .nota textarea:focus {
+        outline: 0;
+        box-shadow: inset 0 0 0 1.5px var(--ink);
+        background: #fff;
+      }
+
+      /* anteprima */
+      .side {
+        position: sticky;
+        top: 84px;
+        align-self: start;
+        padding-top: 20px;
+      }
+      .side h2 {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--ink2);
+        letter-spacing: 0;
+        margin-bottom: 10px;
+      }
+      .side-h {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .side-h h2 {
+        margin: 0;
+      }
+      .chiudi,
+      .apri {
+        display: none;
+      }
+      @media (max-width: 1060px) {
+        .side {
+          position: fixed;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: min(420px, 100%);
+          z-index: 30;
+          background: var(--paper);
+          padding: 16px;
+          overflow: auto;
+          box-shadow: -20px 0 60px rgba(31, 31, 31, 0.18);
+          transform: translateX(105%);
+          visibility: hidden;
+          transition:
+            transform 0.35s cubic-bezier(0.2, 0, 0, 1),
+            visibility 0s 0.35s;
+        }
+        .side.open {
+          transform: none;
+          visibility: visible;
+          transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .chiudi {
+          display: block;
+          border: 0;
+          background: #fff;
+          border-radius: 999px;
+          height: 40px;
+          padding: 0 16px;
+          font-weight: 500;
+          cursor: pointer;
+        }
+        .apri {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          position: fixed;
+          right: 16px;
+          bottom: calc(16px + env(safe-area-inset-bottom));
+          z-index: 29;
+          height: 52px;
+          padding: 0 22px;
+          border: 0;
+          border-radius: 999px;
+          background: var(--ink);
+          color: #fff;
+          font-weight: 500;
+          box-shadow: 0 10px 30px rgba(31, 31, 31, 0.25);
+          cursor: pointer;
+        }
+      }
+
+      /* ===== mini kit: tutto da variabili ===== */
+      .k {
+        --bg: #fff;
+        --surf: #f0f0f0;
+        --surf2: #e9e9e9;
+        --ink: #1f1f1f;
+        --line: rgba(31, 31, 31, 0.2);
+        --primary: #1f1f1f;
+        --onp: #fff;
+        --accent: #ff8fbf;
+        --err: #ff2d4b;
+        --errT: #d11a36;
+        --fieldR: 12px;
+        --cardR: 16px;
+        --pillR: 999px;
+        --pillH: 44px;
+        --btnR: 999px;
+        --wReg: 400;
+        --wStrong: 500;
+        --size: 16px;
+        --lh: 24px;
+        --hW: 500;
+        --hTrack: -0.02em;
+        --dur: 260ms;
+        --ease: cubic-bezier(0.34, 1.36, 0.64, 1);
+        --out: cubic-bezier(0.2, 0, 0, 1);
+        --press: scale(0.97);
+        --focusC: var(--ink);
+        color: var(--ink);
+        font-family: var(--font);
+        font-weight: var(--wReg);
+        font-size: var(--size);
+        line-height: var(--lh);
+      }
+      .k .card {
+        position: relative;
+        background: var(--bg);
+        border-radius: var(--cardR);
+        padding: 24px;
+        display: grid;
+        gap: 18px;
+        box-shadow: 0 0 0 1px rgba(31, 31, 31, 0.06);
+      }
+      .k .h {
+        font-size: 26px;
+        line-height: 1.05;
+        font-weight: var(--hW);
+        letter-spacing: var(--hTrack);
+      }
+      .k .lab {
+        display: block;
+        font-weight: var(--wStrong);
+        margin-bottom: 8px;
+      }
+      .k .f {
+        display: block;
+        width: 100%;
+        height: 48px;
+        padding: 0 14px;
+        border-radius: var(--fieldR);
+        font: var(--wReg) 16px/1.4 var(--font);
+        color: var(--ink);
+        background: var(--surf);
+        border: 1px solid transparent;
+        outline: 0;
+        appearance: none;
+        transition:
+          border-color calc(var(--dur) * 0.6) var(--out),
+          background-color calc(var(--dur) * 0.6) var(--out),
+          box-shadow calc(var(--dur) * 0.6) var(--out);
+      }
+      .k .f::placeholder {
+        color: rgba(31, 31, 31, 0.45);
+      }
+      .k[data-field='bordo'] .f {
+        background: var(--bg);
+        border-color: var(--line);
+      }
+      .k[data-field='misto'] .f:is(:focus, .is-focus) {
+        background: var(--bg);
+      }
+      .k .f:is(:focus, .is-focus) {
+        border-color: var(--focusC);
+      }
+      .k[data-focus='bordo'] .f:is(:focus, .is-focus) {
+        box-shadow: inset 0 0 0 0.5px var(--focusC);
+      }
+      .k[data-focus='anello'] .f:is(:focus, .is-focus) {
+        border-color: transparent;
+        box-shadow:
+          0 0 0 2px var(--bg),
+          0 0 0 4px var(--focusC);
+      }
+      .k[data-field='bordo'][data-focus='anello'] .f:is(:focus, .is-focus) {
+        border-color: var(--line);
+      }
+      .k[data-focus='alone'] .f:is(:focus, .is-focus) {
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--focusC) 14%, transparent);
+      }
+      .k .f.is-err {
+        border-color: var(--err);
+      }
+      .k[data-err='fondo'] .f.is-err {
+        background: color-mix(in srgb, var(--err) 9%, var(--bg));
+        border-color: transparent;
+      }
+      .k[data-err='testo'] .f.is-err {
+        border-color: transparent;
+      }
+      .k[data-err='testo'][data-field='bordo'] .f.is-err {
+        border-color: var(--line);
+      }
+      .k .f.is-auto {
+        background: var(--surf);
+      }
+      .k[data-auto='segno'] .f.is-auto {
+        background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+      }
+      .k[data-auto='browser'] .f.is-auto {
+        background: #e8f0fe;
+      }
+      .k .msg {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        margin-top: 8px;
+        color: var(--errT);
+        font-size: 14px;
+        line-height: 1.35;
+        font-weight: var(--wReg);
+      }
+      .k .msg svg {
+        flex: none;
+        color: var(--err);
+      }
+      .k .msg[hidden] {
+        display: none;
+      }
+      .k .msg.in {
+        animation: msgIn var(--dur) var(--out) both;
+      }
+      @keyframes msgIn {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+      }
+      .k .f.shake {
+        animation: shake 0.32s var(--out);
+      }
+      @keyframes shake {
+        20% {
+          transform: translateX(-5px);
+        }
+        45% {
+          transform: translateX(4px);
+        }
+        70% {
+          transform: translateX(-2px);
+        }
+      }
+      .k .float {
+        position: relative;
+      }
+      .k .float .f {
+        height: 56px;
+        padding-top: 18px;
+      }
+      .k .float label {
+        position: absolute;
+        left: 15px;
+        top: 17px;
+        color: rgba(31, 31, 31, 0.6);
+        pointer-events: none;
+        transform-origin: left top;
+        transition: transform var(--dur) var(--out);
+      }
+      .k .float .f:is(:focus, :not(:placeholder-shown)) + label {
+        transform: translateY(-10px) scale(0.78);
+      }
+
+      .k .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .k .p {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        height: var(--pillH);
+        padding: 0 18px;
+        border-radius: var(--pillR);
+        border: 0;
+        background: var(--surf);
+        box-shadow: inset 0 0 0 1px transparent;
+        color: var(--ink);
+        font: var(--wStrong) 15px/1 var(--font);
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color var(--dur) var(--out),
+          color var(--dur) var(--out),
+          box-shadow var(--dur) var(--out),
+          transform 120ms var(--out);
+      }
+      .k .p:hover {
+        background: var(--surf2);
+      }
+      .k .p:active {
+        transform: var(--press);
+      }
+      .k .p .ck {
+        display: inline-grid;
+        width: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition:
+          width var(--dur) var(--ease),
+          opacity var(--dur) var(--out),
+          margin var(--dur) var(--ease);
+      }
+      .k[data-pill='piena'] .p.on {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .k[data-pill='spunta'] .p.on {
+        background: var(--bg);
+        box-shadow: inset 0 0 0 1.5px var(--ink);
+      }
+      .k[data-pill='spunta'] .p.on .ck {
+        width: 16px;
+        opacity: 1;
+        margin-right: 6px;
+      }
+      .k[data-pill='accento'] .p.on {
+        background: var(--accent);
+        color: #1f1f1f;
+      }
+      .k .b {
+        height: 52px;
+        padding: 0 26px;
+        border: 0;
+        border-radius: var(--btnR);
+        background: var(--primary);
+        color: var(--onp);
+        font: var(--wStrong) 16px/1 var(--font);
+        cursor: pointer;
+        transition:
+          transform 120ms var(--out),
+          filter var(--dur) var(--out);
+      }
+      .k .b:hover {
+        filter: brightness(1.12);
+      }
+      .k .b:active,
+      .k .b.is-press {
+        transform: var(--press);
+      }
+      .k .prog {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--surf);
+        overflow: hidden;
+      }
+      .k .prog i {
+        display: block;
+        height: 100%;
+        width: 66%;
+        border-radius: 999px;
+        background: var(--hl, var(--ink));
+        transition: width calc(var(--dur) * 1.6) var(--out);
+      }
+      .k[data-acc='evidenzia'],
+      .k[data-acc='stati'] {
+        --hl: var(--accent);
+      }
+      .k[data-acc='stati'] {
+        --focusC: color-mix(in srgb, var(--accent) 60%, var(--ink));
+      }
+      .k .mark {
+        background: linear-gradient(
+          transparent 55%,
+          color-mix(in srgb, var(--hl, transparent) 60%, transparent) 55%
+        );
+      }
+      .k .menu-w {
+        position: relative;
+        display: inline-block;
+      }
+      .k .mn {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        z-index: 3;
+        min-width: 190px;
+        padding: 6px;
+        border-radius: calc(var(--fieldR) + 2px);
+        background: var(--bg);
+        box-shadow:
+          0 0 0 1px rgba(31, 31, 31, 0.08),
+          0 12px 32px rgba(31, 31, 31, 0.14);
+        transform-origin: top left;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity calc(var(--dur) * 0.7) var(--out),
+          transform var(--dur) var(--ease);
+      }
+      .k[data-menu='origine'] .mn {
+        transform: scale(0.94);
+      }
+      .k[data-menu='scivola'] .mn {
+        transform: translateY(-6px);
+      }
+      .k .mn.on {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+      .k .mn div {
+        padding: 10px 12px;
+        border-radius: calc(var(--fieldR) - 4px);
+        font-size: 15px;
+      }
+      .k .mn div:hover {
+        background: var(--surf);
+      }
+      .k #pv-toast {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: -12px;
+        pointer-events: none;
+      }
+      .k .toast {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 12px 16px;
+        border-radius: var(--cardR);
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 15px;
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+        transition:
+          opacity calc(var(--dur) * 0.7) var(--out),
+          transform var(--dur) var(--ease);
+      }
+      .k .toast.on {
+        opacity: 1;
+        transform: none;
+      }
+      .k .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .k .sw {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .k .sw button {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
+        box-shadow: inset 0 0 0 1px rgba(31, 31, 31, 0.12);
+        transition: transform 0.2s;
+      }
+      .k .sw button[aria-pressed='true'] {
+        box-shadow:
+          0 0 0 2px var(--bg),
+          0 0 0 4px var(--ink);
+      }
+      .k .sw .none {
+        background: conic-gradient(#1f1f1f 0 50%, #f0f0f0 0);
+      }
+      .k .tg {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: rgba(31, 31, 31, 0.7);
+      }
+      .k .tg label {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        cursor: pointer;
+      }
+      .k .tg input {
+        width: 18px;
+        height: 18px;
+        accent-color: #1f1f1f;
+      }
+      .k .step {
+        transition:
+          opacity var(--dur) var(--out),
+          transform var(--dur) var(--ease);
+      }
+
+      /* demo specifiche */
+      .demo .k {
+        width: 100%;
+        display: grid;
+        gap: 10px;
+        justify-items: start;
+        background: transparent;
+      }
+      .spec {
+        display: grid;
+        gap: 4px;
+        width: 100%;
+      }
+      .spec .s1 {
+        font-size: 24px;
+        line-height: 1.05;
+      }
+      .spec .s2 {
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      .spec .s3 {
+        font-size: 13px;
+        color: rgba(31, 31, 31, 0.6);
+      }
+      .fake {
+        font-synthesis: weight;
+      }
+      .sc {
+        position: relative;
+        width: 100%;
+        height: 90px;
+        overflow: hidden;
+      }
+      .sc .stp {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: #fff;
+        font-weight: 500;
+      }
+      .tl {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+        font-size: 13px;
+      }
+      .tl div {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .tl b {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 500;
+      }
+      .tl .e {
+        color: #d11a36;
+        font-weight: 500;
+      }
+      .sw-big {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        width: 100%;
+      }
+      .sw-big span {
+        aspect-ratio: 1;
+        border-radius: 8px;
+      }
+
+      /* problemi e piano */
+      .pagina {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 20px 120px;
+      }
+      .pagina > h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      .pagina > p.lead {
+        font-size: 18px;
+        color: var(--ink2);
+        max-width: 62ch;
+        margin: 12px 0 28px;
+      }
+      .prob {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 16px;
+        padding: 18px 0;
+        border-top: 1px solid var(--rule);
+      }
+      .prob .pr {
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .prob .pr span {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--paper);
+      }
+      .prob .pr .p0 {
+        background: var(--ink);
+        color: #fff;
+      }
+      .prob .pr .p1 {
+        background: var(--pink);
+      }
+      .prob h3 {
+        font-size: 18px;
+        line-height: 1.3;
+      }
+      .prob p {
+        margin: 4px 0 0;
+        color: var(--ink2);
+        font-size: 15px;
+      }
+      .prob p.fix {
+        color: var(--ink);
+      }
+      .prob p.fix::before {
+        content: '→ ';
+      }
+      .prob code {
+        font-size: 13px;
+        background: var(--paper);
+        padding: 1px 5px;
+        border-radius: 5px;
+      }
+      .fasi {
+        display: grid;
+        gap: 12px;
+        counter-reset: f;
+      }
+      .fase {
+        display: grid;
+        grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+        gap: 24px;
+        padding: 22px;
+        border-radius: 20px;
+        background: var(--paper);
+      }
+      .fase h3 {
+        font-size: 20px;
+        line-height: 1.2;
+      }
+      .fase .q {
+        font-size: 14px;
+        color: var(--ink2);
+        margin-top: 6px;
+      }
+      .fase ul {
+        margin: 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 6px;
+      }
+      .fase .esce {
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      @media (max-width: 700px) {
+        .fase {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .prob {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+      }
+      .vista[hidden] {
+        display: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 1ms !important;
+          transition-duration: 1ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-in">
+        <span class="logo">Atomize 2</span>
+        <nav class="tabs" aria-label="Sezioni">
+          <a href="#scelte">Scelte</a><a href="#problemi">Problemi</a><a href="#piano">Piano</a>
+        </nav>
+        <a class="kit" href="https://atomize-react-explorer.vercel.app">UI kit di oggi ↗</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="vista" id="v-scelte">
+        <div class="hero">
+          <div class="hero-in">
+            <div>
+              <h1>Scegli come diventa Atomize.</h1>
+              <p>
+                Per ogni tema due o tre varianti dal vivo. Tocca quella che vuoi, scrivi una nota se serve.
+                L’anteprima applica subito le scelte a un piccolo form.
+              </p>
+            </div>
+            <div class="stato">
+              <div class="conta">
+                <span id="n">0</span><small> di <span id="tot">0</span> decise</small>
+              </div>
+              <div class="barra" id="barra"></div>
+              <div class="azioni">
+                <button class="btn sec" id="tutte" type="button">Accetta le consigliate che mancano</button>
+                <span class="salvo" id="salvo">Le scelte si salvano da sole.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+          <div>
+            <nav class="gruppi" id="gruppi" aria-label="Temi"></nav>
+            <div id="lista"></div>
+            <div class="gruppo">
+              <h2>Altro da dire</h2>
+              <p>Quello che non sta in nessuna scelta: cosa ti manca, cosa non ti torna.</p>
+              <div class="nota">
+                <textarea
+                  id="nota-generale"
+                  aria-label="Nota generale"
+                  rows="4"
+                  placeholder="Scrivi qui"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <aside class="side" aria-label="Anteprima">
+            <div class="side-h">
+              <h2>Anteprima con le tue scelte</h2>
+              <button class="chiudi" type="button" id="chiudi">Chiudi</button>
+            </div>
+            <div class="k" id="anteprima"></div>
+          </aside>
+        </div>
+        <button class="apri" type="button" id="apri">Anteprima</button>
+      </section>
+
+      <section class="vista pagina" id="v-problemi" hidden>
+        <h2>Cosa non va, dopo una settimana</h2>
+        <p class="lead" id="prob-lead"></p>
+        <div id="prob"></div>
+      </section>
+
+      <section class="vista pagina" id="v-piano" hidden>
+        <h2>Il piano</h2>
+        <p class="lead">
+          Quattro fasi. Le scelte di questa pagina sbloccano la seconda; il resto va avanti senza aspettare.
+        </p>
+        <div class="fasi" id="fasi"></div>
+      </section>
+    </main>
+
+    <script src="contenuti.js"></script>
+    <script>
+      {
+        const ACC = [
+          ['rosso-corallo', '#FF2D4B'],
+          ['arancio-mandarino', '#F66F11'],
+          ['giallo-sole', '#FFD91A'],
+          ['verde-lime', '#C1EC16'],
+          ['verde-prato', '#53D065'],
+          ['verde-menta', '#1CE3BE'],
+          ['azzurro-cielo', '#1FB8FF'],
+          ['blu-royal', '#3468F4'],
+          ['viola-ametista', '#9D5BF4'],
+          ['fucsia', '#F233B4'],
+          ['rosa-confetto', '#FF8FBF'],
+        ];
+        const ICON_ERR =
+          '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M8 4.5v4.2M8 11.2v.3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>';
+        const CK =
+          '<span class="ck"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+        const G = {
+          Colore:
+            'Il viola esce. La base diventa Piccoli Mondi (file Figma «Piccoli Mondi Foundations»): bianco fotocopia, carta, nero pennarello e 11 accenti.',
+          Tipografia: 'Suisse Int’l, con regole fisse: quali pesi, quali misure, una sola scala.',
+          Input: 'Il punto dove A Great Spooner ha sofferto di più: focus, autofill, errori.',
+          Pills: 'Le scelte da toccare del form di A Great Spooner diventano un componente del kit.',
+          Forma: 'Raggi e bottone principale: pochi valori, sempre gli stessi.',
+          Movimento:
+            'Oggi il kit non si muove. Qui nasce il sistema: tre durate, due curve, e come entra ogni cosa.',
+        };
+
+        /* v = variabili e attributi che l'opzione applica all'anteprima */
+        const D = [
+          {
+            id: 'base',
+            g: 'Colore',
+            q: 'Su che fondo vive il kit?',
+            why: 'Sono i tre primari di Figma. Cambia solo dove sta la carta.',
+            o: [
+              {
+                id: 'carta',
+                t: 'Bianco, campi su carta',
+                d: 'Pagina #FFFFFF, campi e card su carta #F0F0F0.',
+                rec: 1,
+                v: { '--bg': '#FFFFFF', '--surf': '#F0F0F0', '--surf2': '#E6E6E6' },
+              },
+              {
+                id: 'pannello',
+                t: 'Bianco, campi su pannello',
+                d: 'Il pannello #F0EFEC è più caldo, più editoriale.',
+                v: { '--bg': '#FFFFFF', '--surf': '#F0EFEC', '--surf2': '#E5E3DE' },
+              },
+              {
+                id: 'tutto-carta',
+                t: 'Pagina carta, campi bianchi',
+                d: 'Il contrario: fondo #F0F0F0, campi e card bianchi.',
+                v: { '--bg': '#F0F0F0', '--surf': '#FFFFFF', '--surf2': '#F7F7F7' },
+              },
+            ],
+          },
+          {
+            id: 'primario',
+            g: 'Colore',
+            q: 'Di che colore è l’azione principale?',
+            why: 'Un solo bottone primario per vista, riconoscibile in ogni progetto.',
+            o: [
+              {
+                id: 'nero',
+                t: 'Nero pennarello',
+                d: '#1F1F1F con testo bianco (16:1). Va d’accordo con qualunque accento.',
+                rec: 1,
+                v: { '--primary': '#1F1F1F', '--onp': '#FFFFFF' },
+              },
+              {
+                id: 'accento',
+                t: 'Accento del progetto',
+                d: 'Testo nero sopra, come dice Figma. Con blu royal e viola ametista il testo nero non si legge (3,5:1 e 4,1:1).',
+                v: { '--primary': 'var(--accent)', '--onp': '#1F1F1F' },
+              },
+            ],
+          },
+          {
+            id: 'accenti',
+            g: 'Colore',
+            q: 'Cosa fanno gli 11 accenti nell’interfaccia?',
+            why: 'Ogni progetto sceglie il suo accento (prova i tondi nell’anteprima). Il kit deve sapere dove metterlo.',
+            o: [
+              {
+                id: 'evidenzia',
+                t: 'Evidenziano',
+                d: 'Avanzamento, evidenziatore nel testo, badge, grafici. Mai bottoni e stati.',
+                rec: 1,
+                a: { acc: 'evidenzia' },
+              },
+              {
+                id: 'stati',
+                t: 'Anche gli stati',
+                d: 'Come sopra, più il colore del focus.',
+                a: { acc: 'stati' },
+              },
+              {
+                id: 'grafica',
+                t: 'Solo grafica',
+                d: 'L’interfaccia resta in bianco e nero; gli accenti vivono nelle immagini.',
+                a: { acc: 'grafica' },
+              },
+            ],
+          },
+          {
+            id: 'errore',
+            g: 'Colore',
+            q: 'Che rosso per gli errori?',
+            why: 'Rosso corallo #FF2D4B su bianco fa 3,7:1: basta per bordi e icone, non per il testo (serve 4,5:1).',
+            o: [
+              {
+                id: 'due',
+                t: 'Corallo e corallo scuro',
+                d: 'Bordo e icona #FF2D4B, testo #D11A36 (5,4:1).',
+                rec: 1,
+                v: { '--err': '#FF2D4B', '--errT': '#D11A36' },
+              },
+              {
+                id: 'uno',
+                t: 'Solo corallo',
+                d: 'Tutto #FF2D4B. Più fedele, testo sotto soglia.',
+                v: { '--err': '#FF2D4B', '--errT': '#FF2D4B' },
+              },
+              {
+                id: 'scuro',
+                t: 'Un rosso scuro',
+                d: 'Tutto #B3122B (6,9:1). Si stacca dalla palette.',
+                v: { '--err': '#B3122B', '--errT': '#B3122B' },
+              },
+            ],
+          },
+
+          {
+            id: 'pesi',
+            g: 'Tipografia',
+            q: 'Quanti pesi?',
+            why: 'Ecco perché a volte sembra più bold: il kit chiede al corpo 500, 600, 700 e 800, ma Suisse esiste solo in 350, 400 e 500. Il 600 e il 700 il browser li ingrossa da solo.',
+            o: [
+              {
+                id: 'due',
+                t: 'Due pesi',
+                d: '400 per leggere, 500 per titoli, etichette, bottoni.',
+                rec: 1,
+                v: { '--wReg': '400', '--wStrong': '500' },
+              },
+              {
+                id: 'tre',
+                t: 'Tre pesi',
+                d: '350 per il testo lungo, 400 per l’interfaccia, 500 per l’enfasi.',
+                v: { '--wReg': '350', '--wStrong': '500' },
+              },
+              {
+                id: 'oggi',
+                t: 'Come oggi',
+                d: 'Corpo a 500, enfasi a 600 e 700: finti.',
+                v: { '--wReg': '500', '--wStrong': '700' },
+              },
+            ],
+          },
+          {
+            id: 'misura',
+            g: 'Tipografia',
+            q: 'Quanto è grande il testo dell’interfaccia?',
+            why: 'Il kit parte da 15/20 (e chip a 13). Nei campi sotto i 16px iOS ingrandisce la pagina al tocco.',
+            o: [
+              {
+                id: '15',
+                t: '15 / 20',
+                d: 'Denso, da dashboard. Nei campi resta 16.',
+                v: { '--size': '15px', '--lh': '20px' },
+              },
+              {
+                id: '16',
+                t: '16 / 24',
+                d: 'Una misura per testo, campi e bottoni, come nel form di A Great Spooner.',
+                rec: 1,
+                v: { '--size': '16px', '--lh': '24px' },
+              },
+              {
+                id: '17',
+                t: '17 / 26',
+                d: 'Più arioso, vicino alla lettura.',
+                v: { '--size': '17px', '--lh': '26px' },
+              },
+            ],
+          },
+          {
+            id: 'titoli',
+            g: 'Tipografia',
+            q: 'Come sono i titoli?',
+            why: 'Una regola per tutti i titoli, al posto di Display e Heading con font e pesi diversi (Heading 1 semibold esiste due volte).',
+            o: [
+              {
+                id: 'medium',
+                t: 'Medium, stretti',
+                d: '500, interlinea 1,05, spaziatura −2%.',
+                rec: 1,
+                v: { '--hW': '500', '--hTrack': '-.02em' },
+              },
+              {
+                id: 'regular',
+                t: 'Regular, grandi',
+                d: '400, spaziatura −3%: la misura fa la gerarchia.',
+                v: { '--hW': '400', '--hTrack': '-.03em' },
+              },
+              {
+                id: 'book',
+                t: 'Book, leggeri',
+                d: '350, spaziatura −2%: più editoriale.',
+                v: { '--hW': '350', '--hTrack': '-.02em' },
+              },
+            ],
+          },
+
+          {
+            id: 'campo',
+            g: 'Input',
+            q: 'Che forma ha il campo?',
+            why: 'Deve dire «scrivi qui» senza urlare, su bianco e su carta.',
+            o: [
+              {
+                id: 'pieno',
+                t: 'Pieno',
+                d: 'Fondo carta, nessun bordo. Come il kit oggi.',
+                a: { field: 'pieno' },
+              },
+              { id: 'bordo', t: 'Bordo', d: 'Fondo bianco, bordo 1px nero al 20%.', a: { field: 'bordo' } },
+              {
+                id: 'misto',
+                t: 'Pieno, bianco al focus',
+                d: 'Carta a riposo; quando scrivi diventa bianco con il bordo.',
+                rec: 1,
+                a: { field: 'misto' },
+              },
+            ],
+          },
+          {
+            id: 'focus',
+            g: 'Input',
+            q: 'Come si vede il focus?',
+            why: 'Oggi il campo con etichetta interna non ha focus visibile, e l’anello del kit con l’accento neutro diventa grigio al 16%.',
+            o: [
+              { id: 'bordo', t: 'Bordo nero', d: 'Bordo 1,5px #1F1F1F.', rec: 1, a: { focus: 'bordo' } },
+              {
+                id: 'anello',
+                t: 'Anello staccato',
+                d: 'Anello 2px, a 2px dal campo.',
+                a: { focus: 'anello' },
+              },
+              {
+                id: 'alone',
+                t: 'Bordo e alone',
+                d: 'Bordo nero e alone morbido al 14%.',
+                a: { focus: 'alone' },
+              },
+            ],
+          },
+          {
+            id: 'err-forma',
+            g: 'Input',
+            q: 'Come si mostra un errore?',
+            why: 'Colore e parole insieme: il rosso da solo non basta a chi non lo distingue.',
+            o: [
+              {
+                id: 'bordo',
+                t: 'Bordo e messaggio',
+                d: 'Bordo rosso, messaggio sotto con icona.',
+                rec: 1,
+                a: { err: 'bordo' },
+              },
+              {
+                id: 'fondo',
+                t: 'Fondo e messaggio',
+                d: 'Il campo si tinge di rosso al 9%.',
+                a: { err: 'fondo' },
+              },
+              { id: 'testo', t: 'Solo messaggio', d: 'Il campo non cambia.', a: { err: 'testo' } },
+            ],
+          },
+          {
+            id: 'err-quando',
+            g: 'Input',
+            q: 'Quando compare l’errore?',
+            why: 'In A Great Spooner il passo 2 usa il kit, il passo 3 i fumetti del browser. Serve una regola sola.',
+            o: [
+              {
+                id: 'uscita',
+                t: 'Quando lasci il campo',
+                d: 'Poi si aggiorna mentre correggi e sparisce appena è giusto.',
+                rec: 1,
+                tl: ['Scrivi «sevan@»', 'Passi al campo dopo', 'Manca la parte dopo la @.'],
+              },
+              {
+                id: 'invio',
+                t: 'Solo all’invio',
+                d: 'Tutti insieme quando premi il bottone.',
+                tl: ['Scrivi «sevan@»', 'Premi Continua', 'Manca la parte dopo la @.'],
+              },
+              {
+                id: 'subito',
+                t: 'Mentre scrivi',
+                d: 'Controllo a ogni lettera: sgrida prima che tu abbia finito.',
+                tl: ['Scrivi «s»', 'Email non valida', '…a ogni lettera'],
+              },
+            ],
+          },
+          {
+            id: 'autofill',
+            g: 'Input',
+            q: 'Cosa succede con l’autofill?',
+            why: 'Safari e Chrome tingono i campi compilati da soli: in A Great Spooner sembrava un caricamento, e oggi lo copre una regola fatta a mano.',
+            o: [
+              {
+                id: 'uguale',
+                t: 'Come un campo compilato',
+                d: 'Il kit toglie il colore del browser, per tutti i progetti.',
+                rec: 1,
+                a: { auto: 'uguale' },
+              },
+              {
+                id: 'segno',
+                t: 'Segnato con discrezione',
+                d: 'Fondo dell’accento al 16%: si vede cosa ha scritto il browser.',
+                a: { auto: 'segno' },
+              },
+              {
+                id: 'browser',
+                t: 'Colore del browser',
+                d: 'Come oggi senza la regola: azzurro dentro il campo grigio.',
+                a: { auto: 'browser' },
+              },
+            ],
+          },
+          {
+            id: 'etichetta',
+            g: 'Input',
+            q: 'Dove sta l’etichetta?',
+            why: 'Il placeholder non è un’etichetta: sparisce appena scrivi. Il kit oggi ha tutte e due le forme.',
+            o: [
+              {
+                id: 'sopra',
+                t: 'Sopra il campo',
+                d: 'Sempre visibile, regge testi lunghi e traduzioni.',
+                rec: 1,
+                label: 'sopra',
+              },
+              {
+                id: 'dentro',
+                t: 'Dentro, sale al focus',
+                d: 'Più compatto. Toccalo per vederlo.',
+                label: 'dentro',
+              },
+            ],
+          },
+
+          {
+            id: 'pill-forma',
+            g: 'Pills',
+            q: 'Che forma hanno le pills?',
+            why: 'Quelle di A Great Spooner sono pillole piene da 44px; la Chip del kit è alta 40, raggio 10, testo 13 a peso 600.',
+            o: [
+              {
+                id: 'pillola',
+                t: 'Pillola',
+                d: 'Raggio pieno, 44px, testo 15 a 500. Come A Great Spooner.',
+                rec: 1,
+                v: { '--pillR': '999px', '--pillH': '44px' },
+              },
+              {
+                id: 'mezza',
+                t: 'Mezza',
+                d: 'Raggio 12px, 44px.',
+                v: { '--pillR': '12px', '--pillH': '44px' },
+              },
+              {
+                id: 'chip',
+                t: 'Chip del kit',
+                d: 'Raggio 10px, 40px.',
+                v: { '--pillR': '10px', '--pillH': '40px' },
+              },
+            ],
+          },
+          {
+            id: 'pill-scelta',
+            g: 'Pills',
+            q: 'Come si vede una pill scelta?',
+            why: 'Deve vedersi subito, anche in bianco e nero. Prima era un azzurrino quasi uguale alle altre.',
+            o: [
+              {
+                id: 'piena',
+                t: 'Piena nera',
+                d: 'Fondo #1F1F1F, testo bianco. Come A Great Spooner.',
+                rec: 1,
+                a: { pill: 'piena' },
+              },
+              {
+                id: 'spunta',
+                t: 'Bordo e spunta',
+                d: 'Fondo bianco, bordo nero, la spunta entra.',
+                a: { pill: 'spunta' },
+              },
+              {
+                id: 'accento',
+                t: 'Accento',
+                d: 'Fondo nel colore del progetto, testo nero.',
+                a: { pill: 'accento' },
+              },
+            ],
+          },
+
+          {
+            id: 'raggio',
+            g: 'Forma',
+            q: 'Quanto sono arrotondati campi e card?',
+            why: 'Oggi nello stesso form ci sono 8, 10, 12, 14 e 1000px. Diventano due valori, più la pillola.',
+            o: [
+              {
+                id: '8',
+                t: '8 e 12',
+                d: 'Campi 8, card 12. Più tecnico.',
+                v: { '--fieldR': '8px', '--cardR': '12px' },
+              },
+              {
+                id: '12',
+                t: '12 e 16',
+                d: 'Campi 12, card 16.',
+                rec: 1,
+                v: { '--fieldR': '12px', '--cardR': '16px' },
+              },
+              {
+                id: '16',
+                t: '16 e 24',
+                d: 'Campi 16, card 24. Più morbido.',
+                v: { '--fieldR': '16px', '--cardR': '24px' },
+              },
+            ],
+          },
+          {
+            id: 'bottone',
+            g: 'Forma',
+            q: 'Che forma ha il bottone principale?',
+            why: 'Nel form di A Great Spooner è una pillola da 56px.',
+            o: [
+              {
+                id: 'pillola',
+                t: 'Pillola',
+                d: 'Raggio pieno, come le pills.',
+                rec: 1,
+                v: { '--btnR': '999px' },
+              },
+              {
+                id: 'campo',
+                t: 'Come i campi',
+                d: 'Stesso raggio dei campi: il form sembra un blocco solo.',
+                v: { '--btnR': 'var(--fieldR)' },
+              },
+            ],
+          },
+
+          {
+            id: 'carattere',
+            g: 'Movimento',
+            q: 'Che carattere ha il movimento?',
+            why: 'Oggi tutto il kit usa 150ms ease; A Great Spooner ne ha inventate sei curve diverse, Pulse altre tre. Diventano tre durate e due curve.',
+            play: 1,
+            o: [
+              {
+                id: 'sobrio',
+                t: 'Sobrio',
+                d: '120, 200, 300ms. Frena dolce, non rimbalza.',
+                v: {
+                  '--dur': '200ms',
+                  '--ease': 'cubic-bezier(.2,0,0,1)',
+                  '--out': 'cubic-bezier(.2,0,0,1)',
+                },
+              },
+              {
+                id: 'molla',
+                t: 'Morbido',
+                d: '160, 260, 400ms. Una molla leggera che supera di poco e torna.',
+                rec: 1,
+                v: {
+                  '--dur': '260ms',
+                  '--ease': 'cubic-bezier(.34,1.36,.64,1)',
+                  '--out': 'cubic-bezier(.2,0,0,1)',
+                },
+              },
+              {
+                id: 'netto',
+                t: 'Netto',
+                d: '80, 140, 200ms. Quasi istantaneo.',
+                v: {
+                  '--dur': '140ms',
+                  '--ease': 'cubic-bezier(.4,0,.2,1)',
+                  '--out': 'cubic-bezier(.4,0,.2,1)',
+                },
+              },
+            ],
+          },
+          {
+            id: 'pressione',
+            g: 'Movimento',
+            q: 'Cosa succede quando premi?',
+            why: 'Il tocco si deve sentire, soprattutto sul telefono. Premi i bottoni.',
+            play: 1,
+            o: [
+              { id: 'scala', t: 'Si schiaccia', d: 'Scala al 97%.', rec: 1, v: { '--press': 'scale(.97)' } },
+              { id: 'giu', t: 'Si abbassa', d: 'Scende di 1px.', v: { '--press': 'translateY(1px)' } },
+              { id: 'niente', t: 'Solo colore', d: 'Cambia solo il fondo.', v: { '--press': 'none' } },
+            ],
+          },
+          {
+            id: 'menu',
+            g: 'Movimento',
+            q: 'Come si aprono menu e popover?',
+            why: 'Oggi compaiono di scatto. In A Great Spooner l’indice a barre ha un’animazione fatta a mano: va nel kit, per tutti.',
+            play: 1,
+            o: [
+              {
+                id: 'origine',
+                t: 'Dall’origine',
+                d: 'Cresce dal 94% partendo dal punto da cui nasce.',
+                rec: 1,
+                a: { menu: 'origine' },
+              },
+              { id: 'fade', t: 'Dissolvenza', d: 'Solo opacità.', a: { menu: 'fade' } },
+              { id: 'scivola', t: 'Scivola', d: 'Scende di 6px e appare.', a: { menu: 'scivola' } },
+            ],
+          },
+          {
+            id: 'err-moto',
+            g: 'Movimento',
+            q: 'Come entra un errore?',
+            why: 'Si deve notare senza spaventare.',
+            play: 1,
+            o: [
+              {
+                id: 'entra',
+                t: 'Scende e appare',
+                d: 'Il messaggio scende di 4px; il bordo si colora.',
+                rec: 1,
+                em: 'entra',
+              },
+              { id: 'scossa', t: 'Scossa', d: 'Il campo trema una volta, poi il messaggio.', em: 'scossa' },
+              { id: 'niente', t: 'Nessun movimento', d: 'Compare e basta.', em: 'niente' },
+            ],
+          },
+          {
+            id: 'passo',
+            g: 'Movimento',
+            q: 'Come si passa da un passo all’altro?',
+            why: 'Form a passi, tab, pagine: un solo modo in tutto il kit.',
+            play: 1,
+            o: [
+              { id: 'sale', t: 'Sale dal basso', d: 'Il nuovo sale di 8px e appare.', rec: 1, st: 'sale' },
+              { id: 'lato', t: 'Scorre di lato', d: 'Avanti da destra, indietro da sinistra.', st: 'lato' },
+              { id: 'dissolve', t: 'Dissolvenza', d: 'Il vecchio sfuma nel nuovo.', st: 'dissolve' },
+            ],
+          },
+        ];
+
+        const st = { scelte: {}, note: {}, generale: '', accent: '#FF8FBF', pillsOn: ['Founder'] };
+        const $ = (s) => document.querySelector(s);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+          );
+        const byId = Object.fromEntries(D.map((d) => [d.id, d]));
+        const pick = (d) => d.o.find((o) => o.id === st.scelte[d.id]) || d.o.find((o) => o.rec) || d.o[0];
+
+        /* applica a un elemento .k le opzioni scelte (o consigliate), più eventuali sostituzioni */
+        function apply(el, over) {
+          const vars = {},
+            attrs = {
+              acc: 'evidenzia',
+              field: 'misto',
+              focus: 'bordo',
+              err: 'bordo',
+              auto: 'uguale',
+              pill: 'piena',
+              menu: 'origine',
+            };
+          for (const d of D) {
+            const o = (over && over[d.id]) || pick(d);
+            Object.assign(vars, o.v || {});
+            Object.assign(attrs, o.a || {});
+          }
+          vars['--accent'] = st.accent;
+          for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
+          for (const [k, v] of Object.entries(attrs)) el.dataset[k] = v;
+        }
+
+        /* demo per ogni scelta */
+        function demo(d, o) {
+          const fieldDemo = (cls, val) =>
+            `<div style="width:100%"><span class="lab">Email</span><input class="f ${cls}" value="${val}" tabindex="-1" aria-label="Email di prova" readonly></div>`;
+          switch (d.id) {
+            case 'base':
+              return `<div class="card" style="width:100%;padding:14px;gap:10px;background:var(--bg)"><span class="h" style="font-size:18px">Chi sei?</span><input class="f" value="Sevan" tabindex="-1" aria-label="Nome di prova" readonly></div>`;
+            case 'primario':
+              return `<button class="b" tabindex="-1" type="button">Continua</button>`;
+            case 'accenti':
+              return `<div style="width:100%;display:grid;gap:10px"><div class="prog"><i></i></div><div>Studia i <span class="mark">brand di domani</span>.</div></div>`;
+            case 'errore':
+              return `<div style="width:100%">${fieldDemo('is-err', 'sevan@')}<div class="msg">${ICON_ERR}Manca la parte dopo la @.</div></div>`;
+            case 'pesi': {
+              const w = o.v['--wReg'],
+                s = o.v['--wStrong'];
+              return `<div class="spec"><span class="s1" style="font-weight:${s}">Studia i brand</span><span class="s2" style="font-weight:${w}">Ogni settimana un brand raccontato da chi l’ha fatto.</span><span class="s3" style="font-weight:${s}">Etichetta · peso ${s}${s > 500 ? ' (finto)' : ''}</span></div>`;
+            }
+            case 'misura':
+              return `<div class="spec"><span style="font-size:${o.v['--size']};line-height:${o.v['--lh']};font-weight:400">Ogni settimana un brand raccontato da chi l’ha fatto, in meno di trenta minuti.</span><span class="s3">${o.v['--size']} su ${o.v['--lh']}</span></div>`;
+            case 'titoli':
+              return `<div class="spec"><span style="font-size:30px;line-height:1.05;font-weight:${o.v['--hW']};letter-spacing:${o.v['--hTrack']}">Studia i brand di domani</span></div>`;
+            case 'campo':
+            case 'focus':
+              return `<div style="width:100%;display:grid;gap:8px"><input class="f" placeholder="A riposo" tabindex="-1" aria-label="Campo a riposo" readonly><input class="f is-focus" value="Con il focus" tabindex="-1" aria-label="Campo con focus" readonly></div>`;
+            case 'err-forma':
+              return `<div style="width:100%">${fieldDemo('is-err', 'sevan@')}<div class="msg">${ICON_ERR}Manca la parte dopo la @.</div></div>`;
+            case 'err-quando':
+              return `<div class="tl">${o.tl.map((t, i) => `<div><b>${i + 1}</b><span class="${i === 2 ? 'e' : ''}">${esc(t)}</span></div>`).join('')}</div>`;
+            case 'autofill':
+              return `<div style="width:100%;display:grid;gap:8px"><input class="f" value="Sevan" tabindex="-1" aria-label="Scritto a mano" readonly><input class="f is-auto" value="Mammoli" tabindex="-1" aria-label="Compilato dal browser" readonly></div>`;
+            case 'etichetta':
+              return o.label === 'sopra'
+                ? `<div style="width:100%"><label class="lab" for="et-a">Nome</label><input class="f" id="et-a" placeholder="Come ti chiami?"></div>`
+                : `<div class="float" style="width:100%"><input class="f" id="et-b" placeholder=" "><label for="et-b">Nome</label></div>`;
+            case 'pill-forma':
+            case 'pill-scelta':
+              return `<div class="pills"><button class="p" tabindex="-1" type="button">${CK}Studente</button><button class="p on" tabindex="-1" type="button">${CK}Founder</button><button class="p" tabindex="-1" type="button">${CK}Freelance</button></div>`;
+            case 'raggio':
+              return `<div class="card" style="width:100%;padding:14px;gap:10px"><input class="f" value="Sevan" tabindex="-1" aria-label="Nome di prova" readonly><div style="display:flex;gap:6px"><span style="flex:1;height:34px;border-radius:var(--fieldR);background:var(--surf)"></span><span style="flex:1;height:34px;border-radius:var(--fieldR);background:var(--surf)"></span></div></div>`;
+            case 'bottone':
+              return `<div style="width:100%;display:grid;gap:8px"><input class="f" value="sevan@piccolimondi.it" tabindex="-1" aria-label="Email di prova" readonly><button class="b" style="width:100%" tabindex="-1" type="button">Continua</button></div>`;
+            case 'carattere':
+              return `<div style="width:100%;display:grid;gap:10px;justify-items:start"><div class="pills"><button class="p" tabindex="-1" type="button">${CK}Sì</button><button class="p m-tog" tabindex="-1" type="button">${CK}No</button></div><div class="toast">${ICON_ERR.replace('fill="currentColor"', 'fill="#FF8FBF"')}Salvato</div></div>`;
+            case 'pressione':
+              return `<button class="b m-press" type="button">Premi qui</button>`;
+            case 'menu':
+              return `<div class="menu-w" style="height:150px;width:100%"><button class="p" tabindex="-1" type="button">Ordina ▾</button><div class="mn"><div>Più recenti</div><div>Più ascoltati</div><div>A–Z</div></div></div>`;
+            case 'err-moto':
+              return `<div style="width:100%;min-height:96px">${fieldDemo('m-ef', 'sevan@')}<div class="msg" hidden>${ICON_ERR}Manca la parte dopo la @.</div></div>`;
+            case 'passo':
+              return `<div class="sc"><div class="stp s-a">Passo 1 · Chi sei?</div><div class="stp s-b" style="opacity:0">Passo 2 · Come ti chiami?</div></div>`;
+          }
+          return '';
+        }
+
+        /* riproduzione delle animazioni nelle demo */
+        function play(card) {
+          for (const opt of card.querySelectorAll('.opt')) {
+            const k = opt.querySelector('.k'),
+              o = byId[card.dataset.id].o.find((x) => x.id === opt.dataset.o),
+              id = card.dataset.id;
+            if (id === 'carattere') {
+              const p = k.querySelector('.m-tog'),
+                t = k.querySelector('.toast');
+              p.classList.toggle('on');
+              t.classList.add('on');
+              setTimeout(() => t.classList.remove('on'), 1300);
+            }
+            if (id === 'pressione') {
+              const b = k.querySelector('.b');
+              b.classList.add('is-press');
+              setTimeout(() => b.classList.remove('is-press'), 160);
+            }
+            if (id === 'menu') {
+              const m = k.querySelector('.mn');
+              m.classList.add('on');
+              setTimeout(() => m.classList.remove('on'), 1500);
+            }
+            if (id === 'err-moto') {
+              const f = k.querySelector('.f'),
+                m = k.querySelector('.msg');
+              f.classList.remove('is-err', 'shake');
+              m.hidden = true;
+              m.classList.remove('in');
+              void f.offsetWidth;
+              const go = () => {
+                f.classList.add('is-err');
+                m.hidden = false;
+                if (o.em !== 'niente') m.classList.add('in');
+              };
+              if (o.em === 'scossa') {
+                f.classList.add('shake');
+                setTimeout(go, 200);
+              } else go();
+            }
+            if (id === 'passo') {
+              const a = k.querySelector('.s-a'),
+                b = k.querySelector('.s-b'),
+                fw = !a.dataset.back,
+                [out, inn] = fw ? [a, b] : [b, a];
+              a.dataset.back = fw ? '1' : '';
+              const tr = o.st,
+                d = 'var(--dur)';
+              for (const e of [out, inn]) e.style.transition = 'none';
+              inn.style.opacity = 0;
+              inn.style.transform =
+                tr === 'sale' ? 'translateY(8px)' : tr === 'lato' ? `translateX(${fw ? 24 : -24}px)` : 'none';
+              void inn.offsetWidth;
+              for (const e of [out, inn])
+                e.style.transition = `opacity ${d} var(--out),transform ${d} var(--ease)`;
+              out.style.opacity = 0;
+              out.style.transform =
+                tr === 'lato'
+                  ? `translateX(${fw ? -24 : 24}px)`
+                  : tr === 'sale'
+                    ? 'translateY(-4px)'
+                    : 'none';
+              inn.style.opacity = 1;
+              inn.style.transform = 'none';
+            }
+          }
+        }
+
+        /* lista delle scelte */
+        const groups = [...new Set(D.map((d) => d.g))];
+        function renderList() {
+          $('#lista').innerHTML = groups
+            .map(
+              (g) =>
+                `<section class="gruppo" id="g-${g}"><h2>${g}</h2><p>${G[g]}</p>${D.filter((d) => d.g === g)
+                  .map(
+                    (d) => `
+    <article class="dec" data-id="${d.id}" id="d-${d.id}">
+      <div class="dec-h"><h3>${d.q}</h3>${d.play ? `<button class="play" type="button" data-play>▶ Riproduci</button>` : ''}</div>
+      <p class="why">${d.why}</p>
+      <div class="opts" role="group" aria-label="${esc(d.q)}">${d.o
+        .map(
+          (o) => `
+        <div class="opt" role="button" tabindex="0" data-o="${o.id}" aria-pressed="false">
+          <div class="demo${['etichetta', 'pressione'].includes(d.id) ? ' live' : ''}"><div class="k" data-demo>${demo(d, o)}</div></div>
+          <div class="txt"><span class="t">${o.t}${o.rec ? `<span class="rec">consigliata</span>` : ''}</span><span class="d">${o.d}</span></div>
+          <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>`,
+        )
+        .join('')}</div>
+      <div class="nota"><textarea data-nota="${d.id}" id="nota-${d.id}" rows="1" aria-label="Nota su: ${esc(d.q)}" placeholder="Nota (facoltativa)"></textarea></div>
+    </article>`,
+                  )
+                  .join('')}</section>`,
+            )
+            .join('');
+          $('#barra').innerHTML = D.map(() => '<i></i>').join('');
+          $('#tot').textContent = D.length;
+          refreshDemos();
+        }
+        function refreshDemos() {
+          for (const card of document.querySelectorAll('.dec')) {
+            const d = byId[card.dataset.id];
+            for (const opt of card.querySelectorAll('.opt')) {
+              const o = d.o.find((x) => x.id === opt.dataset.o);
+              apply(opt.querySelector('.k'), { [d.id]: o });
+              opt.setAttribute('aria-pressed', String(st.scelte[d.id] === o.id));
+            }
+          }
+        }
+        function refreshCount() {
+          const n = D.filter((d) => st.scelte[d.id]).length;
+          $('#n').textContent = n;
+          [...$('#barra').children].forEach((i, x) => i.classList.toggle('ok', !!st.scelte[D[x].id]));
+          $('#gruppi').innerHTML = groups
+            .map((g) => {
+              const ds = D.filter((d) => d.g === g);
+              return `<a href="#scelte" data-g="${g}">${g} <b>${ds.filter((d) => st.scelte[d.id]).length}/${ds.length}</b></a>`;
+            })
+            .join('');
+        }
+
+        /* anteprima */
+        function renderPreview() {
+          const el = $('#anteprima');
+          const lab = pick(byId.etichetta).label;
+          const pills = ['Studente', 'Founder', 'Freelance', 'Dipendente'];
+          el.innerHTML = `<div class="card">
+    <div class="prog"><i></i></div>
+    <span class="h">Chi sei?</span>
+    <div class="pills" id="pv-pills">${pills.map((p) => `<button class="p${st.pillsOn.includes(p) ? ' on' : ''}" type="button" aria-pressed="${st.pillsOn.includes(p)}">${CK}${p}</button>`).join('')}</div>
+    ${lab === 'sopra' ? `<div><label class="lab" for="pv-email">Email</label><input class="f" id="pv-email" type="email" placeholder="nome@esempio.it" autocomplete="off"></div>` : `<div class="float"><input class="f" id="pv-email" type="email" placeholder=" " autocomplete="off"><label for="pv-email">Email</label></div>`}
+    <div class="msg" id="pv-msg" hidden>${ICON_ERR}<span>Manca la parte dopo la @.</span></div>
+    <div><span class="lab">Cognome</span><input class="f" id="pv-auto" value="Mammoli" aria-label="Cognome"></div>
+    <div class="row"><button class="b" id="pv-go" type="button">Continua</button>
+      <div class="menu-w"><button class="p" id="pv-menu" type="button" aria-expanded="false">Altro ▾</button><div class="mn" id="pv-mn"><div>Salva per dopo</div><div>Cambia lingua</div><div>Ricomincia</div></div></div></div>
+    <p style="margin:0;font-size:var(--size);line-height:var(--lh)">Studia i <span class="mark">brand di domani</span>, ogni settimana.</p>
+    <div class="toast" id="pv-toast">${CK.replace('class="ck"', 'style="display:inline-grid"')}Risposta salvata</div>
+  </div>
+  <div style="display:grid;gap:12px;margin-top:16px">
+    <div class="sw" role="group" aria-label="Accento del progetto">${ACC.map(([n, h]) => `<button type="button" title="${n}" aria-label="${n}" style="background:${h}" data-acc="${h}" aria-pressed="${st.accent === h}"></button>`).join('')}</div>
+    <div class="tg"><label><input type="checkbox" id="pv-err"> Mostra errore</label><label><input type="checkbox" id="pv-af"> Simula autofill</label></div>
+  </div>`;
+          apply(el);
+        }
+
+        /* salvataggio */
+        let db = null,
+          timer = null;
+        const local = () => {
+          try {
+            localStorage.setItem('az2-scelte', JSON.stringify(st));
+          } catch (e) {}
+        };
+        try {
+          const s = JSON.parse(localStorage.getItem('az2-scelte') || 'null');
+          if (s) Object.assign(st, s);
+        } catch (e) {}
+        function status(t) {
+          $('#salvo').textContent = t;
+        }
+        async function save(id) {
+          local();
+          if (!db) {
+            status('Salvate in questo browser.');
+            return;
+          }
+          try {
+            if (id === 'generale')
+              await db.doc('note/generale').set({ testo: st.generale, quando: new Date().toISOString() });
+            else
+              await db
+                .doc('scelte/' + id)
+                .set({
+                  scelta: st.scelte[id] || null,
+                  nota: st.note[id] || '',
+                  quando: new Date().toISOString(),
+                });
+            status('Salvate.');
+          } catch (e) {
+            status('Non sono riuscito a salvare: riprova tra poco.');
+          }
+        }
+        function choose(id, o) {
+          st.scelte[id] = o;
+          refreshDemos();
+          refreshCount();
+          renderPreview();
+          save(id);
+        }
+
+        /* eventi */
+        document.addEventListener('click', (e) => {
+          const opt = e.target.closest('.opt');
+          if (opt && !e.target.closest('input,.m-press'))
+            choose(opt.closest('.dec').dataset.id, opt.dataset.o);
+          if (e.target.closest('[data-play]')) play(e.target.closest('.dec'));
+          const g = e.target.closest('[data-g]');
+          if (g) {
+            e.preventDefault();
+            document.getElementById('g-' + g.dataset.g).scrollIntoView({ behavior: 'smooth' });
+          }
+          const sw = e.target.closest('[data-acc]');
+          if (sw && sw.tagName === 'BUTTON') {
+            st.accent = sw.dataset.acc;
+            local();
+            renderPreview();
+            refreshDemos();
+          }
+          const pp = e.target.closest('#pv-pills .p');
+          if (pp) {
+            const t = pp.textContent.trim();
+            st.pillsOn = st.pillsOn.includes(t) ? st.pillsOn.filter((x) => x !== t) : [...st.pillsOn, t];
+            pp.classList.toggle('on');
+            pp.setAttribute('aria-pressed', pp.classList.contains('on'));
+          }
+          if (e.target.closest('#pv-menu')) {
+            const mn = $('#pv-mn'),
+              on = !mn.classList.contains('on');
+            mn.classList.toggle('on', on);
+            $('#pv-menu').setAttribute('aria-expanded', on);
+          } else if (!e.target.closest('#pv-mn')) {
+            $('#pv-mn')?.classList.remove('on');
+          }
+          if (e.target.closest('#pv-go')) {
+            const t = $('#pv-toast');
+            t.classList.add('on');
+            setTimeout(() => t.classList.remove('on'), 1600);
+          }
+          if (e.target.id === 'apri') $('.side').classList.add('open');
+          if (e.target.id === 'chiudi') $('.side').classList.remove('open');
+          if (e.target.id === 'tutte') {
+            for (const d of D) if (!st.scelte[d.id]) st.scelte[d.id] = d.o.find((o) => o.rec).id;
+            refreshDemos();
+            refreshCount();
+            renderPreview();
+            local();
+            if (db)
+              Promise.all(
+                D.map((d) =>
+                  db
+                    .doc('scelte/' + d.id)
+                    .set({
+                      scelta: st.scelte[d.id],
+                      nota: st.note[d.id] || '',
+                      quando: new Date().toISOString(),
+                    }),
+                ),
+              ).then(
+                () => status('Salvate.'),
+                () => status('Non sono riuscito a salvare: riprova tra poco.'),
+              );
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          const opt = e.target.closest?.('.opt');
+          if (opt && e.target === opt && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            opt.click();
+          }
+        });
+        document.addEventListener('input', (e) => {
+          const n = e.target.dataset?.nota;
+          if (n) {
+            st.note[n] = e.target.value;
+            clearTimeout(timer);
+            status('Sto salvando…');
+            timer = setTimeout(() => save(n), 700);
+          }
+          if (e.target.id === 'nota-generale') {
+            st.generale = e.target.value;
+            clearTimeout(timer);
+            status('Sto salvando…');
+            timer = setTimeout(() => save('generale'), 700);
+          }
+        });
+        document.addEventListener('change', (e) => {
+          if (e.target.id === 'pv-err') {
+            const f = $('#pv-email'),
+              m = $('#pv-msg'),
+              on = e.target.checked;
+            f.value = on ? 'sevan@' : '';
+            f.classList.toggle('is-err', on);
+            m.hidden = !on;
+            m.classList.remove('in');
+            if (on) {
+              void m.offsetWidth;
+              const em = pick(byId['err-moto']).em;
+              if (em === 'scossa') {
+                f.classList.remove('shake');
+                void f.offsetWidth;
+                f.classList.add('shake');
+              }
+              if (em !== 'niente') m.classList.add('in');
+            }
+          }
+          if (e.target.id === 'pv-af') $('#pv-auto').classList.toggle('is-auto', e.target.checked);
+        });
+        document.addEventListener('focusout', (e) => {
+          if (e.target.id === 'pv-email' && pick(byId['err-quando']).id === 'uscita') {
+            const v = e.target.value,
+              bad = v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+            e.target.classList.toggle('is-err', bad);
+            $('#pv-msg').hidden = !bad;
+            if (bad) {
+              $('#pv-msg').classList.remove('in');
+              void e.target.offsetWidth;
+              $('#pv-msg').classList.add('in');
+            }
+          }
+        });
+
+        /* viste */
+        const VIEWS = ['scelte', 'problemi', 'piano'];
+        function route() {
+          const h = location.hash.slice(1),
+            v = VIEWS.includes(h) ? h : 'scelte';
+          for (const x of VIEWS) document.getElementById('v-' + x).hidden = x !== v;
+          document.querySelectorAll('.tabs a').forEach((a) => {
+            if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+          });
+        }
+        addEventListener('hashchange', () => {
+          route();
+          scrollTo(0, 0);
+        });
+
+        /* problemi e piano */
+        const P = window.PROBLEMI || [],
+          F = window.FASI || [];
+        function renderDocs() {
+          const c = { P0: 0, P1: 0, P2: 0 };
+          P.forEach((p) => c[p.p]++);
+          $('#prob-lead').textContent =
+            `${P.length} problemi, dal codice del kit e da quello che A Great Spooner e Pulse hanno dovuto aggiustare da soli. ${c.P0} bloccano l’uso con un altro brand, ${c.P1} si vedono, ${c.P2} pesano su chi sviluppa.`;
+          $('#prob').innerHTML = P.map(
+            (p) =>
+              `<div class="prob"><div class="pr"><span class="${p.p.toLowerCase()}">${p.p}</span></div><div><h3>${p.t}</h3><p>${p.e}</p><p class="fix">${p.f}</p></div></div>`,
+          ).join('');
+          $('#fasi').innerHTML = F.map(
+            (f, i) =>
+              `<div class="fase"><div><h3>${i + 1}. ${f.t}</h3><div class="q">${f.q}</div></div><div><ul>${f.l.map((x) => `<li>${x}</li>`).join('')}</ul><div class="esce"><b>Esce:</b> ${f.o}</div></div></div>`,
+          ).join('');
+        }
+
+        renderList();
+        refreshCount();
+        renderPreview();
+        route();
+        renderDocs();
+        for (const [id, v] of Object.entries(st.note)) {
+          const t = document.getElementById('nota-' + id);
+          if (t) t.value = v;
+        }
+        $('#nota-generale').value = st.generale || '';
+
+        /* database condiviso: le scelte arrivano anche a Claude */
+        (async () => {
+          try {
+            db = await window.claude?.use?.('db');
+            if (!db) return;
+            const [snap, gen] = await Promise.all([
+              db.collection('scelte').get(),
+              db.doc('note/generale').get(),
+            ]);
+            if (!snap.metadata?.fromCache || snap.docs.length) {
+              for (const s of snap.docs) {
+                const x = s.data();
+                if (x.scelta) st.scelte[s.id] = x.scelta;
+                if (x.nota != null) {
+                  st.note[s.id] = x.nota;
+                  const t = document.getElementById('nota-' + s.id);
+                  if (t && document.activeElement !== t) t.value = x.nota;
+                }
+              }
+            }
+            if (gen.exists) {
+              st.generale = gen.data().testo || '';
+              if (document.activeElement !== $('#nota-generale')) $('#nota-generale').value = st.generale;
+            }
+            refreshDemos();
+            refreshCount();
+            renderPreview();
+            local();
+            status('Le scelte si salvano da sole.');
+          } catch (e) {
+            status('Salvate in questo browser.');
+          }
+        })();
+      }
+    </script>
+  </body>
+</html>

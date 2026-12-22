@@ -14,6 +14,7 @@ import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/600.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/jetbrains-mono/800.css';
+import '../fonts.css';
 import '@ui/styles/index.css';
 import './preview.css';
 import { Preview } from './Preview';

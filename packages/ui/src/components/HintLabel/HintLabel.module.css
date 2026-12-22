@@ -37,25 +37,38 @@
 
 /* ── Sizes ─────────────────────────────────────────────────────────── */
 .sm {
-  --_font: var(--az-type-caption-2-medium);
+  --_font: var(--az-type-caption-2-normal);
+  --_font-strong: var(--az-type-caption-2-medium);
   --_font-support: var(--az-type-caption-2-normal);
-  --_tracking: var(--az-type-caption-2-medium-tracking);
+  --_tracking: var(--az-type-caption-2-normal-tracking);
 }
 .md {
-  --_font: var(--az-type-para-medium);
+  --_font: var(--az-type-para-normal);
+  --_font-strong: var(--az-type-para-medium);
   --_font-support: var(--az-type-para-normal);
-  --_tracking: var(--az-type-para-medium-tracking);
+  --_tracking: var(--az-type-para-normal-tracking);
 }
 .lg {
-  --_font: var(--az-type-body-2-medium);
+  --_font: var(--az-type-body-2-normal);
+  --_font-strong: var(--az-type-body-2-medium);
   --_font-support: var(--az-type-body-2-normal);
-  --_tracking: var(--az-type-body-2-medium-tracking);
+  --_tracking: var(--az-type-body-2-normal-tracking);
 }
 
 /* ── Tones ─────────────────────────────────────────────────────────── */
 .danger {
+  /* Helper text reads at text weight; an error stands up a little. */
+  --_font: var(--_font-strong);
   --_text: var(--az-text-danger-med-em);
-  --_icon: var(--az-text-danger-med-em);
+  --_icon: var(--az-outline-danger-high-em);
+  /* The message arrives: it drops in from just above the line and fades in. */
+  animation: error-in var(--az-motion-duration-base) var(--az-motion-ease-enter) both;
+}
+@keyframes error-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--az-motion-enter-distance) / -2));
+  }
 }
 
 /* ── States ────────────────────────────────────────────────────────── */

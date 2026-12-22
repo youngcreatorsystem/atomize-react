@@ -50,6 +50,7 @@ export const tokenPages = [
   { id: 'tokens-spacing', title: 'Spacing & sizing' },
   { id: 'tokens-radius', title: 'Radius' },
   { id: 'tokens-effects', title: 'Effects' },
+  { id: 'tokens-motion', title: 'Motion' },
   { id: 'tokens-icons', title: 'Icons' },
   { id: 'tokens-breakpoints', title: 'Breakpoints' },
 ] as const;
