@@ -1,4 +1,4 @@
-import { cloneElement, forwardRef, isValidElement, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, forwardRef, type ReactNode } from 'react';
 import clsx from 'clsx';
 import {
   Button,
@@ -8,6 +8,7 @@ import {
   type ButtonSize,
   type ButtonVariant,
 } from '../Button';
+import { getSlotChild } from '../../utils/lazyChildren';
 import buttonStyles from '../Button/Button.module.css';
 
 export const iconButtonVariants = buttonVariants;
@@ -53,9 +54,9 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
 ) {
   const classes = clsx(buttonStyles.iconOnly, className);
 
-  if (asChild && isValidElement(children)) {
+  const child = getSlotChild(asChild, children);
+  if (child) {
     // Button turns the child's own children into the label; here they are the icon.
-    const child = children as ReactElement<{ children?: ReactNode }>;
     return (
       <Button
         ref={ref}

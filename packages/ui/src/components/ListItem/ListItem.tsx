@@ -1,14 +1,8 @@
-import {
-  cloneElement,
-  forwardRef,
-  isValidElement,
-  type HTMLAttributes,
-  type ReactElement,
-  type ReactNode,
-} from 'react';
+import { cloneElement, forwardRef, type HTMLAttributes } from 'react';
 import { Slot } from 'radix-ui';
 import clsx from 'clsx';
 import { ListItemContent, splitListItemContent, type ListItemContentProps } from './content';
+import { getSlotChild } from '../../utils/lazyChildren';
 import styles from './ListItem.module.css';
 
 export const listItemSizes = ['md', 'lg', 'xl'] as const;
@@ -78,10 +72,10 @@ export const ListItem = forwardRef<HTMLDivElement, ListItemProps>(function ListI
     className,
   );
 
-  if (asChild && isValidElement(children)) {
+  const child = getSlotChild(asChild, children);
+  if (child) {
     // The child keeps its own element (e.g. <a>, <button>, <li>) and receives
     // the row's structure as children.
-    const child = children as ReactElement<{ children?: ReactNode }>;
     return (
       <Slot.Root ref={ref as never} className={classes} {...rest}>
         {cloneElement(

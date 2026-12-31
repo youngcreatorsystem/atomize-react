@@ -1,14 +1,7 @@
-import {
-  cloneElement,
-  forwardRef,
-  isValidElement,
-  type AnchorHTMLAttributes,
-  type MouseEvent,
-  type ReactElement,
-  type ReactNode,
-} from 'react';
+import { cloneElement, forwardRef, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 import { Slot } from 'radix-ui';
 import clsx from 'clsx';
+import { getSlotChild } from '../../utils/lazyChildren';
 import styles from './Link.module.css';
 
 export const linkVariants = ['primary', 'secondary'] as const;
@@ -75,10 +68,10 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
     </>
   );
 
-  if (asChild && isValidElement(children)) {
+  const child = getSlotChild<{ children?: ReactNode; href?: string; role?: string }>(asChild, children);
+  if (child) {
     // The child keeps its own element (a router link, usually) and receives the
     // link's structure as children.
-    const child = children as ReactElement<{ children?: ReactNode; href?: string; role?: string }>;
     const label = content(child.props.children);
     if (disabled) {
       // A native anchor is made inert the same way as our own: without an href it
