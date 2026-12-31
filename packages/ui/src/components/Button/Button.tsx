@@ -1,13 +1,7 @@
-import {
-  cloneElement,
-  forwardRef,
-  isValidElement,
-  type ButtonHTMLAttributes,
-  type ReactElement,
-  type ReactNode,
-} from 'react';
+import { cloneElement, forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Slot } from 'radix-ui';
 import clsx from 'clsx';
+import { getSlotChild } from '../../utils/lazyChildren';
 import styles from './Button.module.css';
 
 export const buttonVariants = [
@@ -142,11 +136,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     </>
   );
 
-  if (asChild && isValidElement(children)) {
+  const child = getSlotChild(asChild, children);
+  if (child) {
     // The child keeps its own element (e.g. <a>) and receives the button's
     // structure as children. A link cannot be natively disabled, so that
     // state is conveyed with aria-disabled.
-    const child = children as ReactElement<{ children?: ReactNode }>;
     return (
       <Slot.Root ref={ref as never} className={classes} aria-disabled={disabled || undefined} {...rest}>
         {cloneElement(child, undefined, content(child.props.children))}

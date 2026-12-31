@@ -13,7 +13,6 @@ import {
   useState,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
-  type ReactElement,
   type ReactNode,
 } from 'react';
 import clsx from 'clsx';
@@ -24,6 +23,7 @@ import { ListItem } from '../ListItem';
 import { Scroller } from '../Scroller';
 import { SidebarNav, type SidebarNavActiveVariant, type SidebarNavItemProps } from '../SidebarNav';
 import { Switcher } from '../Switcher';
+import { getSlotChild } from '../../utils/lazyChildren';
 import styles from './Sidebar.module.css';
 
 /** What the parts of a sidebar, and your own content inside it, can read with `useSidebar`. */
@@ -337,8 +337,7 @@ export const SidebarItem = forwardRef<HTMLAnchorElement, SidebarItemProps>(funct
 
   // `rightIcon` is decorative and has no place on the rail: it is dropped.
   const { leftIcon, rightIcon: _rightIcon, secondaryText, tag, asChild = false, children, ...rest } = props;
-  const child =
-    asChild && isValidElement(children) ? (children as ReactElement<{ children?: ReactNode }>) : null;
+  const child = getSlotChild(asChild, children);
   const label = child ? child.props.children : children;
   const hasIcon = isFilled(leftIcon);
   // What the rail does not draw, kept for assistive technology. The spaces keep

@@ -2,16 +2,15 @@ import {
   cloneElement,
   createContext,
   forwardRef,
-  isValidElement,
   useContext,
   useMemo,
   type AnchorHTMLAttributes,
   type HTMLAttributes,
-  type ReactElement,
   type ReactNode,
 } from 'react';
 import { Slot } from 'radix-ui';
 import clsx from 'clsx';
+import { getSlotChild } from '../../utils/lazyChildren';
 import styles from './TopNav.module.css';
 
 export const topNavSizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
@@ -184,10 +183,10 @@ export const TopNavItem = forwardRef<HTMLAnchorElement, TopNavItemProps>(functio
     </>
   );
 
-  if (asChild && isValidElement(children)) {
+  const child = getSlotChild(asChild, children);
+  if (child) {
     // The child keeps its own element (a router link) and receives the item's
     // structure as children.
-    const child = children as ReactElement<{ children?: ReactNode }>;
     return (
       <li className={styles.item}>
         <Slot.Root

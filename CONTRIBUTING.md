@@ -75,7 +75,7 @@ Then export it from `packages/ui/src/index.ts`.
 - Every prop has a TSDoc comment: it is the documentation, shown in the explorer's Docs tab and Controls panel. Say what it does, not what it is.
 - Use the Figma vocabulary in kebab-case (`primary-light`), not new names.
 - Content goes in `children` or in named `ReactNode` slots (`leftIcon`). No `renderX` callbacks unless the content needs state from the component.
-- Polymorphism is `asChild` (Radix `Slot`), never an `as` prop.
+- Polymorphism is `asChild` (Radix `Slot`), never an `as` prop. Read the child with `getSlotChild` (`src/utils/lazyChildren.ts`), never with `isValidElement(children)`: children passed by a Server Component can be lazy references.
 - Compose smaller components instead of restyling: an `Alert` with an action renders a real `Button`. Do not copy another component's CSS.
 - Behaviour that is hard to get right (focus traps, roving focus, popovers, dialogs, menus, tooltips, tabs) comes from Radix primitives (`import { Dialog } from 'radix-ui'`). No other runtime dependency.
 - Controlled and uncontrolled: stateful components accept both `value`/`onValueChange` and `defaultValue`, like the Radix primitives they wrap.

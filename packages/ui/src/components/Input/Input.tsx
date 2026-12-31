@@ -1,15 +1,8 @@
-import {
-  cloneElement,
-  forwardRef,
-  isValidElement,
-  type ChangeEvent,
-  type InputHTMLAttributes,
-  type ReactElement,
-  type ReactNode,
-} from 'react';
+import { cloneElement, forwardRef, type ChangeEvent, type InputHTMLAttributes, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { Button, type ButtonProps, type ButtonSize } from '../Button';
 import fieldStyles from './field.module.css';
+import { getElementOfType } from '../../utils/lazyChildren';
 import styles from './Input.module.css';
 import { useFieldBox } from './useFieldBox';
 
@@ -68,8 +61,8 @@ const isFilled = (node: ReactNode) => node !== undefined && node !== null && nod
 
 /** Gives a `Button` in the `button` slot the look Figma draws, unless it chose its own. */
 function fitButton(node: ReactNode, size: InputSize): ReactNode {
-  if (!isValidElement(node) || node.type !== Button) return node;
-  const button = node as ReactElement<ButtonProps>;
+  const button = getElementOfType<ButtonProps>(node, Button);
+  if (!button) return node;
   return cloneElement(button, {
     variant: button.props.variant ?? 'tertiary',
     size: button.props.size ?? inputButtonSizes[size],
