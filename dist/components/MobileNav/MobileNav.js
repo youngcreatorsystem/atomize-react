@@ -1,7 +1,8 @@
 "use client";
-import { cloneElement as e, createContext as t, forwardRef as n, isValidElement as r, useContext as i, useMemo as a } from "react";
-import { Slot as o } from "radix-ui";
-import s from "clsx";
+import { cloneElement as e, createContext as t, forwardRef as n, useContext as r, useMemo as i } from "react";
+import { Slot as a } from "radix-ui";
+import o from "clsx";
+import { getSlotChild as s } from "../../utils/lazyChildren.js";
 import c from "./MobileNav.module.css.js";
 import { Fragment as l, jsx as u, jsxs as d } from "react/jsx-runtime";
 // src/components/MobileNav/MobileNav.tsx
@@ -22,52 +23,48 @@ var f = ["default", "floating"], p = ["md", "lg"], m = ["lg"], h = [
 	neutral: c.neutral,
 	default: c.active,
 	naked: c.naked
-}, v = (e) => e != null && e !== !1, y = n(function({ variant: e = "default", size: t = "lg", activeVariant: n = "default", homeIndicator: r = !0, className: i, children: o, ...l }, f) {
-	let p = e === "default" ? "lg" : t, m = a(() => ({
+}, v = (e) => e != null && e !== !1, y = n(function({ variant: e = "default", size: t = "lg", activeVariant: n = "default", homeIndicator: r = !0, className: a, children: s, ...l }, f) {
+	let p = e === "default" ? "lg" : t, m = i(() => ({
 		size: p,
 		activeVariant: n
 	}), [p, n]);
 	return /* @__PURE__ */ d("nav", {
 		ref: f,
-		className: s(c.root, c[e], c[p], i),
+		className: o(c.root, c[e], c[p], a),
 		...l,
 		children: [/* @__PURE__ */ u("ul", {
 			className: c.list,
 			children: /* @__PURE__ */ u(g.Provider, {
 				value: m,
-				children: o
+				children: s
 			})
 		}), e === "default" && r ? /* @__PURE__ */ u("span", {
 			className: c.homeIndicator,
 			"aria-hidden": "true"
 		}) : null]
 	});
-}), b = n(function({ current: t = !1, icon: n, imageSrc: a, activeVariant: f, asChild: p = !1, className: m, children: h, ...y }, b) {
-	let x = i(g), S = !!a || v(n), C = s(c.link, c[x.size], t ? _[f ?? x.activeVariant] : c.inactive, m), w = (e) => /* @__PURE__ */ d(l, { children: [S ? /* @__PURE__ */ d("span", {
+}), b = n(function({ current: t = !1, icon: n, imageSrc: i, activeVariant: f, asChild: p = !1, className: m, children: h, ...y }, b) {
+	let x = r(g), S = !!i || v(n), C = o(c.link, c[x.size], t ? _[f ?? x.activeVariant] : c.inactive, m), w = (e) => /* @__PURE__ */ d(l, { children: [S ? /* @__PURE__ */ d("span", {
 		className: c.top,
-		children: [a ? /* @__PURE__ */ u("img", {
+		children: [i ? /* @__PURE__ */ u("img", {
 			className: c.image,
-			src: a,
+			src: i,
 			alt: ""
 		}) : null, n]
 	}) : null, v(e) ? /* @__PURE__ */ u("span", {
 		className: c.text,
 		children: e
-	}) : null] });
-	if (p && r(h)) {
-		let n = h;
-		return /* @__PURE__ */ u("li", {
-			className: c.item,
-			children: /* @__PURE__ */ u(o.Root, {
-				ref: b,
-				className: C,
-				"aria-current": t ? "page" : void 0,
-				...y,
-				children: e(n, void 0, w(n.props.children))
-			})
-		});
-	}
-	return /* @__PURE__ */ u("li", {
+	}) : null] }), T = s(p, h);
+	return T ? /* @__PURE__ */ u("li", {
+		className: c.item,
+		children: /* @__PURE__ */ u(a.Root, {
+			ref: b,
+			className: C,
+			"aria-current": t ? "page" : void 0,
+			...y,
+			children: e(T, void 0, w(T.props.children))
+		})
+	}) : /* @__PURE__ */ u("li", {
 		className: c.item,
 		children: /* @__PURE__ */ u("a", {
 			ref: b,

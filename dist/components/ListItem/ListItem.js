@@ -1,8 +1,9 @@
 "use client";
-import { cloneElement as e, forwardRef as t, isValidElement as n } from "react";
-import { Slot as r } from "radix-ui";
-import i from "clsx";
-import { ListItemContent as a, splitListItemContent as o } from "./content.js";
+import { cloneElement as e, forwardRef as t } from "react";
+import { Slot as n } from "radix-ui";
+import r from "clsx";
+import { ListItemContent as i, splitListItemContent as a } from "./content.js";
+import { getSlotChild as o } from "../../utils/lazyChildren.js";
 import s from "./ListItem.module.css.js";
 import { jsx as c } from "react/jsx-runtime";
 // src/components/ListItem/ListItem.tsx
@@ -11,25 +12,21 @@ var l = [
 	"lg",
 	"xl"
 ], u = ["list", "menu"], d = t(function({ size: t = "md", variant: l = "list", leadSize: u = "md", active: d = !1, interactive: f, asChild: p = !1, className: m, ...h }, g) {
-	let [{ children: _, ...v }, y] = o(h), b = i(s.root, s[t], l === "menu" && s.menu, (f ?? p) && s.interactive, d && s.active, m);
-	if (p && n(_)) {
-		let t = _;
-		return /* @__PURE__ */ c(r.Root, {
-			ref: g,
-			className: b,
-			...y,
-			children: e(t, void 0, /* @__PURE__ */ c(a, {
-				leadSize: u,
-				...v,
-				children: t.props.children
-			}))
-		});
-	}
-	return /* @__PURE__ */ c("div", {
+	let [{ children: _, ...v }, y] = a(h), b = r(s.root, s[t], l === "menu" && s.menu, (f ?? p) && s.interactive, d && s.active, m), x = o(p, _);
+	return x ? /* @__PURE__ */ c(n.Root, {
 		ref: g,
 		className: b,
 		...y,
-		children: /* @__PURE__ */ c(a, {
+		children: e(x, void 0, /* @__PURE__ */ c(i, {
+			leadSize: u,
+			...v,
+			children: x.props.children
+		}))
+	}) : /* @__PURE__ */ c("div", {
+		ref: g,
+		className: b,
+		...y,
+		children: /* @__PURE__ */ c(i, {
 			leadSize: u,
 			...v,
 			children: _

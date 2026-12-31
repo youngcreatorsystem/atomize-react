@@ -1,8 +1,9 @@
 "use client";
-import { cloneElement as e, forwardRef as t, isValidElement as n } from "react";
-import r from "clsx";
-import { Button as i } from "../Button/Button.js";
-import a from "./field.module.css.js";
+import { cloneElement as e, forwardRef as t } from "react";
+import n from "clsx";
+import { Button as r } from "../Button/Button.js";
+import i from "./field.module.css.js";
+import { getElementOfType as a } from "../../utils/lazyChildren.js";
 import o from "./Input.module.css.js";
 import { useFieldBox as s } from "./useFieldBox.js";
 import { jsx as c, jsxs as l } from "react/jsx-runtime";
@@ -20,18 +21,17 @@ var u = [
 	lg: "md",
 	xl: "lg"
 }, p = (e) => e != null && e !== !1 && e !== "";
-function m(t, r) {
-	if (!n(t) || t.type !== i) return t;
-	let a = t;
-	return e(a, {
-		variant: a.props.variant ?? "tertiary",
-		size: a.props.size ?? f[r]
-	});
+function m(t, n) {
+	let i = a(t, r);
+	return i ? e(i, {
+		variant: i.props.variant ?? "tertiary",
+		size: i.props.size ?? f[n]
+	}) : t;
 }
-var h = t(function({ size: e = "md", surface: t = "default", invalid: n = !1, leftIcon: i, rightIcon: u, imageSrc: d, secondaryText: f, button: h, onValueChange: g, htmlSize: _, className: v, type: y, placeholder: b, onChange: x, ...S }, C) {
-	let { setControlRef: w, handleBoxMouseDown: T } = s(C), E = !!d || p(i), D = p(f), O = p(h);
+var h = t(function({ size: e = "md", surface: t = "default", invalid: r = !1, leftIcon: a, rightIcon: u, imageSrc: d, secondaryText: f, button: h, onValueChange: g, htmlSize: _, className: v, type: y, placeholder: b, onChange: x, ...S }, C) {
+	let { setControlRef: w, handleBoxMouseDown: T } = s(C), E = !!d || p(a), D = p(f), O = p(h);
 	return /* @__PURE__ */ l("div", {
-		className: r(a.box, a[e], t === "dark" && a.dark, o.root, o[e], O && o.withButton, v),
+		className: n(i.box, i[e], t === "dark" && i.dark, o.root, o[e], O && o.withButton, v),
 		onMouseDown: T,
 		children: [
 			E ? /* @__PURE__ */ l("span", {
@@ -40,17 +40,17 @@ var h = t(function({ size: e = "md", surface: t = "default", invalid: n = !1, le
 					className: o.image,
 					src: d,
 					alt: ""
-				}) : null, i]
+				}) : null, a]
 			}) : null,
 			/* @__PURE__ */ l("span", {
-				className: r(o.text, D && o.withSecondary),
+				className: n(o.text, D && o.withSecondary),
 				children: [/* @__PURE__ */ c("input", {
 					ref: w,
 					type: y ?? "text",
 					size: _,
 					placeholder: b || " ",
-					"aria-invalid": n || void 0,
-					className: r(a.control, o.control),
+					"aria-invalid": r || void 0,
+					className: n(i.control, o.control),
 					onChange: (e) => {
 						x?.(e), g?.(e.currentTarget.value);
 					},

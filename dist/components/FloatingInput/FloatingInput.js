@@ -1,24 +1,24 @@
 "use client";
-import { cloneElement as e, forwardRef as t, isValidElement as n, useId as r } from "react";
-import i from "clsx";
-import { Button as a } from "../Button/Button.js";
-import { useFieldBox as o } from "../Input/useFieldBox.js";
+import { cloneElement as e, forwardRef as t, useId as n } from "react";
+import r from "clsx";
+import { Button as i } from "../Button/Button.js";
+import { useFieldBox as a } from "../Input/useFieldBox.js";
+import { getElementOfType as o } from "../../utils/lazyChildren.js";
 import s from "./FloatingInput.module.css.js";
 import { Fragment as c, jsx as l, jsxs as u } from "react/jsx-runtime";
 // src/components/FloatingInput/FloatingInput.tsx
 var d = ["md", "lg"], f = ["default", "dark"], p = (e) => e != null && e !== !1 && e !== "";
-function m(t, r) {
-	if (!n(t) || t.type !== a) return t;
-	let i = t;
-	return e(i, {
-		variant: i.props.variant ?? "tertiary",
-		size: i.props.size ?? r
-	});
+function m(t, n) {
+	let r = o(t, i);
+	return r ? e(r, {
+		variant: r.props.variant ?? "tertiary",
+		size: r.props.size ?? n
+	}) : t;
 }
-var h = t(function({ label: e, labelSupportText: t, size: n = "md", surface: a = "default", invalid: d = !1, leftIcon: f, rightIcon: h, imageSrc: g, secondaryText: _, button: v, onValueChange: y, htmlSize: b, className: x, id: S, type: C, placeholder: w, onChange: T, ...E }, D) {
-	let { setControlRef: O, handleBoxMouseDown: k } = o(D), A = r(), j = S ?? A, M = !!g || p(f), N = p(_), P = p(v);
+var h = t(function({ label: e, labelSupportText: t, size: i = "md", surface: o = "default", invalid: d = !1, leftIcon: f, rightIcon: h, imageSrc: g, secondaryText: _, button: v, onValueChange: y, htmlSize: b, className: x, id: S, type: C, placeholder: w, onChange: T, ...E }, D) {
+	let { setControlRef: O, handleBoxMouseDown: k } = a(D), A = n(), j = S ?? A, M = !!g || p(f), N = p(_), P = p(v);
 	return /* @__PURE__ */ u("div", {
-		className: i(s.root, s[n], a === "dark" && s.dark, P && s.withButton, x),
+		className: r(s.root, s[i], o === "dark" && s.dark, P && s.withButton, x),
 		onMouseDown: k,
 		children: [
 			M ? /* @__PURE__ */ u("span", {
@@ -42,7 +42,7 @@ var h = t(function({ label: e, labelSupportText: t, size: n = "md", surface: a =
 						children: t
 					})] }) : null]
 				}), /* @__PURE__ */ u("span", {
-					className: i(s.wrap, N && s.withSecondary),
+					className: r(s.wrap, N && s.withSecondary),
 					children: [/* @__PURE__ */ l("input", {
 						ref: O,
 						id: j,
@@ -67,7 +67,7 @@ var h = t(function({ label: e, labelSupportText: t, size: n = "md", surface: a =
 			}) : null,
 			P ? /* @__PURE__ */ l("span", {
 				className: s.button,
-				children: m(v, n)
+				children: m(v, i)
 			}) : null
 		]
 	});
